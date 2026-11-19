@@ -11,75 +11,76 @@
 
   // ── Default State & Fallback Current Week Data (Nov 12 – 19, 2026) ──
   const DEFAULT_WEEK_DATA = {
-  "title": "Weekly Bonuses and Discounts - November 12th to November 19th",
-  "eventTitle": "4X Freemode Challenges, 3X Stunt Race Series & Community Series, 2X All Contact Missions & Sumo",
-  "eventDesc": "Earn 4X on Freemode Challenges, 3X on Stunt Race Series and Community Series, 2X on All Contact Missions (4x for GTA+ Members, through December 2nd) and Sumo (Remix) and FIB Priority File: The Brute Force File, plus spin for the Karin Everon ($1,475,000) and win the Western Powersurge ($1,605,000)!",
-  "dateRange": "Nov 12 – 19, 2026",
-  "podiumVehicle": "Karin Everon",
+  "title": "Weekly Bonuses and Discounts - November 19th to November 26th",
+  "eventTitle": "4X Freemode Events, 3X Stunt Race Series & Community Series, 2X All Contact Missions & Sumo",
+  "eventDesc": "Earn 4X on Freemode Events, 3X on Stunt Race Series and Community Series, 2X on All Contact Missions (4x for GTA+ Members, through December 2nd) and Sumo (Remix) and FIB Priority File: The Fine Art File, plus spin for the Gallivanter Baller ST-D ($1,715,000) and win the Benefactor SM722 ($1,669,000)!",
+  "dateRange": "Nov 19 – 26, 2026",
+  "podiumVehicle": "Gallivanter Baller ST-D",
   "prizeRide": {
-    "vehicle": "Western Powersurge",
-    "condition": "Place Top 4 in a LS Car Meet Series Race for 2 days in a row"
+    "vehicle": "Benefactor SM722",
+    "condition": "Check LS Car Meet Challenge"
   },
   "weeklyChallenge": {
-    "task": "Win two Stunt Races",
+    "task": "Complete 3 Gerald’s Last Play Missions",
     "reward": "GTA$100,000"
   },
   "timeTrials": {
-    "regular": "Calafia Way",
-    "hsw": "Sandy Shores",
-    "premiumRace": "Down the Drain"
+    "regular": "Vinewood Bowl",
+    "hsw": "Textile City",
+    "premiumRace": "Senora Freeway"
   },
-  "hswTestRide": "Weeny Issi Rally",
+  "hswTestRide": "Bravado Buffalo EVX",
   "testRides": [
-    "Übermacht Rebla GTS",
-    "Declasse Impaler LX",
-    "Obey I-Wagen"
+    "Dominator ASP",
+    "Pfister 811",
+    "Principe Lectro"
   ],
   "salvageRobberies": [
     {
-      "robbery": "The Gangbanger Robbery",
-      "target": "Canis Seminole Frontier",
-      "value": "~$300,000 – $400,000",
+      "robbery": "The Podium Robbery",
+      "target": "Dinka Kanjo SJ",
+      "value": "~$300,000 – $390,000",
       "claimable": false
     },
     {
-      "robbery": "The McTony Robbery",
-      "target": "Karin Hotring Everon",
-      "value": "~$325,000 – $375,000",
-      "claimable": false
-    },
-    {
-      "robbery": "The Cargo Ship Robbery",
-      "target": "Grotti Stinger TT",
+      "robbery": "The Duggan Robbery",
+      "target": ": Vapid Dominator ASP",
       "value": "~$350,000 – $400,000",
+      "claimable": false
+    },
+    {
+      "robbery": "The Gangbanger Robbery",
+      "target": ": Grotti Stinger TT",
+      "value": "~$300,000 – $400,000",
       "claimable": false
     }
   ],
-  "fibPriorityFile": "The Brute Force File (2X GTA$ & RP)",
+  "fibPriorityFile": "The Fine Art File (2X GTA$ & RP)",
   "kortzTargets": [
-    "In Excess of Success",
-    "What are Melons?",
-    "Breathless"
+    "Juiced",
+    "The Downfall of Rome",
+    "Consumato"
   ],
   "luxuryAutos": [
-    "Declasse Tampa GT",
-    "Pfister Astrale"
+    "Declasse Walton L35",
+    "Übermacht Sentinel GTS"
   ],
   "pdmShowroom": [
-    "Declasse Hotring Sabre",
-    "Karin Vivanite",
-    "Obey Tailgater S",
-    "Declasse Tahoma Coupe",
-    "Canis Castigator"
+    "Vapid Uranus LozSpeed",
+    "Vapid Dominator GTX",
+    "Enus Windsor Drop",
+    "Överflöd Autarch.",
+    "Lampadati Viseris"
   ],
   "gunVan": [
-    "Stun Gun (10%, GTA+ 20%)",
-    "Up-n-Atomizer (10%, GTA+ 20%)",
-    "Tactical SMG (40%, GTA+ 40%)",
-    "Combat Shotgun (10%, GTA+ 40%)",
+    "Double Barrel Shotgun (10%, GTA+ 20%)",
+    "Flare Gun (10%, GTA+ 20%)",
+    "Pool Cue (10%, GTA+ 20%)",
+    "Tactical SMG (10%, GTA+ 40%)",
+    "Railgun (30%, GTA+ 30%)",
     "Knife – FREE (100% Off)",
     "Baseball Bat – FREE (100% Off)",
-    "Throwables: Sticky Bombs, Proximity Mines, Molotovs (10%, GTA+ 20%)",
+    "Throwables: Sticky Bombs, Tear Gas, Pipe Bombs (10%, GTA+ 20%)",
     "Body Armor: All Types (10%, GTA+ 80%)"
   ],
   "bonuses": [
@@ -88,7 +89,7 @@
       "label": "4X GTA$ & RP",
       "tier": "4x",
       "items": [
-        "Freemode Challenges"
+        "Freemode Events"
       ]
     },
     {
@@ -107,7 +108,7 @@
       "items": [
         "All Contact Missions (4x for GTA+ Members, through December 2nd)",
         "Sumo (Remix)",
-        "FIB Priority File: The Brute Force File"
+        "FIB Priority File: The Fine Art File"
       ]
     },
     {
@@ -121,20 +122,20 @@
   ],
   "discounts": [
     {
-      "name": "Tactical SMG (Gun Van)",
-      "item": "Tactical SMG (Gun Van)",
+      "name": "Tactical SMG (Gun Van – GTA+)",
+      "item": "Tactical SMG (Gun Van – GTA+)",
       "category": "weapons",
       "rate": "40% OFF",
       "discount": "40% OFF",
       "badgeClass": "rate-40"
     },
     {
-      "name": "Combat Shotgun (Gun Van – GTA+)",
-      "item": "Combat Shotgun (Gun Van – GTA+)",
+      "name": "Railgun (Gun Van)",
+      "item": "Railgun (Gun Van)",
       "category": "weapons",
-      "rate": "40% OFF",
-      "discount": "40% OFF",
-      "badgeClass": "rate-40"
+      "rate": "30% OFF",
+      "discount": "30% OFF",
+      "badgeClass": "rate-30"
     },
     {
       "name": "Knife (Gun Van)",
@@ -161,80 +162,88 @@
       "badgeClass": "rate-50"
     },
     {
-      "name": "Canis Castigator",
-      "item": "Canis Castigator",
+      "name": "Lampadati Viseris",
+      "item": "Lampadati Viseris",
       "category": "vehicles",
       "rate": "30% OFF",
       "discount": "30% OFF",
       "badgeClass": "rate-30"
     },
     {
-      "name": "Declasse Hotring Sabre",
-      "item": "Declasse Hotring Sabre",
+      "name": "Överflöd Autarch",
+      "item": "Överflöd Autarch",
       "category": "vehicles",
       "rate": "30% OFF",
       "discount": "30% OFF",
       "badgeClass": "rate-30"
     },
     {
-      "name": "Declasse Impaler LX",
-      "item": "Declasse Impaler LX",
+      "name": "Pfister 811",
+      "item": "Pfister 811",
       "category": "vehicles",
       "rate": "30% OFF",
       "discount": "30% OFF",
       "badgeClass": "rate-30"
     },
     {
-      "name": "Declasse Tahoma Coupe",
-      "item": "Declasse Tahoma Coupe",
+      "name": "Enus Windsor Drop",
+      "item": "Enus Windsor Drop",
       "category": "vehicles",
       "rate": "30% OFF",
       "discount": "30% OFF",
       "badgeClass": "rate-30"
     },
     {
-      "name": "Dewbauchee Vagner",
-      "item": "Dewbauchee Vagner",
+      "name": "Principe Lectro",
+      "item": "Principe Lectro",
       "category": "vehicles",
       "rate": "30% OFF",
       "discount": "30% OFF",
       "badgeClass": "rate-30"
     },
     {
-      "name": "Karin Vivanite",
-      "item": "Karin Vivanite",
+      "name": "Vapid Uranus LozSpeed",
+      "item": "Vapid Uranus LozSpeed",
       "category": "vehicles",
       "rate": "30% OFF",
       "discount": "30% OFF",
       "badgeClass": "rate-30"
     },
     {
-      "name": "MTL Wastelander",
-      "item": "MTL Wastelander",
+      "name": "Vapid Dominator ASP",
+      "item": "Vapid Dominator ASP",
       "category": "vehicles",
       "rate": "30% OFF",
       "discount": "30% OFF",
       "badgeClass": "rate-30"
     },
     {
-      "name": "Obey I-Wagen",
-      "item": "Obey I-Wagen",
+      "name": "Vapid Dominator GTX",
+      "item": "Vapid Dominator GTX",
       "category": "vehicles",
       "rate": "30% OFF",
       "discount": "30% OFF",
       "badgeClass": "rate-30"
     },
     {
-      "name": "Obey Tailgater S",
-      "item": "Obey Tailgater S",
+      "name": "RC Bandito",
+      "item": "RC Bandito",
       "category": "vehicles",
       "rate": "30% OFF",
       "discount": "30% OFF",
       "badgeClass": "rate-30"
     },
     {
-      "name": "Übermacht Rebla GTS",
-      "item": "Übermacht Rebla GTS",
+      "name": "Western Company Cargobob",
+      "item": "Western Company Cargobob",
+      "category": "vehicles",
+      "rate": "30% OFF",
+      "discount": "30% OFF",
+      "badgeClass": "rate-30"
+    },
+    {
+      "name": "Buckingham Shamal",
+      "item": "Buckingham Shamal",
       "category": "vehicles",
       "rate": "30% OFF",
       "discount": "30% OFF",
@@ -249,7 +258,7 @@
   "dailyObjectives": [
     {
       "day": "Thursday",
-      "task": "Participate in Freemode Challenges"
+      "task": "Participate in Freemode Events"
     },
     {
       "day": "Friday",
@@ -257,15 +266,15 @@
     },
     {
       "day": "Saturday",
-      "task": "Beat the Calafia Way Time Trial or a Salvage Yard Robbery"
+      "task": "Beat the Vinewood Bowl Time Trial or a Salvage Yard Robbery"
     },
     {
       "day": "Sunday",
-      "task": "Spin the Lucky Wheel for the Karin Everon"
+      "task": "Spin the Lucky Wheel for the Gallivanter Baller ST-D"
     },
     {
       "day": "Monday",
-      "task": "Compete in LS Car Meet (Place Top 4 in a LS Car Meet Series Race for 2 days in a row)"
+      "task": "Compete in LS Car Meet (Check LS Car Meet Challenge)"
     },
     {
       "day": "Tuesday",
@@ -273,7 +282,7 @@
     },
     {
       "day": "Wednesday",
-      "task": "Visit the Gun Van and finish Win two Stunt Races"
+      "task": "Visit the Gun Van and finish Complete 3 Gerald’s Last Play Missions"
     }
   ],
   "version": "v3.8.11"
