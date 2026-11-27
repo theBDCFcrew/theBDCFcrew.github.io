@@ -1,74 +1,75 @@
 {
-  "title": "Weekly Bonuses and Discounts - November 19th to November 26th",
+  "title": "Weekly Bonuses and Discounts - November 26th to December 3rd",
   "eventTitle": "4X Freemode Events, 3X Stunt Race Series & Community Series, 2X All Contact Missions & Sumo",
-  "eventDesc": "Earn 4X on Freemode Events, 3X on Stunt Race Series and Community Series, 2X on All Contact Missions (4x for GTA+ Members, through December 2nd) and Sumo (Remix) and FIB Priority File: The Fine Art File, plus spin for the Gallivanter Baller ST-D ($1,715,000) and win the Benefactor SM722 ($1,669,000)!",
-  "dateRange": "Nov 19 – 26, 2026",
-  "podiumVehicle": "Gallivanter Baller ST-D",
+  "eventDesc": "Earn 4X on Freemode Events, 3X on Stunt Race Series and Community Series, 2X on All Contact Missions (4x for GTA+ Members, through December 2nd) and Sumo (Remix) and FIB Priority File: The Project Breakaway, plus spin for the Vapid Caracara 6×6 ($1,775,000) and win the Pfister Comet S2 Cabrio ($1,797,000)!",
+  "dateRange": "Nov 26 – Dec 3, 2026",
+  "podiumVehicle": "Vapid Caracara 6×6",
   "prizeRide": {
-    "vehicle": "Benefactor SM722",
+    "vehicle": "Pfister Comet S2 Cabrio",
     "condition": "Check LS Car Meet Challenge"
   },
   "weeklyChallenge": {
-    "task": "Complete 3 Gerald’s Last Play Missions",
+    "task": "3 Premium Deluxe Repo Work Missions",
     "reward": "GTA$100,000"
   },
   "timeTrials": {
-    "regular": "Vinewood Bowl",
-    "hsw": "Textile City",
-    "premiumRace": "Senora Freeway"
+    "regular": "Power Station",
+    "hsw": "Ron Alternates",
+    "premiumRace": "Muscle In"
   },
-  "hswTestRide": "Bravado Buffalo EVX",
+  "hswTestRide": "Declasse Vigero ZX Convertible",
   "testRides": [
-    "Dominator ASP",
-    "Pfister 811",
-    "Principe Lectro"
+    "Grotti Cheetah Classic",
+    "Dinka Chavos V6",
+    "Karin Sultan Classic"
   ],
   "salvageRobberies": [
     {
-      "robbery": "The Podium Robbery",
-      "target": "Dinka Kanjo SJ",
-      "value": "~$300,000 – $390,000",
-      "claimable": false
-    },
-    {
       "robbery": "The Duggan Robbery",
-      "target": ": Vapid Dominator ASP",
+      "target": "Bravado Gauntlet Hellfire",
       "value": "~$350,000 – $400,000",
       "claimable": false
     },
     {
-      "robbery": "The Gangbanger Robbery",
-      "target": ": Grotti Stinger TT",
-      "value": "~$300,000 – $400,000",
+      "robbery": "The McTony Robbery",
+      "target": "Dewbauchee Vagner",
+      "value": "~$325,000 – $375,000",
+      "claimable": false
+    },
+    {
+      "robbery": "The Cargo Ship Robbery",
+      "target": "Karin Previon",
+      "value": "~$350,000 – $400,000",
       "claimable": false
     }
   ],
-  "fibPriorityFile": "The Fine Art File (2X GTA$ & RP)",
+  "fibPriorityFile": "The Project Breakaway (2X GTA$ & RP)",
   "kortzTargets": [
-    "Juiced",
-    "The Downfall of Rome",
-    "Consumato"
+    "A Winding Road Home",
+    "Winter, Nowhere in Particular",
+    "I Hear Voices"
   ],
   "luxuryAutos": [
-    "Declasse Walton L35",
-    "Übermacht Sentinel GTS"
+    "Karin Everon RS",
+    "Annis Minimus"
   ],
   "pdmShowroom": [
-    "Vapid Uranus LozSpeed",
-    "Vapid Dominator GTX",
-    "Enus Windsor Drop",
-    "Överflöd Autarch.",
-    "Lampadati Viseris"
+    "Vysser Neo",
+    "Mammoth Squaddie",
+    "Vapid Ratel",
+    "Vapid Ellie",
+    "Gallivanter Baller ST"
   ],
   "gunVan": [
-    "Double Barrel Shotgun (10%, GTA+ 20%)",
-    "Flare Gun (10%, GTA+ 20%)",
-    "Pool Cue (10%, GTA+ 20%)",
-    "Tactical SMG (10%, GTA+ 40%)",
-    "Railgun (30%, GTA+ 30%)",
+    "Stun Gun (50%, GTA+ 50%)",
+    "Military Rifle (10%, GTA+ 20%)",
+    "Nightstick (10%, GTA+ 20%)",
+    "Battle Rifle (10%, GTA+ 40%)",
+    "Gusenberg Sweeper (10%, GTA+ 20%)",
+    "Assault Shotgun (10%, GTA+ 40%)",
     "Knife – FREE (100% Off)",
     "Baseball Bat – FREE (100% Off)",
-    "Throwables: Sticky Bombs, Tear Gas, Pipe Bombs (10%, GTA+ 20%)",
+    "Throwables: Sticky Bombs, Tear Gas, Molotov (10%, GTA+ 20%)",
     "Body Armor: All Types (10%, GTA+ 80%)"
   ],
   "bonuses": [
@@ -96,7 +97,7 @@
       "items": [
         "All Contact Missions (4x for GTA+ Members, through December 2nd)",
         "Sumo (Remix)",
-        "FIB Priority File: The Fine Art File"
+        "FIB Priority File: The Project Breakaway"
       ]
     },
     {
@@ -110,20 +111,28 @@
   ],
   "discounts": [
     {
-      "name": "Tactical SMG (Gun Van – GTA+)",
-      "item": "Tactical SMG (Gun Van – GTA+)",
+      "name": "Stun Gun (Gun Van)",
+      "item": "Stun Gun (Gun Van)",
+      "category": "weapons",
+      "rate": "50% OFF",
+      "discount": "50% OFF",
+      "badgeClass": "rate-50"
+    },
+    {
+      "name": "Battle Rifle (Gun Van – GTA+)",
+      "item": "Battle Rifle (Gun Van – GTA+)",
       "category": "weapons",
       "rate": "40% OFF",
       "discount": "40% OFF",
       "badgeClass": "rate-40"
     },
     {
-      "name": "Railgun (Gun Van)",
-      "item": "Railgun (Gun Van)",
+      "name": "Assault Shotgun (Gun Van – GTA+)",
+      "item": "Assault Shotgun (Gun Van – GTA+)",
       "category": "weapons",
-      "rate": "30% OFF",
-      "discount": "30% OFF",
-      "badgeClass": "rate-30"
+      "rate": "40% OFF",
+      "discount": "40% OFF",
+      "badgeClass": "rate-40"
     },
     {
       "name": "Knife (Gun Van)",
@@ -150,88 +159,64 @@
       "badgeClass": "rate-50"
     },
     {
-      "name": "Lampadati Viseris",
-      "item": "Lampadati Viseris",
+      "name": "Gallivanter Baller ST",
+      "item": "Gallivanter Baller ST",
       "category": "vehicles",
       "rate": "30% OFF",
       "discount": "30% OFF",
       "badgeClass": "rate-30"
     },
     {
-      "name": "Överflöd Autarch",
-      "item": "Överflöd Autarch",
+      "name": "Grotti Cheetah Classic",
+      "item": "Grotti Cheetah Classic",
       "category": "vehicles",
       "rate": "30% OFF",
       "discount": "30% OFF",
       "badgeClass": "rate-30"
     },
     {
-      "name": "Pfister 811",
-      "item": "Pfister 811",
+      "name": "Vapid Ellie",
+      "item": "Vapid Ellie",
       "category": "vehicles",
       "rate": "30% OFF",
       "discount": "30% OFF",
       "badgeClass": "rate-30"
     },
     {
-      "name": "Enus Windsor Drop",
-      "item": "Enus Windsor Drop",
+      "name": "Vysser Neo",
+      "item": "Vysser Neo",
       "category": "vehicles",
       "rate": "30% OFF",
       "discount": "30% OFF",
       "badgeClass": "rate-30"
     },
     {
-      "name": "Principe Lectro",
-      "item": "Principe Lectro",
+      "name": "Police Prison Bus",
+      "item": "Police Prison Bus",
       "category": "vehicles",
       "rate": "30% OFF",
       "discount": "30% OFF",
       "badgeClass": "rate-30"
     },
     {
-      "name": "Vapid Uranus LozSpeed",
-      "item": "Vapid Uranus LozSpeed",
+      "name": "Vapid Ratel",
+      "item": "Vapid Ratel",
       "category": "vehicles",
       "rate": "30% OFF",
       "discount": "30% OFF",
       "badgeClass": "rate-30"
     },
     {
-      "name": "Vapid Dominator ASP",
-      "item": "Vapid Dominator ASP",
+      "name": "Mammoth Squaddie",
+      "item": "Mammoth Squaddie",
       "category": "vehicles",
       "rate": "30% OFF",
       "discount": "30% OFF",
       "badgeClass": "rate-30"
     },
     {
-      "name": "Vapid Dominator GTX",
-      "item": "Vapid Dominator GTX",
-      "category": "vehicles",
-      "rate": "30% OFF",
-      "discount": "30% OFF",
-      "badgeClass": "rate-30"
-    },
-    {
-      "name": "RC Bandito",
-      "item": "RC Bandito",
-      "category": "vehicles",
-      "rate": "30% OFF",
-      "discount": "30% OFF",
-      "badgeClass": "rate-30"
-    },
-    {
-      "name": "Western Company Cargobob",
-      "item": "Western Company Cargobob",
-      "category": "vehicles",
-      "rate": "30% OFF",
-      "discount": "30% OFF",
-      "badgeClass": "rate-30"
-    },
-    {
-      "name": "Buckingham Shamal",
-      "item": "Buckingham Shamal",
+      "name": "Karin Sultan Classic",
+      "item": "Karin Sultan Classic",
       "category": "vehicles",
       "rate": "30% OFF",
       "discount": "30% OFF",
@@ -254,11 +239,11 @@
     },
     {
       "day": "Saturday",
-      "task": "Beat the Vinewood Bowl Time Trial or a Salvage Yard Robbery"
+      "task": "Beat the Power Station Time Trial or a Salvage Yard Robbery"
     },
     {
       "day": "Sunday",
-      "task": "Spin the Lucky Wheel for the Gallivanter Baller ST-D"
+      "task": "Spin the Lucky Wheel for the Vapid Caracara 6×6"
     },
     {
       "day": "Monday",
@@ -270,7 +255,7 @@
     },
     {
       "day": "Wednesday",
-      "task": "Visit the Gun Van and finish Complete 3 Gerald’s Last Play Missions"
+      "task": "Visit the Gun Van and finish 3 Premium Deluxe Repo Work Missions"
     }
   ]
 }
