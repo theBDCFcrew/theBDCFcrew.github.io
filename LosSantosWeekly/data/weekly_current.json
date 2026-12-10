@@ -1,85 +1,91 @@
 {
-  "title": "Weekly Bonuses and Discounts - December 3rd to December 10th",
-  "eventTitle": "3X Operation Paper Trail & Money Laundering Missions, 2X All FIB Files & Community Combat Series",
-  "eventDesc": "Earn 3X on Operation Paper Trail and Money Laundering Missions, 2X on All FIB Files and Community Combat Series and FIB Priority File: The Black Box File, plus spin for the Grotti Itali GTO ($1,965,000) and win the Vapid Clique Wagon ($1,205,000)!",
-  "dateRange": "Dec 3 – 10, 2026",
-  "podiumVehicle": "Grotti Itali GTO",
+  "title": "Weekly Bonuses and Discounts - December 10th to December 17th",
+  "eventTitle": "4X Junk Energy Skydives, 3X Project Overthrow, 2X Air Freight Cargo Sell Missions & LSA Operations",
+  "eventDesc": "Earn 4X on Junk Energy Skydives, 3X on Project Overthrow, 2X on Air Freight Cargo Sell Missions and LSA Operations and Flight School Lessons and LSA Operations and Stockpile and Community Race Series and FIB Priority File: The Brute Force File, plus spin for the Lampadati Tigon ($2,310,000) and win the Truffade Z-Type ($950,000)!",
+  "dateRange": "Dec 10 – 17, 2026",
+  "podiumVehicle": "Lampadati Tigon",
   "prizeRide": {
-    "vehicle": "Vapid Clique Wagon",
-    "condition": "Place Top 3 in a LS Car Meet Series Race for 4 days in a row"
+    "vehicle": "Truffade Z-Type",
+    "condition": "Place Top 5 in a LS Car Meet Series Race"
   },
   "weeklyChallenge": {
-    "task": "Complete five FIB Files",
+    "task": "Complete one Project Overthrow Mission",
     "reward": "GTA$100,000"
   },
   "timeTrials": {
-    "regular": "Raton Canyon",
-    "hsw": "Terminal",
-    "premiumRace": "Art to Art"
+    "regular": "Down Chiliad",
+    "hsw": "Pacific Bluffs",
+    "premiumRace": "Cutting Coroners"
   },
-  "hswTestRide": "Karin S95",
+  "hswTestRide": "Benefactor Stirling GT",
   "testRides": [
-    "Übermacht Cypher",
-    "Coil Raiden",
-    "Progen Itali GTB"
+    "Bravado Gauntlet Hellfire",
+    "Lampadati Cinquemila",
+    "Coil Brawler"
   ],
   "salvageRobberies": [
     {
-      "robbery": "The McTony Robbery",
-      "target": "Albany Hermes",
-      "value": "~$325,000 – $375,000",
-      "claimable": false
-    },
-    {
-      "robbery": "The Podium Robbery",
-      "target": "Benefactor Stirling GT",
-      "value": "~$300,000 – $390,000",
-      "claimable": false
-    },
-    {
       "robbery": "The Gangbanger Robbery",
-      "target": "Lampadati Corsita",
+      "target": "Albany Hermes",
       "value": "~$300,000 – $400,000",
+      "claimable": false
+    },
+    {
+      "robbery": "The Cargo Ship Robbery",
+      "target": "Bravado Gauntlet Hellfire",
+      "value": "~$350,000 – $400,000",
+      "claimable": false
+    },
+    {
+      "robbery": "The Duggan Robbery",
+      "target": "Vysser Neo",
+      "value": "~$350,000 – $400,000",
       "claimable": false
     }
   ],
-  "fibPriorityFile": "The Black Box File (2X GTA$ & RP)",
+  "fibPriorityFile": "The Brute Force File (2X GTA$ & RP)",
   "kortzTargets": [
     "Teckels",
-    "A Cast of Characters",
-    "Mi O Melee"
+    "Brother Brother",
+    "The Girl With the Pearl Necklace"
   ],
   "luxuryAutos": [
-    "Pfister X-treme",
-    "Pegassi Horus"
+    "Karin Woodlander",
+    "Progen Luiva"
   ],
   "pdmShowroom": [
-    "Vulcar Warrener HKR",
-    "Grotti Stinger GT",
-    "Declasse Yosemite 1500",
-    "Albany V-STR",
-    "Ocelot Penetrator"
+    "Zirconium Journey II",
+    "Fathom FR36",
+    "Vapid GB200",
+    "Dinka RT3000",
+    "Lampadati Casco"
   ],
   "gunVan": [
-    "Compact EMP Launcher (10%, GTA+ 20%)",
-    "Compact Rifle (10%, GTA+ 20%)",
-    "MG (10%, GTA+ 20%)",
-    "Machete (10%, GTA+ 20%)",
-    "El Strickler (10%, GTA+ 30%)",
-    "Tactical SMG (30%, GTA+ 30%)",
-    "Knife – FREE (100% Off)",
-    "Baseball Bat – FREE (100% Off)",
-    "Throwables: Sticky Bombs, Proximity Mines, Molotov (10%, GTA+ 20%)",
-    "Body Armor: All Types (10%, GTA+ 80%)"
+    "Battle Rifle (10%, GTA+ 20%)",
+    "Combat Shotgun (10%, GTA+ 20%)",
+    "Railgun (10%, GTA+ 20%)",
+    "RPG (10%, GTA+ 20%)",
+    "Nightstick (10%, GTA+ 20%)",
+    "Micro SMG (10%, GTA+ 20%)",
+    "Battle Rifle (30%, GTA+ 30%)",
+    "Throwables: Tear Gas, Proximity Mines, Molotov (10%, GTA+ 20%)",
+    "Body Armor: All Types (10%, GTA+ 20%)"
   ],
   "bonuses": [
+    {
+      "multiplier": "4X",
+      "label": "4X GTA$ & RP",
+      "tier": "4x",
+      "items": [
+        "Junk Energy Skydives"
+      ]
+    },
     {
       "multiplier": "3X",
       "label": "3X GTA$ & RP",
       "tier": "3x",
       "items": [
-        "Operation Paper Trail",
-        "Money Laundering Missions"
+        "Project Overthrow"
       ]
     },
     {
@@ -87,9 +93,13 @@
       "label": "2X GTA$ & RP",
       "tier": "2x",
       "items": [
-        "All FIB Files",
-        "Community Combat Series",
-        "FIB Priority File: The Black Box File"
+        "Air Freight Cargo Sell Missions",
+        "LSA Operations",
+        "Flight School Lessons",
+        "LSA Operations",
+        "Stockpile",
+        "Community Race Series",
+        "FIB Priority File: The Brute Force File"
       ]
     },
     {
@@ -103,128 +113,80 @@
   ],
   "discounts": [
     {
-      "name": "El Strickler (Gun Van – GTA+)",
-      "item": "El Strickler (Gun Van – GTA+)",
+      "name": "Battle Rifle (Gun Van)",
+      "item": "Battle Rifle (Gun Van)",
       "category": "weapons",
       "rate": "30% OFF",
       "discount": "30% OFF",
       "badgeClass": "rate-30"
     },
     {
-      "name": "Tactical SMG (Gun Van)",
-      "item": "Tactical SMG (Gun Van)",
-      "category": "weapons",
-      "rate": "30% OFF",
-      "discount": "30% OFF",
-      "badgeClass": "rate-30"
-    },
-    {
-      "name": "Knife (Gun Van)",
-      "item": "Knife (Gun Van)",
-      "category": "weapons",
-      "rate": "100% FREE",
-      "discount": "100% FREE",
-      "badgeClass": "rate-free"
-    },
-    {
-      "name": "Baseball Bat (Gun Van)",
-      "item": "Baseball Bat (Gun Van)",
-      "category": "weapons",
-      "rate": "100% FREE",
-      "discount": "100% FREE",
-      "badgeClass": "rate-free"
-    },
-    {
-      "name": "All Body Armor (Gun Van – GTA+)",
-      "item": "All Body Armor (Gun Van – GTA+)",
-      "category": "weapons",
-      "rate": "80% OFF",
-      "discount": "80% OFF",
-      "badgeClass": "rate-50"
-    },
-    {
-      "name": "Garment Factory",
-      "item": "Garment Factory",
-      "category": "vehicles",
+      "name": "Mammoth Avenger including Upgrades and Modifications",
+      "item": "Mammoth Avenger including Upgrades and Modifications",
+      "category": "properties",
       "rate": "40% OFF",
       "discount": "40% OFF",
       "badgeClass": "rate-40"
     },
     {
-      "name": "Albany V-STR",
-      "item": "Albany V-STR",
+      "name": "Bravado Gauntlet Hellfire",
+      "item": "Bravado Gauntlet Hellfire",
       "category": "vehicles",
       "rate": "30% OFF",
       "discount": "30% OFF",
       "badgeClass": "rate-30"
     },
     {
-      "name": "Benefactor Turreted Limo",
-      "item": "Benefactor Turreted Limo",
+      "name": "Coil Brawler",
+      "item": "Coil Brawler",
       "category": "vehicles",
       "rate": "30% OFF",
       "discount": "30% OFF",
       "badgeClass": "rate-30"
     },
     {
-      "name": "BF Surfer Custom",
-      "item": "BF Surfer Custom",
+      "name": "Dinka RT3000",
+      "item": "Dinka RT3000",
       "category": "vehicles",
       "rate": "30% OFF",
       "discount": "30% OFF",
       "badgeClass": "rate-30"
     },
     {
-      "name": "Coil Raiden",
-      "item": "Coil Raiden",
+      "name": "Fathom FR36",
+      "item": "Fathom FR36",
       "category": "vehicles",
       "rate": "30% OFF",
       "discount": "30% OFF",
       "badgeClass": "rate-30"
     },
     {
-      "name": "Declasse Yosemite 1500",
-      "item": "Declasse Yosemite 1500",
+      "name": "Lampadati Casco",
+      "item": "Lampadati Casco",
       "category": "vehicles",
       "rate": "30% OFF",
       "discount": "30% OFF",
       "badgeClass": "rate-30"
     },
     {
-      "name": "Grotti Stinger GT",
-      "item": "Grotti Stinger GT",
+      "name": "Lampadati Cinquemila",
+      "item": "Lampadati Cinquemila",
       "category": "vehicles",
       "rate": "30% OFF",
       "discount": "30% OFF",
       "badgeClass": "rate-30"
     },
     {
-      "name": "Ocelot Penetrator",
-      "item": "Ocelot Penetrator",
+      "name": "Vapid GB200",
+      "item": "Vapid GB200",
       "category": "vehicles",
       "rate": "30% OFF",
       "discount": "30% OFF",
       "badgeClass": "rate-30"
     },
     {
-      "name": "Progen Itali GTB",
-      "item": "Progen Itali GTB",
-      "category": "vehicles",
-      "rate": "30% OFF",
-      "discount": "30% OFF",
-      "badgeClass": "rate-30"
-    },
-    {
-      "name": "Übermacht Cypher",
-      "item": "Übermacht Cypher",
-      "category": "vehicles",
-      "rate": "30% OFF",
-      "discount": "30% OFF",
-      "badgeClass": "rate-30"
-    },
-    {
-      "name": "Vulcar Warrener HKR",
-      "item": "Vulcar Warrener HKR",
+      "name": "Zirconium Journey II",
+      "item": "Zirconium Journey II",
       "category": "vehicles",
       "rate": "30% OFF",
       "discount": "30% OFF",
@@ -232,38 +194,36 @@
     }
   ],
   "specialRewards": [
-    "Kortz Center Heist No-Death Completion Bonus (GTA$400,000)",
-    "Free Knife in the Gun Van",
-    "Free Baseball Bat in the Gun Van"
+    "Kortz Center Heist No-Death Completion Bonus (GTA$400,000)"
   ],
   "dailyObjectives": [
     {
       "day": "Thursday",
-      "task": "Participate in Operation Paper Trail"
+      "task": "Participate in Junk Energy Skydives"
     },
     {
       "day": "Friday",
-      "task": "Complete 1 All FIB Files"
+      "task": "Complete 1 Project Overthrow"
     },
     {
       "day": "Saturday",
-      "task": "Beat the Raton Canyon Time Trial or a Salvage Yard Robbery"
+      "task": "Beat the Down Chiliad Time Trial or a Salvage Yard Robbery"
     },
     {
       "day": "Sunday",
-      "task": "Spin the Lucky Wheel for the Grotti Itali GTO"
+      "task": "Spin the Lucky Wheel for the Lampadati Tigon"
     },
     {
       "day": "Monday",
-      "task": "Compete in LS Car Meet (Place Top 3 in a LS Car Meet Series Race for 4 days in a row)"
+      "task": "Compete in LS Car Meet (Place Top 5 in a LS Car Meet Series Race)"
     },
     {
       "day": "Tuesday",
-      "task": "Play 1 Kortz Center Heist No-Death Completion Bonus"
+      "task": "Play 1 Air Freight Cargo Sell Missions"
     },
     {
       "day": "Wednesday",
-      "task": "Visit the Gun Van and finish Complete five FIB Files"
+      "task": "Visit the Gun Van and finish Complete one Project Overthrow Mission"
     }
   ]
 }
