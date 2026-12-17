@@ -1,91 +1,86 @@
 {
-  "title": "Weekly Bonuses and Discounts - December 10th to December 17th",
-  "eventTitle": "4X Junk Energy Skydives, 3X Project Overthrow, 2X Air Freight Cargo Sell Missions & LSA Operations",
-  "eventDesc": "Earn 4X on Junk Energy Skydives, 3X on Project Overthrow, 2X on Air Freight Cargo Sell Missions and LSA Operations and Flight School Lessons and LSA Operations and Stockpile and Community Race Series and FIB Priority File: The Brute Force File, plus spin for the Lampadati Tigon ($2,310,000) and win the Truffade Z-Type ($950,000)!",
-  "dateRange": "Dec 10 – 17, 2026",
-  "podiumVehicle": "Lampadati Tigon",
+  "title": "Weekly Bonuses and Discounts - December 17th to December 22nd",
+  "eventTitle": "3X Snowball Deathmatches, 2X Holiday Adversary Modes: Entourage & Beast vs. Slasher & Community Series, 5X Pizza Deliveries",
+  "eventDesc": "Earn 3X on Snowball Deathmatches, 2X on Holiday Adversary Modes: Entourage (Festive Remix) & Beast vs. Slasher and Community Series and Cocaine Sell Missions and Street Dealers and FIB Priority File: The Fine Art File, 5X on Pizza Deliveries, plus spin for the Nagasaki Shinobi ($2,480,500) and win the Übermacht SC1 ($950,000)!",
+  "dateRange": "Dec 17 – 22, 2026",
+  "podiumVehicle": "Nagasaki Shinobi",
   "prizeRide": {
-    "vehicle": "Truffade Z-Type",
-    "condition": "Place Top 5 in a LS Car Meet Series Race"
+    "vehicle": "Übermacht SC1",
+    "condition": "Place Top 4 in a LS Car Meet Series Race for 3 days in a row"
   },
   "weeklyChallenge": {
-    "task": "Complete one Project Overthrow Mission",
-    "reward": "GTA$100,000"
+    "task": "Win five Adversary Modes",
+    "reward": "GTA$200,000"
   },
   "timeTrials": {
-    "regular": "Down Chiliad",
-    "hsw": "Pacific Bluffs",
-    "premiumRace": "Cutting Coroners"
+    "regular": "Elysian Island",
+    "hsw": "North Chumash",
+    "premiumRace": "Crossing Paths"
   },
-  "hswTestRide": "Benefactor Stirling GT",
+  "hswTestRide": "Penaud La Coureuse",
   "testRides": [
-    "Bravado Gauntlet Hellfire",
-    "Lampadati Cinquemila",
-    "Coil Brawler"
+    "Pegassi Tempesta",
+    "Pfister Neon",
+    "Schyster Deviant"
   ],
   "salvageRobberies": [
     {
-      "robbery": "The Gangbanger Robbery",
-      "target": "Albany Hermes",
-      "value": "~$300,000 – $400,000",
-      "claimable": false
-    },
-    {
       "robbery": "The Cargo Ship Robbery",
-      "target": "Bravado Gauntlet Hellfire",
+      "target": "Överflöd Autarch (claimable, LS Pounders plate)",
       "value": "~$350,000 – $400,000",
+      "claimable": true
+    },
+    {
+      "robbery": "The McTony Robbery",
+      "target": "Benefactor Stirling GT",
+      "value": "~$325,000 – $375,000",
       "claimable": false
     },
     {
-      "robbery": "The Duggan Robbery",
-      "target": "Vysser Neo",
-      "value": "~$350,000 – $400,000",
+      "robbery": "The Podium Robbery",
+      "target": "Pegassi Torero",
+      "value": "~$300,000 – $390,000",
       "claimable": false
     }
   ],
-  "fibPriorityFile": "The Brute Force File (2X GTA$ & RP)",
+  "fibPriorityFile": "The Fine Art File (2X GTA$ & RP)",
   "kortzTargets": [
     "Teckels",
-    "Brother Brother",
-    "The Girl With the Pearl Necklace"
+    "Gone To Seed",
+    "Chat on Fruit"
   ],
   "luxuryAutos": [
-    "Karin Woodlander",
-    "Progen Luiva"
+    "Annis Hardy",
+    "Benefactor LRC GT"
   ],
   "pdmShowroom": [
-    "Zirconium Journey II",
-    "Fathom FR36",
-    "Vapid GB200",
-    "Dinka RT3000",
-    "Lampadati Casco"
+    "HVY Nightshark (It’s a Wrap livery)",
+    "BF Dune FAV (Candy Cane livery)",
+    "Ocelot Ardent (Blue Tartan livery)",
+    "Übermacht Revolter (Blue Tartan livery)",
+    "Maxwell Vagrant"
   ],
   "gunVan": [
-    "Battle Rifle (10%, GTA+ 20%)",
-    "Combat Shotgun (10%, GTA+ 20%)",
-    "Railgun (10%, GTA+ 20%)",
-    "RPG (10%, GTA+ 20%)",
-    "Nightstick (10%, GTA+ 20%)",
-    "Micro SMG (10%, GTA+ 20%)",
-    "Battle Rifle (30%, GTA+ 30%)",
-    "Throwables: Tear Gas, Proximity Mines, Molotov (10%, GTA+ 20%)",
+    "Candy Cane – FREE (100% Off)",
+    "Snowball Launcher – FREE (100% Off)",
+    "Firework Launcher – FREE (100% Off)",
+    "Widowmaker (10%, GTA+ FREE)",
+    "El Strickler (10%, GTA+ FREE)",
+    "Stun Gun (10%, GTA+ FREE)",
+    "Railgun (10%, GTA+ FREE)",
+    "Unholy Hellbringer (10%, GTA+ FREE)",
+    "Up-n-Atomizer (10%, GTA+ FREE)",
+    "Widowmaker (50%, GTA+ 50%)",
+    "Throwables: Molotovs, Tear Gas#, Sticky Bombs (10%, GTA+ FREE)",
     "Body Armor: All Types (10%, GTA+ 20%)"
   ],
   "bonuses": [
-    {
-      "multiplier": "4X",
-      "label": "4X GTA$ & RP",
-      "tier": "4x",
-      "items": [
-        "Junk Energy Skydives"
-      ]
-    },
     {
       "multiplier": "3X",
       "label": "3X GTA$ & RP",
       "tier": "3x",
       "items": [
-        "Project Overthrow"
+        "Snowball Deathmatches"
       ]
     },
     {
@@ -93,13 +88,11 @@
       "label": "2X GTA$ & RP",
       "tier": "2x",
       "items": [
-        "Air Freight Cargo Sell Missions",
-        "LSA Operations",
-        "Flight School Lessons",
-        "LSA Operations",
-        "Stockpile",
-        "Community Race Series",
-        "FIB Priority File: The Brute Force File"
+        "Holiday Adversary Modes: Entourage (Festive Remix) & Beast vs. Slasher",
+        "Community Series",
+        "Cocaine Sell Missions",
+        "Street Dealers",
+        "FIB Priority File: The Fine Art File"
       ]
     },
     {
@@ -109,84 +102,220 @@
       "items": [
         "Kortz Center Heist No-Death Completion Bonus (GTA$400,000) (+ First-Time Bonus Reset)"
       ]
+    },
+    {
+      "multiplier": "5X",
+      "label": "5X GTA$ & RP",
+      "tier": "5x",
+      "items": [
+        "Pizza Deliveries"
+      ]
     }
   ],
   "discounts": [
     {
-      "name": "Battle Rifle (Gun Van)",
-      "item": "Battle Rifle (Gun Van)",
+      "name": "Candy Cane (Gun Van)",
+      "item": "Candy Cane (Gun Van)",
       "category": "weapons",
-      "rate": "30% OFF",
-      "discount": "30% OFF",
-      "badgeClass": "rate-30"
+      "rate": "100% FREE",
+      "discount": "100% FREE",
+      "badgeClass": "rate-free"
     },
     {
-      "name": "Mammoth Avenger including Upgrades and Modifications",
-      "item": "Mammoth Avenger including Upgrades and Modifications",
+      "name": "Snowball Launcher (Gun Van)",
+      "item": "Snowball Launcher (Gun Van)",
+      "category": "weapons",
+      "rate": "100% FREE",
+      "discount": "100% FREE",
+      "badgeClass": "rate-free"
+    },
+    {
+      "name": "Firework Launcher (Gun Van)",
+      "item": "Firework Launcher (Gun Van)",
+      "category": "weapons",
+      "rate": "100% FREE",
+      "discount": "100% FREE",
+      "badgeClass": "rate-free"
+    },
+    {
+      "name": "Widowmaker (Gun Van)",
+      "item": "Widowmaker (Gun Van)",
+      "category": "weapons",
+      "rate": "100% FREE",
+      "discount": "100% FREE",
+      "badgeClass": "rate-free"
+    },
+    {
+      "name": "El Strickler (Gun Van)",
+      "item": "El Strickler (Gun Van)",
+      "category": "weapons",
+      "rate": "100% FREE",
+      "discount": "100% FREE",
+      "badgeClass": "rate-free"
+    },
+    {
+      "name": "Stun Gun (Gun Van)",
+      "item": "Stun Gun (Gun Van)",
+      "category": "weapons",
+      "rate": "100% FREE",
+      "discount": "100% FREE",
+      "badgeClass": "rate-free"
+    },
+    {
+      "name": "Railgun (Gun Van)",
+      "item": "Railgun (Gun Van)",
+      "category": "weapons",
+      "rate": "100% FREE",
+      "discount": "100% FREE",
+      "badgeClass": "rate-free"
+    },
+    {
+      "name": "Unholy Hellbringer (Gun Van)",
+      "item": "Unholy Hellbringer (Gun Van)",
+      "category": "weapons",
+      "rate": "100% FREE",
+      "discount": "100% FREE",
+      "badgeClass": "rate-free"
+    },
+    {
+      "name": "Up-n-Atomizer (Gun Van)",
+      "item": "Up-n-Atomizer (Gun Van)",
+      "category": "weapons",
+      "rate": "100% FREE",
+      "discount": "100% FREE",
+      "badgeClass": "rate-free"
+    },
+    {
+      "name": "Widowmaker (Gun Van)",
+      "item": "Widowmaker (Gun Van)",
+      "category": "weapons",
+      "rate": "50% OFF",
+      "discount": "50% OFF",
+      "badgeClass": "rate-50"
+    },
+    {
+      "name": "HSW Upgrades",
+      "item": "HSW Upgrades",
       "category": "properties",
       "rate": "40% OFF",
       "discount": "40% OFF",
       "badgeClass": "rate-40"
     },
     {
-      "name": "Bravado Gauntlet Hellfire",
-      "item": "Bravado Gauntlet Hellfire",
+      "name": "BF Dune FAV",
+      "item": "BF Dune FAV",
       "category": "vehicles",
       "rate": "30% OFF",
       "discount": "30% OFF",
       "badgeClass": "rate-30"
     },
     {
-      "name": "Coil Brawler",
-      "item": "Coil Brawler",
+      "name": "Classique Broadway",
+      "item": "Classique Broadway",
       "category": "vehicles",
       "rate": "30% OFF",
       "discount": "30% OFF",
       "badgeClass": "rate-30"
     },
     {
-      "name": "Dinka RT3000",
-      "item": "Dinka RT3000",
+      "name": "Declasse Drift Yosemite",
+      "item": "Declasse Drift Yosemite",
       "category": "vehicles",
       "rate": "30% OFF",
       "discount": "30% OFF",
       "badgeClass": "rate-30"
     },
     {
-      "name": "Fathom FR36",
-      "item": "Fathom FR36",
+      "name": "Declasse Tulip M-100",
+      "item": "Declasse Tulip M-100",
       "category": "vehicles",
       "rate": "30% OFF",
       "discount": "30% OFF",
       "badgeClass": "rate-30"
     },
     {
-      "name": "Lampadati Casco",
-      "item": "Lampadati Casco",
+      "name": "Grotti Turismo Classic",
+      "item": "Grotti Turismo Classic",
       "category": "vehicles",
       "rate": "30% OFF",
       "discount": "30% OFF",
       "badgeClass": "rate-30"
     },
     {
-      "name": "Lampadati Cinquemila",
-      "item": "Lampadati Cinquemila",
+      "name": "HVY Nightshark",
+      "item": "HVY Nightshark",
       "category": "vehicles",
       "rate": "30% OFF",
       "discount": "30% OFF",
       "badgeClass": "rate-30"
     },
     {
-      "name": "Vapid GB200",
-      "item": "Vapid GB200",
+      "name": "Invetero Coquette D1",
+      "item": "Invetero Coquette D1",
       "category": "vehicles",
       "rate": "30% OFF",
       "discount": "30% OFF",
       "badgeClass": "rate-30"
     },
     {
-      "name": "Zirconium Journey II",
-      "item": "Zirconium Journey II",
+      "name": "Maxwell Vagrant",
+      "item": "Maxwell Vagrant",
+      "category": "vehicles",
+      "rate": "30% OFF",
+      "discount": "30% OFF",
+      "badgeClass": "rate-30"
+    },
+    {
+      "name": "Ocelot Ardent",
+      "item": "Ocelot Ardent",
+      "category": "vehicles",
+      "rate": "30% OFF",
+      "discount": "30% OFF",
+      "badgeClass": "rate-30"
+    },
+    {
+      "name": "Pegassi Tempesta",
+      "item": "Pegassi Tempesta",
+      "category": "vehicles",
+      "rate": "30% OFF",
+      "discount": "30% OFF",
+      "badgeClass": "rate-30"
+    },
+    {
+      "name": "Pfister Neon",
+      "item": "Pfister Neon",
+      "category": "vehicles",
+      "rate": "30% OFF",
+      "discount": "30% OFF",
+      "badgeClass": "rate-30"
+    },
+    {
+      "name": "Schyster Deviant",
+      "item": "Schyster Deviant",
+      "category": "vehicles",
+      "rate": "30% OFF",
+      "discount": "30% OFF",
+      "badgeClass": "rate-30"
+    },
+    {
+      "name": "Übermacht Revolter",
+      "item": "Übermacht Revolter",
+      "category": "vehicles",
+      "rate": "30% OFF",
+      "discount": "30% OFF",
+      "badgeClass": "rate-30"
+    },
+    {
+      "name": "Vapid Trophy Truck",
+      "item": "Vapid Trophy Truck",
+      "category": "vehicles",
+      "rate": "30% OFF",
+      "discount": "30% OFF",
+      "badgeClass": "rate-30"
+    },
+    {
+      "name": "Vapid Winky",
+      "item": "Vapid Winky",
       "category": "vehicles",
       "rate": "30% OFF",
       "discount": "30% OFF",
@@ -194,36 +323,45 @@
     }
   ],
   "specialRewards": [
-    "Kortz Center Heist No-Death Completion Bonus (GTA$400,000)"
+    "Kortz Center Heist No-Death Completion Bonus (GTA$400,000)",
+    "Free Candy Cane in the Gun Van",
+    "Free Snowball Launcher in the Gun Van",
+    "Free Firework Launcher in the Gun Van",
+    "Free Widowmaker in the Gun Van",
+    "Free El Strickler in the Gun Van",
+    "Free Stun Gun in the Gun Van",
+    "Free Railgun in the Gun Van",
+    "Free Unholy Hellbringer in the Gun Van",
+    "Free Up-n-Atomizer in the Gun Van"
   ],
   "dailyObjectives": [
     {
       "day": "Thursday",
-      "task": "Participate in Junk Energy Skydives"
+      "task": "Participate in Snowball Deathmatches"
     },
     {
       "day": "Friday",
-      "task": "Complete 1 Project Overthrow"
+      "task": "Complete 1 Holiday Adversary Modes: Entourage & Beast vs. Slasher"
     },
     {
       "day": "Saturday",
-      "task": "Beat the Down Chiliad Time Trial or a Salvage Yard Robbery"
+      "task": "Beat the Elysian Island Time Trial or a Salvage Yard Robbery"
     },
     {
       "day": "Sunday",
-      "task": "Spin the Lucky Wheel for the Lampadati Tigon"
+      "task": "Spin the Lucky Wheel for the Nagasaki Shinobi"
     },
     {
       "day": "Monday",
-      "task": "Compete in LS Car Meet (Place Top 5 in a LS Car Meet Series Race)"
+      "task": "Compete in LS Car Meet (Place Top 4 in a LS Car Meet Series Race for 3 days in a row)"
     },
     {
       "day": "Tuesday",
-      "task": "Play 1 Air Freight Cargo Sell Missions"
+      "task": "Play 1 Kortz Center Heist No-Death Completion Bonus"
     },
     {
       "day": "Wednesday",
-      "task": "Visit the Gun Van and finish Complete one Project Overthrow Mission"
+      "task": "Visit the Gun Van and finish Win five Adversary Modes"
     }
   ]
 }
