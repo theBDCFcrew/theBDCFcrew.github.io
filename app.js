@@ -83,7 +83,7 @@
     "Unholy Hellbringer (10%, GTA+ FREE)",
     "Up-n-Atomizer (10%, GTA+ FREE)",
     "Widowmaker (50%, GTA+ 50%)",
-    "Throwables: Molotovs, Tear Gas#, Sticky Bombs (10%, GTA+ FREE)",
+    "Throwables: Molotovs, Tear Gas, Sticky Bombs (10%, GTA+ FREE)",
     "Body Armor: All Types (10%, GTA+ 20%)"
   ],
   "bonuses": [
