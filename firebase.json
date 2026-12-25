@@ -4,6 +4,47 @@
   },
   "database": {
     "rules": "database.rules.json"
+  },
+  "hosting": {
+    "public": ".",
+    "ignore": [
+      "firebase.json",
+      ".firebaserc",
+      ".gitignore",
+      "firestore.rules",
+      "database.rules.json",
+      "CHANGELOG.md",
+      "README.md",
+      "GtaWeeklyUpdate.gs",
+      "**/GtaWeeklyUpdate.gs",
+      "backups/**",
+      "scripts/**",
+      ".github/**",
+      "**/.*",
+      "**/node_modules/**",
+      "**/*.zip",
+      "**/*.log"
+    ],
+    "headers": [
+      {
+        "source": "/version.json",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache, no-store, must-revalidate"
+          }
+        ]
+      },
+      {
+        "source": "/sw.js",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache, no-store, must-revalidate"
+          }
+        ]
+      }
+    ]
   }
 }
 

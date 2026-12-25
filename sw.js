@@ -1,9 +1,9 @@
 // =========================================================================
-// BDCF CREW PWA SERVICE WORKER (v3.8.13)
+// BDCF CREW PWA SERVICE WORKER (v3.8.14)
 // High-performance offline caching, asset pre-fetching & network strategy
 // =========================================================================
 
-const CACHE_NAME = 'bdcf-pwa-cache-v3.8.13';
+const CACHE_NAME = 'bdcf-pwa-cache-v3.8.14';
 
 
 

@@ -1,5 +1,12 @@
 # 🌴 Los Santos Weekly — Changelog
 
+## [3.8.14] - 2026-12-25
+- Configured Firebase Hosting for the-bdcf-crew live web app.
+- Blocked rules, configs, backups, and scripts from public deploy.
+- Added no-cache headers for version.json and service worker.
+- Deployed v3.8.14 to Firebase Hosting and GitHub Pages.
+- Bumped service worker cache and version to v3.8.14.
+
 ## [3.8.13] - 2026-12-25
 - Removed duplicate Quick Navigation links from side drawers.
 - Cleaned up drawer Actions & Tools button styling.
