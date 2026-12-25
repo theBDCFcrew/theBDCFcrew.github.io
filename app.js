@@ -7,7 +7,7 @@
   'use strict';
 
   // ── Version & App Constants ──
-  const APP_VERSION = 'v3.8.11';
+  const APP_VERSION = 'v3.8.12';
 
   // ── Default State & Fallback Current Week Data (Nov 12 – 19, 2026) ──
   const DEFAULT_WEEK_DATA = {
@@ -376,7 +376,7 @@
       "task": "Visit the Gun Van and finish Win five Adversary Modes"
     }
   ],
-  "version": "v3.8.11"
+  "version": "v3.8.12"
 };
 
 
@@ -2142,6 +2142,32 @@ function setupThursdayGtaTrigger() {
       setTimeout(() => toast.remove(), 300);
     }, 3500);
   }
+
+  // ── Stale-Tab Auto-Reload Check (60s anti-loop guard) ──
+  function initStaleTabAutoReload() {
+    const localVer = '3.8.12';
+    const guardKey = 'bdcf_auto_reload_ts';
+    async function checkRemoteVersion() {
+      try {
+        const res = await fetch('./version.json?t=' + Date.now(), { cache: 'no-store' });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data && data.forceReload === true && data.version && data.version !== localVer) {
+          const lastTs = parseInt(localStorage.getItem(guardKey) || '0', 10);
+          if (Date.now() - lastTs > 60000) {
+            localStorage.setItem(guardKey, String(Date.now()));
+            window.location.reload();
+          }
+        }
+      } catch (_) {}
+    }
+    if (document.visibilityState === 'hidden') checkRemoteVersion();
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'hidden') checkRemoteVersion();
+    });
+    setTimeout(checkRemoteVersion, 4000);
+  }
+  initStaleTabAutoReload();
 
   // ── Launch on DOM Load ──
   if (document.readyState === 'loading') {

@@ -7,7 +7,7 @@
   'use strict';
 
   // ── Version & App Constants ──
-  const APP_VERSION = 'v3.8.11';
+  const APP_VERSION = 'v3.8.12';
 
   // ── Default State & Fallback Current Week Data (Nov 12 – 19, 2026) ──
   const DEFAULT_WEEK_DATA = {
@@ -376,7 +376,7 @@
       "task": "Visit the Gun Van and finish Win five Adversary Modes"
     }
   ],
-  "version": "v3.8.11"
+  "version": "v3.8.12"
 };
 
 
@@ -1941,23 +1941,50 @@ function setupThursdayGtaTrigger() {
 
     // ── Operations Slideout Drawer ──
     const drawerToggleBtn = document.getElementById('drawerToggleBtn');
+    const mobileDockMenuBtn = document.getElementById('mobileDockMenuBtn');
     const drawerCloseBtn = document.getElementById('drawerCloseBtn');
     const drawerOverlay = document.getElementById('sideoutDrawerOverlay');
     const sideoutDrawer = document.getElementById('sideoutDrawer');
 
     function openDrawer() {
-      if (sideoutDrawer) sideoutDrawer.classList.add('open');
-      if (drawerOverlay) drawerOverlay.classList.add('open');
+      if (sideoutDrawer) {
+        sideoutDrawer.classList.add('open');
+        sideoutDrawer.setAttribute('aria-hidden', 'false');
+      }
+      if (drawerOverlay) {
+        drawerOverlay.classList.add('open');
+        drawerOverlay.setAttribute('aria-hidden', 'false');
+      }
+      if (mobileDockMenuBtn) {
+        mobileDockMenuBtn.setAttribute('aria-expanded', 'true');
+        mobileDockMenuBtn.classList.add('active');
+      }
       document.body.style.overflow = 'hidden';
     }
 
     function closeDrawer() {
-      if (sideoutDrawer) sideoutDrawer.classList.remove('open');
-      if (drawerOverlay) drawerOverlay.classList.remove('open');
+      if (sideoutDrawer) {
+        sideoutDrawer.classList.remove('open');
+        sideoutDrawer.setAttribute('aria-hidden', 'true');
+      }
+      if (drawerOverlay) {
+        drawerOverlay.classList.remove('open');
+        drawerOverlay.setAttribute('aria-hidden', 'true');
+      }
+      if (mobileDockMenuBtn) {
+        mobileDockMenuBtn.setAttribute('aria-expanded', 'false');
+        mobileDockMenuBtn.classList.remove('active');
+      }
       document.body.style.overflow = '';
     }
 
     if (drawerToggleBtn) drawerToggleBtn.addEventListener('click', openDrawer);
+    if (mobileDockMenuBtn) {
+      mobileDockMenuBtn.addEventListener('click', () => {
+        if (sideoutDrawer && sideoutDrawer.classList.contains('open')) closeDrawer();
+        else openDrawer();
+      });
+    }
     if (drawerCloseBtn) drawerCloseBtn.addEventListener('click', closeDrawer);
     if (drawerOverlay) drawerOverlay.addEventListener('click', closeDrawer);
     document.addEventListener('keydown', (e) => {
@@ -2105,20 +2132,16 @@ function setupThursdayGtaTrigger() {
     function switchMainTab(tabId) {
       // Update Tab Buttons
       document.querySelectorAll('.main-tab-btn').forEach(b => {
-        if (b.dataset.tab === tabId) {
-          b.classList.add('active');
-        } else {
-          b.classList.remove('active');
-        }
+        const isActive = b.dataset.tab === tabId;
+        b.classList.toggle('active', isActive);
+        b.setAttribute('aria-selected', isActive ? 'true' : 'false');
       });
 
       // Update Tab Panes
       document.querySelectorAll('.tab-pane').forEach(p => {
-        if (p.id === tabId) {
-          p.classList.add('active');
-        } else {
-          p.classList.remove('active');
-        }
+        const isActive = p.id === tabId;
+        p.classList.toggle('active', isActive);
+        p.setAttribute('aria-hidden', isActive ? 'false' : 'true');
       });
 
       localStorage.setItem('gta_active_tab', tabId);
@@ -2294,6 +2317,32 @@ function setupThursdayGtaTrigger() {
     }, 3500);
   }
 
+
+  // ── Stale-Tab Auto-Reload Check (60s anti-loop guard) ──
+  function initStaleTabAutoReload() {
+    const localVer = '3.8.12';
+    const guardKey = 'bdcf_auto_reload_ts';
+    async function checkRemoteVersion() {
+      try {
+        const res = await fetch('../version.json?t=' + Date.now(), { cache: 'no-store' });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data && data.forceReload === true && data.version && data.version !== localVer) {
+          const lastTs = parseInt(localStorage.getItem(guardKey) || '0', 10);
+          if (Date.now() - lastTs > 60000) {
+            localStorage.setItem(guardKey, String(Date.now()));
+            window.location.reload();
+          }
+        }
+      } catch (_) {}
+    }
+    if (document.visibilityState === 'hidden') checkRemoteVersion();
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'hidden') checkRemoteVersion();
+    });
+    setTimeout(checkRemoteVersion, 4000);
+  }
+  initStaleTabAutoReload();
 
   // ── Launch on DOM Load ──
   if (document.readyState === 'loading') {

@@ -2231,6 +2231,168 @@ body {
   max-height: calc(88vh - 65px);
 }
 
+/* =========================================================================
+   UNIFIED 4-TAB MOBILE BOTTOM DOCK & STICKY SUB-TAB PILLS (v3.8.12)
+   ========================================================================= */
+.tab-label-short {
+  display: none;
+}
+
+.bdcf-mobile-dock {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  body {
+    padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  .header-nav-row {
+    display: none !important;
+  }
+
+  .header-drawer-toggle-btn {
+    display: none !important;
+  }
+
+  .nav-container {
+    padding: 8px 12px !important;
+    gap: 6px !important;
+  }
+
+  .header-neon-skull {
+    height: 36px !important;
+  }
+
+  .top-nav {
+    position: relative !important;
+    top: auto !important;
+  }
+
+  /* Sticky Top Sub-Tab Pill Strip right below slim header */
+  .main-tabs-bar {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 950 !important;
+    background: rgba(11, 15, 25, 0.92) !important;
+    backdrop-filter: blur(16px) saturate(140%);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    border-bottom: 1px solid rgba(56, 189, 248, 0.18) !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow: hidden !important;
+  }
+
+  .main-tabs-container {
+    padding: 8px 10px !important;
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 6px !important;
+    overflow-x: hidden !important;
+  }
+
+  .main-tab-btn {
+    justify-content: center !important;
+    padding: 8px 6px !important;
+    min-height: 40px !important;
+    font-size: 11.5px !important;
+    gap: 4px !important;
+    border-radius: 999px !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    background: rgba(30, 41, 59, 0.55) !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  .main-tab-btn.active {
+    color: #ffffff !important;
+    background: linear-gradient(135deg, #06b6d4, #0284c7) !important;
+    border-color: rgba(56, 189, 248, 0.65) !important;
+    box-shadow: 0 0 14px rgba(6, 182, 212, 0.45) !important;
+  }
+
+  .tab-label-full {
+    display: none !important;
+  }
+
+  .tab-label-short {
+    display: inline !important;
+    white-space: nowrap;
+  }
+
+  .app-footer {
+    padding-bottom: calc(28px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  /* Unified 4-Tab Glassmorphic Bottom Dock */
+  .bdcf-mobile-dock {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1200;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+    padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px));
+    background: rgba(11, 13, 24, 0.88);
+    backdrop-filter: blur(18px) saturate(150%);
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
+    border-top: 1px solid rgba(168, 85, 247, 0.28);
+    box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.55);
+  }
+
+  .bdcf-dock-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    min-height: 48px;
+    padding: 6px 4px;
+    border-radius: 14px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: rgba(226, 232, 240, 0.72);
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.1;
+    text-decoration: none;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
+  }
+
+  .bdcf-dock-item:active {
+    transform: scale(0.95);
+  }
+
+  .bdcf-dock-item:focus-visible {
+    outline: 2px solid #c084fc;
+    outline-offset: 2px;
+  }
+
+  .bdcf-dock-item.active,
+  .bdcf-dock-item[aria-current="page"] {
+    color: #ffffff;
+    background: linear-gradient(135deg, rgba(168, 85, 247, 0.92), rgba(236, 72, 153, 0.85));
+    border-color: rgba(244, 114, 182, 0.55);
+    box-shadow: 0 0 18px rgba(168, 85, 247, 0.5), 0 4px 12px rgba(236, 72, 153, 0.28);
+  }
+
+  .bdcf-dock-icon {
+    font-size: 18px;
+    line-height: 1;
+  }
+
+  .bdcf-dock-label {
+    letter-spacing: 0.2px;
+    white-space: nowrap;
+  }
+}
+
 
 
 

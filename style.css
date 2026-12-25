@@ -4122,4 +4122,103 @@ body.crew-portal-body {
   }
 }
 
+/* =========================================================================
+   UNIFIED 4-TAB GLASSMORPHIC MOBILE BOTTOM DOCK (v3.8.12)
+   ========================================================================= */
+.bdcf-mobile-dock {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  body {
+    padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  .header-nav-row {
+    display: none !important;
+  }
+
+  .header-drawer-toggle-btn {
+    display: none !important;
+  }
+
+  .portal-header {
+    padding: 8px 12px;
+  }
+
+  .portal-header .header-neon-skull {
+    height: 38px;
+  }
+
+  .pwa-sticky-dock {
+    bottom: calc(78px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  .bdcf-mobile-dock {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1200;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+    padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px));
+    background: rgba(11, 13, 24, 0.88);
+    backdrop-filter: blur(18px) saturate(150%);
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
+    border-top: 1px solid rgba(168, 85, 247, 0.28);
+    box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.55);
+  }
+
+  .bdcf-dock-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    min-height: 48px;
+    padding: 6px 4px;
+    border-radius: 14px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: rgba(226, 232, 240, 0.72);
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.1;
+    text-decoration: none;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
+  }
+
+  .bdcf-dock-item:active {
+    transform: scale(0.95);
+  }
+
+  .bdcf-dock-item:focus-visible {
+    outline: 2px solid #c084fc;
+    outline-offset: 2px;
+  }
+
+  .bdcf-dock-item.active,
+  .bdcf-dock-item[aria-current="page"] {
+    color: #ffffff;
+    background: linear-gradient(135deg, rgba(168, 85, 247, 0.92), rgba(236, 72, 153, 0.85));
+    border-color: rgba(244, 114, 182, 0.55);
+    box-shadow: 0 0 18px rgba(168, 85, 247, 0.5), 0 4px 12px rgba(236, 72, 153, 0.28);
+  }
+
+  .bdcf-dock-icon {
+    font-size: 18px;
+    line-height: 1;
+  }
+
+  .bdcf-dock-label {
+    letter-spacing: 0.2px;
+    white-space: nowrap;
+  }
+}
+
 

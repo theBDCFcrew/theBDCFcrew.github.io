@@ -299,15 +299,35 @@
 
       <div class="footer-links">
         <button id="footerInstallBtn" class="footer-install-btn" style="display:none;">📲 Install Web App</button>
-        <button id="footerVersionBtn" class="footer-admin-btn" title="View Crew Updates & Changelog">⚡ v3.8.11 Updates</button>
+        <button id="footerVersionBtn" class="footer-admin-btn" title="View Crew Updates & Changelog">⚡ v3.8.12 Updates</button>
         <button id="footerAdminBtn" class="footer-admin-btn">⚙️ Admin Menu</button>
       </div>
 
     </div>
   </footer>
 
+  <!-- UNIFIED 4-TAB GLASSMORPHIC MOBILE BOTTOM DOCK (<= 768px) -->
+  <nav class="bdcf-mobile-dock" aria-label="Mobile Navigation">
+    <button type="button" class="bdcf-dock-item active" data-dock-action="theater" data-dock-tab="tab-theater" aria-current="page">
+      <span class="bdcf-dock-icon" aria-hidden="true">🎬</span>
+      <span class="bdcf-dock-label">Theater</span>
+    </button>
+    <a href="./LosSantosWeekly/" class="bdcf-dock-item" data-dock-action="weekly">
+      <span class="bdcf-dock-icon" aria-hidden="true">🌴</span>
+      <span class="bdcf-dock-label">Weekly</span>
+    </a>
+    <button type="button" class="bdcf-dock-item" data-dock-action="join" data-dock-tab="tab-join">
+      <span class="bdcf-dock-icon" aria-hidden="true">📝</span>
+      <span class="bdcf-dock-label">Join</span>
+    </button>
+    <button type="button" class="bdcf-dock-item" id="mobileDockMenuBtn" data-dock-action="menu" aria-controls="sideoutDrawer" aria-expanded="false">
+      <span class="bdcf-dock-icon" aria-hidden="true">☰</span>
+      <span class="bdcf-dock-label">Menu</span>
+    </button>
+  </nav>
+
   <!-- =========================================================================
-       POPUP MODAL WINDOW: CREW UPDATE ALERT (v3.8.11)
+       POPUP MODAL WINDOW: CREW UPDATE ALERT (v3.8.12)
        ========================================================================= -->
   <div id="updateAlertOverlay" class="update-alert-overlay" style="display: none;"></div>
   <div id="updateAlertModal" class="update-alert-modal-container" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="updateAlertTitle">
@@ -317,7 +337,7 @@
         <div>
           <div class="update-headline-row">
             <h3 id="updateAlertTitle">NEW CREW UPDATE</h3>
-            <span class="update-version-tag">v3.8.11</span>
+            <span class="update-version-tag">v3.8.12</span>
           </div>
           <p class="update-subheadline">Set-and-Forget Weekly Sync &amp; Brand Streamline</p>
         </div>
@@ -453,7 +473,7 @@
     </div>
 
     <div class="drawer-footer">
-      <span class="drawer-footer-text">The BDCF Crew Headquarters • v3.8.11</span>
+      <span class="drawer-footer-text">The BDCF Crew Headquarters • v3.8.12</span>
     </div>
   </aside>
 
@@ -1028,7 +1048,10 @@
       }
 
       // ── Main Tab Switching Engine ──
-      const savedTab = localStorage.getItem('bdcf_active_tab') || 'tab-theater';
+      const initialHash = (window.location.hash || '').toLowerCase();
+      let savedTab = localStorage.getItem('bdcf_active_tab') || 'tab-theater';
+      if (initialHash === '#join' || initialHash === '#tab-join') savedTab = 'tab-join';
+      else if (initialHash === '#theater' || initialHash === '#tab-theater') savedTab = 'tab-theater';
       switchMainTab(savedTab);
 
       document.querySelectorAll('.portal-tab-btn').forEach(btn => {
@@ -1038,10 +1061,27 @@
         });
       });
 
+      document.querySelectorAll('.bdcf-dock-item[data-dock-tab]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const tabId = btn.dataset.dockTab;
+          if (tabId) {
+            switchMainTab(tabId);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }
+        });
+      });
+
       function switchMainTab(tabId) {
         document.querySelectorAll('.portal-tab-btn').forEach(b => {
           if (b.dataset.tab === tabId) b.classList.add('active');
           else b.classList.remove('active');
+        });
+
+        document.querySelectorAll('.bdcf-dock-item[data-dock-tab]').forEach(d => {
+          const isActive = d.dataset.dockTab === tabId;
+          d.classList.toggle('active', isActive);
+          if (isActive) d.setAttribute('aria-current', 'page');
+          else d.removeAttribute('aria-current');
         });
 
         document.querySelectorAll('.portal-tab-pane').forEach(p => {
@@ -1051,6 +1091,12 @@
 
         localStorage.setItem('bdcf_active_tab', tabId);
       }
+
+      window.addEventListener('hashchange', () => {
+        const h = (window.location.hash || '').toLowerCase();
+        if (h === '#join' || h === '#tab-join') switchMainTab('tab-join');
+        else if (h === '#theater' || h === '#tab-theater') switchMainTab('tab-theater');
+      });
 
       // ── Extract YouTube Video ID from any URL format ──
       function extractYouTubeId(urlOrId) {
@@ -2787,7 +2833,7 @@ function onOpen() {
       "task": "Visit the Gun Van and finish Win five Adversary Modes"
     }
   ],
-  "version": "v3.8.11"
+  "version": "v3.8.12"
 };
 
 
@@ -3302,24 +3348,51 @@ function onOpen() {
       const drawer = document.getElementById('sideoutDrawer');
       const overlay = document.getElementById('sideoutDrawerOverlay');
       const toggleBtn = document.getElementById('drawerToggleBtn');
+      const mobileDockMenuBtn = document.getElementById('mobileDockMenuBtn');
       const closeBtn = document.getElementById('drawerCloseBtn');
       const openAdminBtn = document.getElementById('drawerOpenAdminBtn');
       const linkTheater = document.getElementById('drawerLinkTheater');
       const linkJoin = document.getElementById('drawerLinkJoin');
 
       function openDrawer() {
-        if (drawer) drawer.classList.add('open');
-        if (overlay) overlay.classList.add('open');
+        if (drawer) {
+          drawer.classList.add('open');
+          drawer.setAttribute('aria-hidden', 'false');
+        }
+        if (overlay) {
+          overlay.classList.add('open');
+          overlay.setAttribute('aria-hidden', 'false');
+        }
+        if (mobileDockMenuBtn) {
+          mobileDockMenuBtn.setAttribute('aria-expanded', 'true');
+          mobileDockMenuBtn.classList.add('active');
+        }
         document.body.style.overflow = 'hidden';
       }
 
       function closeDrawer() {
-        if (drawer) drawer.classList.remove('open');
-        if (overlay) overlay.classList.remove('open');
+        if (drawer) {
+          drawer.classList.remove('open');
+          drawer.setAttribute('aria-hidden', 'true');
+        }
+        if (overlay) {
+          overlay.classList.remove('open');
+          overlay.setAttribute('aria-hidden', 'true');
+        }
+        if (mobileDockMenuBtn) {
+          mobileDockMenuBtn.setAttribute('aria-expanded', 'false');
+          mobileDockMenuBtn.classList.remove('active');
+        }
         document.body.style.overflow = '';
       }
 
       if (toggleBtn) toggleBtn.addEventListener('click', openDrawer);
+      if (mobileDockMenuBtn) {
+        mobileDockMenuBtn.addEventListener('click', () => {
+          if (drawer && drawer.classList.contains('open')) closeDrawer();
+          else openDrawer();
+        });
+      }
       if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
       if (overlay) overlay.addEventListener('click', closeDrawer);
       document.addEventListener('keydown', (e) => {
@@ -3437,7 +3510,7 @@ function onOpen() {
     (function () {
 
       'use strict';
-      const CURRENT_APP_VERSION = 'v3.8.11';
+      const CURRENT_APP_VERSION = 'v3.8.12';
 
 
 
@@ -3673,6 +3746,34 @@ function onOpen() {
       });
     })();
 
+  </script>
+
+  <!-- STALE-TAB AUTO-RELOAD CHECK (60s anti-loop guard) -->
+  <script>
+    (function () {
+      'use strict';
+      const LOCAL_VER = '3.8.12';
+      const GUARD_KEY = 'bdcf_auto_reload_ts';
+      async function checkRemoteVersion() {
+        try {
+          const res = await fetch('./version.json?t=' + Date.now(), { cache: 'no-store' });
+          if (!res.ok) return;
+          const data = await res.json();
+          if (data && data.forceReload === true && data.version && data.version !== LOCAL_VER) {
+            const lastTs = parseInt(localStorage.getItem(GUARD_KEY) || '0', 10);
+            if (Date.now() - lastTs > 60000) {
+              localStorage.setItem(GUARD_KEY, String(Date.now()));
+              window.location.reload();
+            }
+          }
+        } catch (_) {}
+      }
+      if (document.visibilityState === 'hidden') checkRemoteVersion();
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'hidden') checkRemoteVersion();
+      });
+      setTimeout(checkRemoteVersion, 4000);
+    })();
   </script>
 
 </body>

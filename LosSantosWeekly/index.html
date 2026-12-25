@@ -103,23 +103,27 @@
 
 
   <!-- STREAMLINED MAIN TAB SWITCHER -->
-  <nav class="main-tabs-bar">
-    <div class="main-tabs-container">
-      <button class="main-tab-btn active" data-tab="tab-pane-tasks">
-        <span class="tab-icon">🎯</span>
-        <span class="tab-label">Weekly Tasks &amp; Rides</span>
+  <nav class="main-tabs-bar" aria-label="Weekly Sections">
+    <div class="main-tabs-container" role="tablist">
+      <button type="button" class="main-tab-btn active" role="tab" aria-selected="true" aria-controls="tab-pane-tasks" data-tab="tab-pane-tasks">
+        <span class="tab-icon" aria-hidden="true">🎯</span>
+        <span class="tab-label tab-label-full">Weekly Tasks &amp; Rides</span>
+        <span class="tab-label tab-label-short">Tasks</span>
       </button>
-      <button class="main-tab-btn" data-tab="tab-pane-daily">
-        <span class="tab-icon">📅</span>
-        <span class="tab-label">Daily Objectives</span>
+      <button type="button" class="main-tab-btn" role="tab" aria-selected="false" aria-controls="tab-pane-daily" data-tab="tab-pane-daily">
+        <span class="tab-icon" aria-hidden="true">📅</span>
+        <span class="tab-label tab-label-full">Daily Objectives</span>
+        <span class="tab-label tab-label-short">Daily</span>
       </button>
-      <button class="main-tab-btn" data-tab="tab-pane-bonuses">
-        <span class="tab-icon">💰</span>
-        <span class="tab-label">Bonuses &amp; Multipliers</span>
+      <button type="button" class="main-tab-btn" role="tab" aria-selected="false" aria-controls="tab-pane-bonuses" data-tab="tab-pane-bonuses">
+        <span class="tab-icon" aria-hidden="true">💰</span>
+        <span class="tab-label tab-label-full">Bonuses &amp; Multipliers</span>
+        <span class="tab-label tab-label-short">Bonuses</span>
       </button>
-      <button class="main-tab-btn" data-tab="tab-pane-discounts">
-        <span class="tab-icon">🏷️</span>
-        <span class="tab-label">Discounts &amp; Deals</span>
+      <button type="button" class="main-tab-btn" role="tab" aria-selected="false" aria-controls="tab-pane-discounts" data-tab="tab-pane-discounts">
+        <span class="tab-icon" aria-hidden="true">🏷️</span>
+        <span class="tab-label tab-label-full">Discounts &amp; Deals</span>
+        <span class="tab-label tab-label-short">Deals</span>
       </button>
     </div>
   </nav>
@@ -533,7 +537,7 @@
       <div class="footer-brand">
         <div class="footer-brand-title">
           <span>🌴 Los Santos Weekly Hub</span>
-          <span class="version-badge">v3.8.11</span>
+          <span class="version-badge">v3.8.12</span>
         </div>
 
         <p>Automated weekly operations tracking &amp; Google Sheets cloud sync.</p>
@@ -785,6 +789,26 @@
   <!-- TOAST CONTAINER -->
   <div id="toastContainer" class="toast-container"></div>
 
+
+  <!-- UNIFIED 4-TAB GLASSMORPHIC MOBILE BOTTOM DOCK (<= 768px) -->
+  <nav class="bdcf-mobile-dock" aria-label="Mobile Navigation">
+    <a href="../#tab-theater" class="bdcf-dock-item" data-dock-action="theater">
+      <span class="bdcf-dock-icon" aria-hidden="true">🎬</span>
+      <span class="bdcf-dock-label">Theater</span>
+    </a>
+    <button type="button" class="bdcf-dock-item active" data-dock-action="weekly" aria-current="page" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+      <span class="bdcf-dock-icon" aria-hidden="true">🌴</span>
+      <span class="bdcf-dock-label">Weekly</span>
+    </button>
+    <a href="../#tab-join" class="bdcf-dock-item" data-dock-action="join">
+      <span class="bdcf-dock-icon" aria-hidden="true">📝</span>
+      <span class="bdcf-dock-label">Join</span>
+    </a>
+    <button type="button" class="bdcf-dock-item" id="mobileDockMenuBtn" data-dock-action="menu" aria-controls="sideoutDrawer" aria-expanded="false">
+      <span class="bdcf-dock-icon" aria-hidden="true">☰</span>
+      <span class="bdcf-dock-label">Menu</span>
+    </button>
+  </nav>
 
   <!-- CORE SCRIPT -->
   <script src="app.js"></script>

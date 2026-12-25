@@ -1,5 +1,13 @@
 # 🌴 Los Santos Weekly — Changelog
 
+## [3.8.12] - 2026-12-25
+- Added unified four-tab glassmorphic mobile bottom navbar.
+- Added sticky top sub-tab pill strip on Weekly page.
+- Added mobile Menu drawer with secondary navigation links.
+- Added version.json stale-tab auto-reload with 60s anti-loop guard.
+- Bumped service worker cache identifier to v3.8.12.
+- Improved mobile tap targets and safe-area spacing.
+
 ## [3.8.11] - 2026-11-13
 - Updated weekly data for Nov 12 to 19 event.
 - Switched live weekly sync source from Reddit to RockstarINTEL.

@@ -1,9 +1,9 @@
 // =========================================================================
-// BDCF CREW PWA SERVICE WORKER (v3.8.11)
+// BDCF CREW PWA SERVICE WORKER (v3.8.12)
 // High-performance offline caching, asset pre-fetching & network strategy
 // =========================================================================
 
-const CACHE_NAME = 'bdcf-pwa-cache-v3.8.11';
+const CACHE_NAME = 'bdcf-pwa-cache-v3.8.12';
 
 
 
@@ -75,6 +75,8 @@ self.addEventListener('fetch', (event) => {
     url.origin.includes('youtube-nocookie.com') ||
     url.origin.includes('allorigins.win') ||
     url.origin.includes('api.github.com') ||
+    url.pathname.endsWith('/version.json') ||
+    url.pathname === '/version.json' ||
     url.searchParams.has('t')
   ) {
     return;
