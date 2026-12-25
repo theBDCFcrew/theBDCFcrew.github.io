@@ -1,9 +1,9 @@
 // =========================================================================
-// BDCF CREW PWA SERVICE WORKER (v3.8.15)
+// BDCF CREW PWA SERVICE WORKER (v3.8.16)
 // High-performance offline caching, asset pre-fetching & network strategy
 // =========================================================================
 
-const CACHE_NAME = 'bdcf-pwa-cache-v3.8.15';
+const CACHE_NAME = 'bdcf-pwa-cache-v3.8.16';
 
 
 
@@ -14,7 +14,7 @@ const CACHE_NAME = 'bdcf-pwa-cache-v3.8.15';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
-  './style.css',
+  './style.css?v=3.8.16',
   './manifest.json',
   './bdcf-neon-skull.png',
   './user-avatar.png',
@@ -24,8 +24,8 @@ const ASSETS_TO_CACHE = [
   './icon-512.png',
   './apple-touch-icon.png',
   './LosSantosWeekly/index.html',
-  './LosSantosWeekly/style.css',
-  './LosSantosWeekly/app.js'
+  './LosSantosWeekly/style.css?v=3.8.16',
+  './LosSantosWeekly/app.js?v=3.8.16'
 ];
 
 // Install Event — Pre-cache critical core shell resiliently
@@ -82,9 +82,21 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Handle static assets & navigations
+  // Handle static assets & navigations (always revalidate HTML/CSS/JS fresh)
+  const isSameOrigin = url.origin === self.location.origin;
+  const isRevalidateTarget =
+    isSameOrigin &&
+    event.request.method === 'GET' &&
+    (event.request.mode === 'navigate' || /\.(html|css|js)$/i.test(url.pathname));
+  const networkFetch = isRevalidateTarget
+    ? fetch(event.request.mode === 'navigate' ? event.request.url : event.request, {
+        cache: 'no-cache',
+        credentials: 'same-origin'
+      })
+    : fetch(event.request);
+
   event.respondWith(
-    fetch(event.request)
+    networkFetch
       .then((response) => {
         // Cache valid 200 responses
         if (response && response.status === 200 && response.type === 'basic') {

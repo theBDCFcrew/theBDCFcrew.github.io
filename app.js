@@ -7,7 +7,7 @@
   'use strict';
 
   // ── Version & App Constants ──
-  const APP_VERSION = 'v3.8.15';
+  const APP_VERSION = 'v3.8.16';
 
   // ── Default State & Fallback Current Week Data (Nov 12 – 19, 2026) ──
   const DEFAULT_WEEK_DATA = {
@@ -376,7 +376,7 @@
       "task": "Visit the Gun Van and finish Win five Adversary Modes"
     }
   ],
-  "version": "v3.8.15"
+  "version": "v3.8.16"
 };
 
 
@@ -2145,7 +2145,7 @@ function setupThursdayGtaTrigger() {
 
   // ── Stale-Tab Auto-Reload Check (60s anti-loop guard) ──
   function initStaleTabAutoReload() {
-    const localVer = '3.8.15';
+    const localVer = '3.8.16';
     const guardKey = 'bdcf_auto_reload_ts';
     async function checkRemoteVersion() {
       try {
@@ -2156,6 +2156,18 @@ function setupThursdayGtaTrigger() {
           const lastTs = parseInt(localStorage.getItem(guardKey) || '0', 10);
           if (Date.now() - lastTs > 60000) {
             localStorage.setItem(guardKey, String(Date.now()));
+            try {
+              if ('caches' in window) {
+                const keys = await caches.keys();
+                await Promise.all(keys.map(k => caches.delete(k)));
+              }
+            } catch (_) {}
+            try {
+              if ('serviceWorker' in navigator) {
+                const regs = await navigator.serviceWorker.getRegistrations();
+                await Promise.all(regs.map(r => r.update()));
+              }
+            } catch (_) {}
             window.location.reload();
           }
         }

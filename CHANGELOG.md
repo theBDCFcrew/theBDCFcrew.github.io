@@ -1,5 +1,13 @@
 # 🌴 Los Santos Weekly — Changelog
 
+## [3.8.16] - 2026-12-25
+- Set no-cache revalidation headers for HTML, CSS, and JS.
+- Added v3.8.16 query cache-busters to local stylesheets and scripts.
+- Forced service worker to revalidate core files fresh.
+- Cleared old service worker caches before auto-reload.
+- Bumped service worker cache and version to v3.8.16.
+- Deployed v3.8.16 to Firebase Hosting and GitHub Pages.
+
 ## [3.8.15] - 2026-12-25
 - Collapsed desktop headers into one slim glass navbar.
 - Centered Theater, Weekly, and Join navigation pills cleanly.
