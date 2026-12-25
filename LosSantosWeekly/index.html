@@ -35,11 +35,11 @@
 
 <body class="dark-theme">
 
-  <!-- UNIFIED TOP HEADER: BRAND ROW (SKULL & ACTIONS) + MENU NAV ROW -->
+  <!-- UNIFIED SINGLE-ROW GLASS HEADER: BRAND + CENTERED PILLS + ACTIONS -->
   <header class="top-nav">
     <div class="nav-container">
       
-      <!-- Top Row: Skull Brand Logo on Left, Operations & Avatar on Right -->
+      <!-- Single Row on Desktop: Skull Brand Logo Left, Centered Nav Pills, Operations & Avatar Right -->
       <div class="header-top-row">
         <a href="../" target="_top" class="header-brand-wrap" id="headerBrandLogo" title="The BDCF Crew Headquarters" style="text-decoration:none;">
           <img src="../bdcf-neon-skull.png" alt="BDCF Skull Logo" class="header-neon-skull" fetchpriority="high" decoding="async" />
@@ -48,6 +48,23 @@
             <span class="neon-line-bot">CREW</span>
           </div>
         </a>
+
+        <nav class="header-nav-row" aria-label="Main Navigation">
+          <div class="header-nav-pills-wrap">
+            <a href="../#tab-theater" target="_top" class="portal-tab-btn portal-nav-link" title="Open Video Theater">
+              <span class="tab-icon">🎬</span>
+              <span class="tab-label">Theater</span>
+            </a>
+            <button class="portal-tab-btn active" title="Active: Los Santos Weekly Update Hub">
+              <span class="tab-icon">🌴</span>
+              <span class="tab-label">Weekly</span>
+            </button>
+            <a href="../#tab-join" target="_top" class="portal-tab-btn portal-nav-link" title="Join The BDCF Crew">
+              <span class="tab-icon">📝</span>
+              <span class="tab-label">Join</span>
+            </a>
+          </div>
+        </nav>
 
         <div class="header-right-actions">
           <button type="button" id="headerAdminBtn" class="btn btn-outline-sm" title="Weekly Admin Manager" style="padding: 6px 10px; font-size: 12px; border-radius: 8px; font-weight:700;">
@@ -64,24 +81,6 @@
         </div>
 
       </div>
-
-      <!-- Navigation Row: Dedicated Menu Bar Below Logo -->
-      <nav class="header-nav-row" aria-label="Main Navigation">
-        <div class="header-nav-pills-wrap">
-          <a href="../#tab-theater" target="_top" class="portal-tab-btn portal-nav-link" title="Open Video Theater">
-            <span class="tab-icon">🎬</span>
-            <span class="tab-label">Theater</span>
-          </a>
-          <button class="portal-tab-btn active" title="Active: Los Santos Weekly Update Hub">
-            <span class="tab-icon">🌴</span>
-            <span class="tab-label">Weekly Update</span>
-          </button>
-          <a href="../#tab-join" target="_top" class="portal-tab-btn portal-nav-link" title="Join The BDCF Crew">
-            <span class="tab-icon">📝</span>
-            <span class="tab-label">Join Crew</span>
-          </a>
-        </div>
-      </nav>
 
     </div>
 
@@ -537,7 +536,7 @@
       <div class="footer-brand">
         <div class="footer-brand-title">
           <span>🌴 Los Santos Weekly Hub</span>
-          <span class="version-badge">v3.8.14</span>
+          <span class="version-badge">v3.8.15</span>
         </div>
 
         <p>Automated weekly operations tracking &amp; Google Sheets cloud sync.</p>

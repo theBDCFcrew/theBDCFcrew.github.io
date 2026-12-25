@@ -47,11 +47,11 @@
   </div>
   <div class="grid-texture"></div>
 
-  <!-- UNIFIED TOP HEADER: BRAND ROW (SKULL & ACTIONS) + MENU NAV ROW -->
+  <!-- UNIFIED SINGLE-ROW GLASS HEADER: BRAND + CENTERED PILLS + ACTIONS -->
   <header class="portal-header">
     <div class="header-container">
       
-      <!-- Top Row: Skull Brand Logo on Left, Operations & Avatar on Right -->
+      <!-- Single Row on Desktop: Skull Brand Logo Left, Centered Nav Pills, Operations & Avatar Right -->
       <div class="header-top-row">
         <div class="header-brand-wrap" id="headerBrandLogo" title="The BDCF Crew">
           <img src="./bdcf-neon-skull.png" alt="BDCF Skull Logo" class="header-neon-skull" fetchpriority="high" decoding="async" />
@@ -60,6 +60,23 @@
             <span class="neon-line-bot">CREW</span>
           </div>
         </div>
+
+        <nav class="header-nav-row" aria-label="Portal Navigation">
+          <div class="header-nav-pills-wrap">
+            <button class="portal-tab-btn active" data-tab="tab-theater">
+              <span class="tab-icon">🎬</span>
+              <span class="tab-label">Theater</span>
+            </button>
+            <a href="./LosSantosWeekly/" class="portal-tab-btn portal-nav-link" title="Open Los Santos Weekly Update Hub">
+              <span class="tab-icon">🌴</span>
+              <span class="tab-label">Weekly</span>
+            </a>
+            <button class="portal-tab-btn" data-tab="tab-join">
+              <span class="tab-icon">📝</span>
+              <span class="tab-label">Join</span>
+            </button>
+          </div>
+        </nav>
 
         <div class="header-right-actions">
           <button type="button" id="drawerToggleBtn" class="header-drawer-toggle-btn" aria-label="Open Operations Menu" title="Open Reset Timers, Dates &amp; Operations Menu">
@@ -72,24 +89,6 @@
           </button>
         </div>
       </div>
-
-      <!-- Navigation Row: Dedicated Menu Bar Below Logo -->
-      <nav class="header-nav-row" aria-label="Portal Navigation">
-        <div class="header-nav-pills-wrap">
-          <button class="portal-tab-btn active" data-tab="tab-theater">
-            <span class="tab-icon">🎬</span>
-            <span class="tab-label">Theater</span>
-          </button>
-          <a href="./LosSantosWeekly/" class="portal-tab-btn portal-nav-link" title="Open Los Santos Weekly Update Hub">
-            <span class="tab-icon">🌴</span>
-            <span class="tab-label">Weekly Update</span>
-          </a>
-          <button class="portal-tab-btn" data-tab="tab-join">
-            <span class="tab-icon">📝</span>
-            <span class="tab-label">Join Crew</span>
-          </button>
-        </div>
-      </nav>
 
     </div>
   </header>
@@ -299,7 +298,7 @@
 
       <div class="footer-links">
         <button id="footerInstallBtn" class="footer-install-btn" style="display:none;">📲 Install Web App</button>
-        <button id="footerVersionBtn" class="footer-admin-btn" title="View Crew Updates & Changelog">⚡ v3.8.14 Updates</button>
+        <button id="footerVersionBtn" class="footer-admin-btn" title="View Crew Updates & Changelog">⚡ v3.8.15 Updates</button>
         <button id="footerAdminBtn" class="footer-admin-btn">⚙️ Admin Menu</button>
       </div>
 
@@ -327,7 +326,7 @@
   </nav>
 
   <!-- =========================================================================
-       POPUP MODAL WINDOW: CREW UPDATE ALERT (v3.8.14)
+       POPUP MODAL WINDOW: CREW UPDATE ALERT (v3.8.15)
        ========================================================================= -->
   <div id="updateAlertOverlay" class="update-alert-overlay" style="display: none;"></div>
   <div id="updateAlertModal" class="update-alert-modal-container" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="updateAlertTitle">
@@ -337,7 +336,7 @@
         <div>
           <div class="update-headline-row">
             <h3 id="updateAlertTitle">NEW CREW UPDATE</h3>
-            <span class="update-version-tag">v3.8.14</span>
+            <span class="update-version-tag">v3.8.15</span>
           </div>
           <p class="update-subheadline">Set-and-Forget Weekly Sync &amp; Brand Streamline</p>
         </div>
@@ -456,7 +455,7 @@
     </div>
 
     <div class="drawer-footer">
-      <span class="drawer-footer-text">The BDCF Crew Headquarters • v3.8.14</span>
+      <span class="drawer-footer-text">The BDCF Crew Headquarters • v3.8.15</span>
     </div>
   </aside>
 
@@ -856,7 +855,7 @@
   <!-- =========================================================================
        HIGH-VISIBILITY STICKY PWA INSTALL DOCK / BANNER
        ========================================================================= -->
-  <aside id="pwaStickyBanner" class="pwa-sticky-dock" style="display:none;" aria-label="Install BDCF Web App">
+  <aside id="pwaStickyBanner" class="pwa-sticky-dock" style="display:none !important;" aria-hidden="true" aria-label="Install BDCF Web App">
     <div class="dock-container">
       <button type="button" id="closeDockBtn" class="dock-close-btn" aria-label="Dismiss Install Banner" title="Dismiss">✕</button>
       
@@ -2821,7 +2820,7 @@ function onOpen() {
       "task": "Visit the Gun Van and finish Win five Adversary Modes"
     }
   ],
-  "version": "v3.8.14"
+  "version": "v3.8.15"
 };
 
 
@@ -3487,7 +3486,7 @@ function onOpen() {
     (function () {
 
       'use strict';
-      const CURRENT_APP_VERSION = 'v3.8.14';
+      const CURRENT_APP_VERSION = 'v3.8.15';
 
 
 
@@ -3611,11 +3610,10 @@ function onOpen() {
       let deferredPrompt = null;
 
       function showStickyDock() {
-        if (!isStandalone && !localStorage.getItem('bdcf_dock_dismissed')) {
-          if (stickyDock) {
-            stickyDock.style.display = 'block';
-            stickyDock.classList.add('dock-slide-up');
-          }
+        // Auto-popping floating install bottom bar disabled (v3.8.15); use footer install button instead.
+        if (stickyDock) {
+          stickyDock.style.display = 'none';
+          stickyDock.classList.remove('dock-slide-up');
         }
       }
 
@@ -3664,20 +3662,16 @@ function onOpen() {
       window.addEventListener('beforeinstallprompt', (e) => {
         e.preventDefault();
         deferredPrompt = e;
-        if (!isStandalone && !localStorage.getItem('bdcf_dock_dismissed')) {
+        if (!isStandalone) {
           if (installBtn) installBtn.style.display = 'inline-flex';
           if (footerInstallBtn) footerInstallBtn.style.display = 'inline-flex';
-          showStickyDock();
         }
       });
 
-      // Show header install button and sticky dock automatically if not standalone
+      // Show on-demand footer install button if not standalone (floating bottom bar removed in v3.8.15)
       if (!isStandalone) {
         if (installBtn) installBtn.style.display = 'inline-flex';
         if (footerInstallBtn) footerInstallBtn.style.display = 'inline-flex';
-        if (!localStorage.getItem('bdcf_dock_dismissed')) {
-          setTimeout(showStickyDock, 1500);
-        }
       } else {
         // In Standalone PWA Mode
         if (installBtn) installBtn.style.display = 'none';
@@ -3729,7 +3723,7 @@ function onOpen() {
   <script>
     (function () {
       'use strict';
-      const LOCAL_VER = '3.8.14';
+      const LOCAL_VER = '3.8.15';
       const GUARD_KEY = 'bdcf_auto_reload_ts';
       async function checkRemoteVersion() {
         try {

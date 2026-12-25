@@ -1,5 +1,14 @@
 # 🌴 Los Santos Weekly — Changelog
 
+## [3.8.15] - 2026-12-25
+- Collapsed desktop headers into one slim glass navbar.
+- Centered Theater, Weekly, and Join navigation pills cleanly.
+- Kept Theater page free of Weekly sub-tabs.
+- Removed intrusive auto-popping floating install bottom bar.
+- Preserved footer install button and install guide modal.
+- Preserved mobile bottom dock and live drawer counters.
+- Bumped service worker cache and version to v3.8.15.
+
 ## [3.8.14] - 2026-12-25
 - Configured Firebase Hosting for the-bdcf-crew live web app.
 - Blocked rules, configs, backups, and scripts from public deploy.
