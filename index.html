@@ -299,7 +299,7 @@
 
       <div class="footer-links">
         <button id="footerInstallBtn" class="footer-install-btn" style="display:none;">📲 Install Web App</button>
-        <button id="footerVersionBtn" class="footer-admin-btn" title="View Crew Updates & Changelog">⚡ v3.8.12 Updates</button>
+        <button id="footerVersionBtn" class="footer-admin-btn" title="View Crew Updates & Changelog">⚡ v3.8.13 Updates</button>
         <button id="footerAdminBtn" class="footer-admin-btn">⚙️ Admin Menu</button>
       </div>
 
@@ -327,7 +327,7 @@
   </nav>
 
   <!-- =========================================================================
-       POPUP MODAL WINDOW: CREW UPDATE ALERT (v3.8.12)
+       POPUP MODAL WINDOW: CREW UPDATE ALERT (v3.8.13)
        ========================================================================= -->
   <div id="updateAlertOverlay" class="update-alert-overlay" style="display: none;"></div>
   <div id="updateAlertModal" class="update-alert-modal-container" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="updateAlertTitle">
@@ -337,7 +337,7 @@
         <div>
           <div class="update-headline-row">
             <h3 id="updateAlertTitle">NEW CREW UPDATE</h3>
-            <span class="update-version-tag">v3.8.12</span>
+            <span class="update-version-tag">v3.8.13</span>
           </div>
           <p class="update-subheadline">Set-and-Forget Weekly Sync &amp; Brand Streamline</p>
         </div>
@@ -421,7 +421,7 @@
       <!-- Active Week & Live Reset Card -->
       <div class="drawer-card drawer-timer-card">
         <div class="drawer-card-label">📅 ACTIVE GTA ONLINE WEEK</div>
-        <div class="drawer-date-badge" id="drawerDateRange">Nov 12 – 19, 2026</div>
+        <div class="drawer-date-badge" id="drawerDateRange">Dec 17 – 22, 2026</div>
         
         <div class="drawer-divider"></div>
 
@@ -446,34 +446,17 @@
         </div>
       </div>
 
-      <!-- Quick Navigation Links -->
-      <div class="drawer-section-title">🧭 QUICK NAVIGATION</div>
-      <div class="drawer-nav-list">
-        <a href="#tab-theater" class="drawer-nav-item" id="drawerLinkTheater">
-          <span class="drawer-nav-icon">🎬</span>
-          <span>Video Theater</span>
-          <span class="drawer-nav-arrow">➔</span>
-        </a>
-        <a href="./LosSantosWeekly/" class="drawer-nav-item">
-          <span class="drawer-nav-icon">🌴</span>
-          <span>Los Santos Weekly Hub</span>
-          <span class="drawer-nav-arrow">➔</span>
-        </a>
-        <a href="#tab-join" class="drawer-nav-item" id="drawerLinkJoin">
-          <span class="drawer-nav-icon">📝</span>
-          <span>Join The Crew</span>
-          <span class="drawer-nav-arrow">➔</span>
-        </a>
-        <button type="button" id="drawerOpenAdminBtn" class="drawer-nav-item" style="width:100%; border:none; text-align:left; cursor:pointer;">
-          <span class="drawer-nav-icon">⚙️</span>
-          <span>Admin &amp; Settings Hub</span>
-          <span class="drawer-nav-arrow">➔</span>
+      <!-- Actions & Tools -->
+      <div class="drawer-section-title">⚡ ACTIONS &amp; TOOLS</div>
+      <div class="drawer-actions-grid">
+        <button type="button" id="drawerOpenAdminBtn" class="btn btn-accent btn-sm full-width" style="background: linear-gradient(135deg, #a855f7, #ec4899); border:none; font-weight:700; padding:11px 14px; font-size:13px;">
+          ⚙️ Admin &amp; Settings Hub
         </button>
       </div>
     </div>
 
     <div class="drawer-footer">
-      <span class="drawer-footer-text">The BDCF Crew Headquarters • v3.8.12</span>
+      <span class="drawer-footer-text">The BDCF Crew Headquarters • v3.8.13</span>
     </div>
   </aside>
 
@@ -2369,15 +2352,18 @@ function onOpen() {
     }
 
     function updateCounterDisplays(live, total) {
-      const liveHeader  = document.getElementById('liveCountDisplay');
-      const liveFooter  = document.getElementById('footerLiveCount');
-      const totalFooter = document.getElementById('totalViewsDisplay');
+      const liveHeader   = document.getElementById('liveCountDisplay');
+      const liveFooter   = document.getElementById('footerLiveCount');
+      const totalFooter  = document.getElementById('totalViewsDisplay');
+      const drawerOnline = document.getElementById('drawerOnlineNow');
+      const drawerTotal  = document.getElementById('drawerTotalViews');
       
       if (live !== null && live !== undefined) {
         const liveVal = Math.max(1, Number(live) || 1);
         const txt = fmtCount(liveVal);
-        if (liveHeader) liveHeader.textContent = txt;
-        if (liveFooter) liveFooter.textContent = txt;
+        if (liveHeader)   liveHeader.textContent = txt;
+        if (liveFooter)   liveFooter.textContent = txt;
+        if (drawerOnline) drawerOnline.textContent = txt;
       }
       
       if (total !== null && total !== undefined) {
@@ -2385,7 +2371,9 @@ function onOpen() {
         if (totalVal > 0) {
           localStorage.setItem('bdcf_cached_total_views', String(totalVal));
         }
-        if (totalFooter) totalFooter.textContent = fmtCount(totalVal);
+        const totalTxt = fmtCount(totalVal);
+        if (totalFooter) totalFooter.textContent = totalTxt;
+        if (drawerTotal) drawerTotal.textContent = totalTxt;
       }
     }
 
@@ -2833,7 +2821,7 @@ function onOpen() {
       "task": "Visit the Gun Van and finish Win five Adversary Modes"
     }
   ],
-  "version": "v3.8.12"
+  "version": "v3.8.13"
 };
 
 
@@ -3072,17 +3060,24 @@ function onOpen() {
 
     // ── Realtime Watcher for Live Weekly Update Document in Firestore ──
     function initWeeklyFirestoreSync() {
+      const initialDrawerDateEl = document.getElementById('drawerDateRange');
+      if (initialDrawerDateEl && DEFAULT_WEEK_DATA?.dateRange) {
+        initialDrawerDateEl.textContent = DEFAULT_WEEK_DATA.dateRange;
+      }
       try {
         const weeklyDocRef = doc(db, 'weekly', 'current');
         onSnapshot(weeklyDocRef, (snap) => {
           const dateEl = document.getElementById('adminLiveWeekDate');
           const metaEl = document.getElementById('adminLiveWeekMeta');
+          const drawerDateEl = document.getElementById('drawerDateRange');
           if (snap.exists()) {
             const data = snap.data();
             const bundledTs = getWeekStartTsClient(DEFAULT_WEEK_DATA?.dateRange || DEFAULT_WEEK_DATA?.title);
             const cloudTs = getWeekStartTsClient(data.dateRange || data.title);
             if (cloudTs < bundledTs) return; // Ignore stale Firestore snapshot when bundled week is newer
-            if (dateEl) dateEl.textContent = data.dateRange || data.title || 'Live Active Week';
+            const liveDateText = data.dateRange || data.title || 'Live Active Week';
+            if (dateEl) dateEl.textContent = liveDateText;
+            if (drawerDateEl && (data.dateRange || data.title)) drawerDateEl.textContent = data.dateRange || data.title;
             if (metaEl) {
               const updatedStr = data.updatedAt && data.updatedAt.toDate ? data.updatedAt.toDate().toLocaleString() : 'Just now';
               metaEl.innerHTML = `Event: <strong>${data.eventTitle || data.title || 'Weekly Event'}</strong> • Podium: <strong>${data.podiumVehicle || 'N/A'}</strong> <span style="font-size:11px; opacity:0.7;">(Synced: ${updatedStr})</span>`;
@@ -3351,8 +3346,6 @@ function onOpen() {
       const mobileDockMenuBtn = document.getElementById('mobileDockMenuBtn');
       const closeBtn = document.getElementById('drawerCloseBtn');
       const openAdminBtn = document.getElementById('drawerOpenAdminBtn');
-      const linkTheater = document.getElementById('drawerLinkTheater');
-      const linkJoin = document.getElementById('drawerLinkJoin');
 
       function openDrawer() {
         if (drawer) {
@@ -3398,22 +3391,6 @@ function onOpen() {
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') closeDrawer();
       });
-
-      if (linkTheater) {
-        linkTheater.addEventListener('click', () => {
-          closeDrawer();
-          const tabBtn = document.querySelector('[data-tab="tab-theater"]');
-          if (tabBtn) tabBtn.click();
-        });
-      }
-
-      if (linkJoin) {
-        linkJoin.addEventListener('click', () => {
-          closeDrawer();
-          const tabBtn = document.querySelector('[data-tab="tab-join"]');
-          if (tabBtn) tabBtn.click();
-        });
-      }
 
       if (openAdminBtn) {
         openAdminBtn.addEventListener('click', () => {
@@ -3485,13 +3462,13 @@ function onOpen() {
         if (countdownEl) countdownEl.textContent = calculateNextReset();
 
         // Sync views and online stats
-        const totalViewsEl = document.getElementById('totalViewsCount');
+        const totalViewsEl = document.getElementById('totalViewsDisplay');
         const drawerViewsEl = document.getElementById('drawerTotalViews');
         if (totalViewsEl && drawerViewsEl) {
           drawerViewsEl.textContent = totalViewsEl.textContent || '—';
         }
 
-        const onlineNowEl = document.getElementById('onlineNowCount');
+        const onlineNowEl = document.getElementById('footerLiveCount') || document.getElementById('liveCountDisplay');
         const drawerOnlineEl = document.getElementById('drawerOnlineNow');
         if (onlineNowEl && drawerOnlineEl) {
           drawerOnlineEl.textContent = onlineNowEl.textContent || '1';
@@ -3510,7 +3487,7 @@ function onOpen() {
     (function () {
 
       'use strict';
-      const CURRENT_APP_VERSION = 'v3.8.12';
+      const CURRENT_APP_VERSION = 'v3.8.13';
 
 
 
@@ -3752,7 +3729,7 @@ function onOpen() {
   <script>
     (function () {
       'use strict';
-      const LOCAL_VER = '3.8.12';
+      const LOCAL_VER = '3.8.13';
       const GUARD_KEY = 'bdcf_auto_reload_ts';
       async function checkRemoteVersion() {
         try {

@@ -1,5 +1,14 @@
 # 🌴 Los Santos Weekly — Changelog
 
+## [3.8.13] - 2026-12-25
+- Removed duplicate Quick Navigation links from side drawers.
+- Cleaned up drawer Actions & Tools button styling.
+- Fixed stalled sidebar Total Views and Online Now counters.
+- Updated drawer counters directly on every stats refresh.
+- Synced Home drawer active week date with Firestore updates.
+- Replaced stale Nov 12 fallback date inside both drawers.
+- Bumped service worker cache and version to v3.8.13.
+
 ## [3.8.12] - 2026-12-25
 - Added unified four-tab glassmorphic mobile bottom navbar.
 - Added sticky top sub-tab pill strip on Weekly page.
