@@ -35,7 +35,8 @@
   <link rel="icon" type="image/svg+xml" href="./icon-192.svg" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
 
-  <link rel="stylesheet" href="style.css?v=3.8.17" />
+  <link rel="stylesheet" href="style.css?v=3.9.0" />
+  <link rel="stylesheet" href="crew-hq.css?v=3.9.0" />
 </head>
 
 <body class="crew-portal-body">
@@ -71,6 +72,11 @@
               <span class="tab-icon">🌴</span>
               <span class="tab-label">Weekly</span>
             </a>
+            <button class="portal-tab-btn" data-tab="tab-crew-hq" title="Crew HQ Member Dashboard">
+              <span class="tab-icon">🛡️</span>
+              <span class="tab-label">Crew HQ</span>
+              <span id="crewHqNavDot" class="crew-nav-lock" data-crew-nav-dot aria-label="Sign in required" title="Sign in required">🔒</span>
+            </button>
             <button class="portal-tab-btn" data-tab="tab-join">
               <span class="tab-icon">📝</span>
               <span class="tab-label">Join</span>
@@ -271,6 +277,13 @@
       </section>
     </div>
 
+    <!-- =========================================================================
+         TAB 4: CREW HQ (PROTECTED MEMBER HUB)
+         ========================================================================= -->
+    <div id="tab-crew-hq" class="portal-tab-pane">
+      <div id="crewHqRoot"></div>
+    </div>
+
   </main>
 
   <!-- FOOTER -->
@@ -298,14 +311,14 @@
 
       <div class="footer-links">
         <button id="footerInstallBtn" class="footer-install-btn" style="display:none;">📲 Install Web App</button>
-        <button id="footerVersionBtn" class="footer-admin-btn" title="View Crew Updates & Changelog">⚡ v3.8.17 Updates</button>
+        <button id="footerVersionBtn" class="footer-admin-btn" title="View Crew Updates & Changelog">⚡ v3.9.0 Updates</button>
         <button id="footerAdminBtn" class="footer-admin-btn">⚙️ Admin Menu</button>
       </div>
 
     </div>
   </footer>
 
-  <!-- UNIFIED 4-TAB GLASSMORPHIC MOBILE BOTTOM DOCK (<= 768px) -->
+  <!-- UNIFIED 5-TAB GLASSMORPHIC MOBILE BOTTOM DOCK (<= 768px) -->
   <nav class="bdcf-mobile-dock" aria-label="Mobile Navigation">
     <button type="button" class="bdcf-dock-item active" data-dock-action="theater" data-dock-tab="tab-theater" aria-current="page">
       <span class="bdcf-dock-icon" aria-hidden="true">🎬</span>
@@ -315,6 +328,11 @@
       <span class="bdcf-dock-icon" aria-hidden="true">🌴</span>
       <span class="bdcf-dock-label">Weekly</span>
     </a>
+    <button type="button" class="bdcf-dock-item" data-dock-action="crew-hq" data-dock-tab="tab-crew-hq">
+      <span class="bdcf-dock-icon" aria-hidden="true">🛡️</span>
+      <span class="bdcf-dock-label">Crew HQ</span>
+      <span id="crewHqDockDot" class="crew-nav-lock crew-dock-badge" data-crew-nav-dot aria-hidden="true">🔒</span>
+    </button>
     <button type="button" class="bdcf-dock-item" data-dock-action="join" data-dock-tab="tab-join">
       <span class="bdcf-dock-icon" aria-hidden="true">📝</span>
       <span class="bdcf-dock-label">Join</span>
@@ -326,7 +344,7 @@
   </nav>
 
   <!-- =========================================================================
-       POPUP MODAL WINDOW: CREW UPDATE ALERT (v3.8.17)
+       POPUP MODAL WINDOW: CREW UPDATE ALERT (v3.9.0)
        ========================================================================= -->
   <div id="updateAlertOverlay" class="update-alert-overlay" style="display: none;"></div>
   <div id="updateAlertModal" class="update-alert-modal-container" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="updateAlertTitle">
@@ -336,9 +354,9 @@
         <div>
           <div class="update-headline-row">
             <h3 id="updateAlertTitle">NEW CREW UPDATE</h3>
-            <span class="update-version-tag">v3.8.17</span>
+            <span class="update-version-tag">v3.9.0</span>
           </div>
-          <p class="update-subheadline">Set-and-Forget Weekly Sync &amp; Brand Streamline</p>
+          <p class="update-subheadline">Crew HQ Launch: Battle Logs, Roster &amp; Live Time Zones</p>
         </div>
       </div>
       <button id="closeUpdateAlertBtn" class="update-close-btn" aria-label="Close Update Alert">&times;</button>
@@ -348,40 +366,39 @@
     <div class="update-alert-body">
       <div class="update-featured-banner">
         <span class="update-badge-pill">🔥 WHAT'S NEW</span>
-        <p>Live Weekly Tunables sync powered by Firestore! 1-click cloud auto-fetch &amp; markdown parser in the Admin Hub broadcasts live updates to all visitors in real time.</p>
+        <p>Introducing <strong>Crew HQ</strong> — our private crew operations hub featuring Battle Logs, a Pending Queue for approvals, the Crew Roster, and Live Time Zones.</p>
       </div>
 
       <div class="update-features-list">
         <div class="update-feature-item">
-          <span class="feature-icon">📡</span>
-          <div class="feature-text">
-            <strong>Realtime Firestore Weekly Sync</strong>
-            <p>Los Santos Weekly connects live to Firestore (<code>weekly/current</code>) for instant update pushes.</p>
-          </div>
-        </div>
-
-        <div class="update-feature-item">
-          <span class="feature-icon">🚀</span>
-          <div class="feature-text">
-            <strong>1-Click Admin Fetch &amp; Publish Engine</strong>
-            <p>Auto-fetch latest tunables or paste markdown with 1-click parser to publish live to the entire crew.</p>
-          </div>
-        </div>
-
-
-        <div class="update-feature-item">
-          <span class="feature-icon">⚡</span>
-          <div class="feature-text">
-            <strong>Zero Latency Fallback Engine</strong>
-            <p>Instant cached loads with background real-time cloud sync and offline resilience.</p>
-          </div>
-        </div>
-
-        <div class="update-feature-item">
           <span class="feature-icon">🛡️</span>
           <div class="feature-text">
-            <strong>Organized Crew Database Foundation</strong>
-            <p>Structured Firestore security rules for weekly updates, archives, roster, and events.</p>
+            <strong>Crew HQ Protected Dashboard</strong>
+            <p>Sign in with your approved Google account to unlock Battle Logs, Pending Queue, Crew Roster, and Live Time Zones.</p>
+          </div>
+        </div>
+
+        <div class="update-feature-item">
+          <span class="feature-icon">⚔️</span>
+          <div class="feature-text">
+            <strong>Battle Logs &amp; Pending Queue</strong>
+            <p>Track crew activity, submit logs, and review pending approvals in real time from any device.</p>
+          </div>
+        </div>
+
+        <div class="update-feature-item">
+          <span class="feature-icon">🌍</span>
+          <div class="feature-text">
+            <strong>Crew Roster &amp; Live Time Zones</strong>
+            <p>See active members and live local clocks across the crew to coordinate heists and meets effortlessly.</p>
+          </div>
+        </div>
+
+        <div class="update-feature-item">
+          <span class="feature-icon">🔐</span>
+          <div class="feature-text">
+            <strong>3-Tier Role Access Security</strong>
+            <p>Commander, Officer, and Crew access tiers keep Admin controls private while unlocking Crew HQ for verified members.</p>
           </div>
         </div>
       </div>
@@ -455,7 +472,7 @@
     </div>
 
     <div class="drawer-footer">
-      <span class="drawer-footer-text">The BDCF Crew Headquarters • v3.8.17</span>
+      <span class="drawer-footer-text">The BDCF Crew Headquarters • v3.9.0</span>
     </div>
   </aside>
 
@@ -1033,6 +1050,7 @@
       const initialHash = (window.location.hash || '').toLowerCase();
       let savedTab = localStorage.getItem('bdcf_active_tab') || 'tab-theater';
       if (initialHash === '#join' || initialHash === '#tab-join') savedTab = 'tab-join';
+      else if (initialHash === '#crew-hq' || initialHash === '#crew' || initialHash === '#tab-crew-hq') savedTab = 'tab-crew-hq';
       else if (initialHash === '#theater' || initialHash === '#tab-theater') savedTab = 'tab-theater';
       switchMainTab(savedTab);
 
@@ -1077,6 +1095,7 @@
       window.addEventListener('hashchange', () => {
         const h = (window.location.hash || '').toLowerCase();
         if (h === '#join' || h === '#tab-join') switchMainTab('tab-join');
+        else if (h === '#crew-hq' || h === '#crew' || h === '#tab-crew-hq') switchMainTab('tab-crew-hq');
         else if (h === '#theater' || h === '#tab-theater') switchMainTab('tab-theater');
       });
 
@@ -1655,6 +1674,10 @@
       window._bdcfModalClose = closeModal;
 
       function handleAdminClick(defaultTab = 'tab-categories') {
+        if (window._bdcfIsCrew && !window._bdcfIsAdmin) {
+          switchMainTab('tab-crew-hq');
+          return;
+        }
         openModal(defaultTab);
       }
 
@@ -2165,15 +2188,67 @@ function onOpen() {
     const app      = initializeApp(firebaseConfig);
     const auth     = getAuth(app);
     const db       = getFirestore(app);
+    window._bdcfFirebase = { app, auth, db };
     const provider = new GoogleAuthProvider();
     provider.setCustomParameters({ prompt: 'select_account' });
 
-    // ── Update the header Admin button appearance ──
-    function updateAdminButton(user, isAdmin) {
+    const isLocalhostDev = window.location.hostname === 'localhost' ||
+                           window.location.hostname === '127.0.0.1';
+    const isLocalEnvironment = isLocalhostDev || window.location.protocol === 'file:';
+    const demoAuthParam = isLocalhostDev
+      ? (new URLSearchParams(window.location.search).get('demoAuth') || '').toLowerCase()
+      : '';
+
+    let _authDeniedFlag = false;
+    let _demoSignedOut = false;
+
+    // ── Update Crew HQ nav indicator (desktop pill + mobile dock) ──
+    function updateCrewNavDots(isCrew) {
+      const indicators = new Set();
+      const desktopDot = document.getElementById('crewHqNavDot');
+      if (desktopDot) indicators.add(desktopDot);
+      document.querySelectorAll('[data-crew-nav-dot]').forEach(el => indicators.add(el));
+      indicators.forEach((el) => {
+        const isDockBadge = el.id === 'crewHqDockDot' || el.classList.contains('crew-dock-badge');
+        if (isCrew) {
+          el.className = isDockBadge ? 'crew-nav-dot crew-dock-badge' : 'crew-nav-dot';
+          el.textContent = '';
+          el.setAttribute('aria-label', 'Crew HQ Unlocked');
+          el.setAttribute('title', 'Crew HQ Unlocked');
+        } else {
+          el.className = isDockBadge ? 'crew-nav-lock crew-dock-badge' : 'crew-nav-lock';
+          el.textContent = '🔒';
+          el.setAttribute('aria-label', 'Sign in required');
+          el.setAttribute('title', 'Sign in required');
+        }
+      });
+    }
+
+    // ── Update the header/footer/drawer Admin button appearance ──
+    function updateAdminButton(user, isAdmin, isCrew) {
       const headerBtn = document.getElementById('openAdminBtn');
       const footerBtn = document.getElementById('footerAdminBtn');
+      const drawerBtn = document.getElementById('drawerOpenAdminBtn');
+      const isCrewOnly = Boolean(isCrew && !isAdmin);
+
+      if (isCrewOnly) {
+        if (headerBtn) { headerBtn.style.display = 'none'; headerBtn.disabled = true; }
+        if (footerBtn) { footerBtn.style.display = 'none'; footerBtn.disabled = true; }
+        if (drawerBtn) { drawerBtn.style.display = 'none'; drawerBtn.disabled = true; }
+        return;
+      }
+
+      if (headerBtn) { headerBtn.style.display = ''; headerBtn.disabled = false; }
+      if (footerBtn) { footerBtn.style.display = ''; footerBtn.disabled = false; }
+      if (drawerBtn) { drawerBtn.style.display = ''; drawerBtn.disabled = false; }
+
       if (!user) {
-        if (headerBtn) headerBtn.innerHTML = '<span>🔑 Admin Login</span>';
+        if (headerBtn) {
+          headerBtn.textContent = '';
+          const lbl = document.createElement('span');
+          lbl.textContent = '🔑 Admin Login';
+          headerBtn.appendChild(lbl);
+        }
         if (footerBtn) footerBtn.textContent = '🔑 Admin Login';
       } else if (isAdmin) {
         const initial = (user.displayName || user.email || '?')[0].toUpperCase();
@@ -2190,6 +2265,37 @@ function onOpen() {
         if (footerBtn) footerBtn.textContent = '⚙️ Admin Menu';
       }
     }
+
+    // ── Centralized 3-tier Auth State publisher ──
+    function applyAuthState({ user = null, role = 'guest', isCrew = false, isAdmin = false, authDenied = false }) {
+      const state = {
+        user: user || null,
+        role: role || 'guest',
+        isCrew: Boolean(isCrew),
+        isAdmin: Boolean(isAdmin),
+        authDenied: Boolean(authDenied)
+      };
+      window._bdcfUser      = state.user;
+      window._bdcfRole      = state.role;
+      window._bdcfIsCrew    = state.isCrew;
+      window._bdcfIsAdmin   = state.isAdmin;
+      window._bdcfAuthState = state;
+
+      updateAdminButton(state.user, state.isAdmin, state.isCrew);
+      updateCrewNavDots(state.isCrew);
+      if (state.user && state.isAdmin) showAuthBar(state.user);
+      else hideAuthBar();
+
+      window.dispatchEvent(new CustomEvent('bdcf:auth-changed', { detail: state }));
+      return state;
+    }
+
+    // Initialize clean default guest state before Firebase resolves
+    window._bdcfUser      = null;
+    window._bdcfRole      = 'guest';
+    window._bdcfIsCrew    = false;
+    window._bdcfIsAdmin   = false;
+    window._bdcfAuthState = { user: null, role: 'guest', isCrew: false, isAdmin: false, authDenied: false };
 
     // ── Show signed-in user info inside the admin modal header ──
     function showAuthBar(user) {
@@ -2266,40 +2372,87 @@ function onOpen() {
     const MASTER_COMMANDERS_UIDS = ['tT6YYY5VfuaK4jqlFuVPpWVyfY02'];
     const MASTER_COMMANDERS_EMAILS = ['briandivacox@gmail.com'];
 
-    // ── Auth State Watcher ──
+    // ── Auth State Watcher (3-Tier Crew Role Resolution) ──
     onAuthStateChanged(auth, async (user) => {
       if (!user) {
-        if (isLocalEnvironment) {
-          const localCommander = {
-            uid: 'tT6YYY5VfuaK4jqlFuVPpWVyfY02',
-            email: 'briandivacox@gmail.com',
-            displayName: 'BrianDivaCox'
-          };
-          window._bdcfIsAdmin = true;
-          window._bdcfUser    = localCommander;
-          updateAdminButton(localCommander, true);
-          showAuthBar(localCommander);
-          console.log('[BDCF Auth] Localhost detected — Commander mode active');
-          return;
+        if (isLocalhostDev && !_demoSignedOut) {
+          if (demoAuthParam === 'commander') {
+            const localCommander = {
+              uid: 'tT6YYY5VfuaK4jqlFuVPpWVyfY02',
+              email: 'briandivacox@gmail.com',
+              displayName: 'BrianDivaCox'
+            };
+            _authDeniedFlag = false;
+            applyAuthState({
+              user: localCommander,
+              role: 'commander',
+              isCrew: true,
+              isAdmin: true,
+              authDenied: false
+            });
+            console.log('[BDCF Auth] Localhost demoAuth=commander active');
+            return;
+          }
+          if (demoAuthParam === 'crew') {
+            const localCrew = {
+              uid: 'demo-crew-member',
+              email: 'crew@bdcf.local',
+              displayName: 'BDCF Crew Member'
+            };
+            _authDeniedFlag = false;
+            applyAuthState({
+              user: localCrew,
+              role: 'crew',
+              isCrew: true,
+              isAdmin: false,
+              authDenied: false
+            });
+            console.log('[BDCF Auth] Localhost demoAuth=crew active');
+            return;
+          }
         }
-        window._bdcfIsAdmin = false;
-        window._bdcfUser    = null;
-        updateAdminButton(null, false);
-        hideAuthBar();
+        applyAuthState({
+          user: null,
+          role: 'guest',
+          isCrew: false,
+          isAdmin: false,
+          authDenied: _authDeniedFlag
+        });
         return;
       }
 
+      _demoSignedOut = false;
+      _authDeniedFlag = false;
+
+      const safeGetDoc = async (colName, docId) => {
+        if (!docId) return null;
+        try {
+          const snap = await getDoc(doc(db, colName, docId));
+          return snap && snap.exists() ? snap.data() : null;
+        } catch (lookupErr) {
+          console.warn(`[BDCF Auth] Lookup skipped for ${colName}/${docId}:`, lookupErr.code || lookupErr.message);
+          return null;
+        }
+      };
+
+      const isActiveDoc = (data) => {
+        if (!data) return false;
+        if (data.active === false || data.enabled === false || data.revoked === true) return false;
+        const st = String(data.status || '').toLowerCase();
+        return st !== 'revoked' && st !== 'disabled' && st !== 'inactive';
+      };
 
       try {
         const emailLower = (user.email || '').toLowerCase();
+        let role = 'guest';
+        let isCrew = false;
         let isAdmin = false;
-        let adminRole = 'Officer';
 
         // 1. Check Master Commander allowlist (Instant Access by UID or Email)
         if (MASTER_COMMANDERS_UIDS.includes(user.uid) || MASTER_COMMANDERS_EMAILS.includes(emailLower)) {
+          role = 'commander';
+          isCrew = true;
           isAdmin = true;
-          adminRole = 'Commander';
-          // Auto-save to Firestore so database record is initialized
           setDoc(doc(db, 'admins', user.uid), {
             name: user.displayName || 'BrianDivaCox',
             email: user.email,
@@ -2307,80 +2460,81 @@ function onOpen() {
             lastLogin: serverTimestamp()
           }, { merge: true }).catch(() => {});
         } else {
-          // 2. Check Firestore admins collection for officers
-          const uidSnap = await getDoc(doc(db, 'admins', user.uid));
-          if (uidSnap.exists()) {
+          // 2. Check Firestore admins/{uid} then admins/{emailLower}
+          const adminData = (await safeGetDoc('admins', user.uid)) ||
+                            (await safeGetDoc('admins', emailLower));
+          if (adminData && isActiveDoc(adminData)) {
+            const rawRole = String(adminData.role || 'officer').toLowerCase();
+            role = rawRole === 'commander' ? 'commander' : 'officer';
+            isCrew = true;
             isAdmin = true;
-            adminRole = uidSnap.data().role || 'Officer';
-          } else if (emailLower) {
-            const emailSnap = await getDoc(doc(db, 'admins', emailLower));
-            if (emailSnap.exists()) {
-              isAdmin = true;
-              adminRole = emailSnap.data().role || 'Officer';
+          } else {
+            // 3. Check Firestore crew_access/{uid} then crew_access/{emailLower}
+            const crewData = (await safeGetDoc('crew_access', user.uid)) ||
+                             (await safeGetDoc('crew_access', emailLower));
+            if (crewData && isActiveDoc(crewData)) {
+              role = 'crew';
+              isCrew = true;
+              isAdmin = false;
             }
           }
         }
 
-        if (isAdmin) {
-          window._bdcfIsAdmin = true;
-          window._bdcfUser    = user;
-          updateAdminButton(user, true);
-          showAuthBar(user);
-          firebaseToast(`👑 Welcome back, ${adminRole} ${user.displayName || user.email}!`, 'success', 3500);
+        if (isCrew) {
+          applyAuthState({ user, role, isCrew, isAdmin, authDenied: false });
+          const label = role === 'commander' ? 'Commander' : role === 'officer' ? 'Officer' : 'Crew Member';
+          const icon = role === 'commander' ? '👑' : role === 'officer' ? '⭐' : '🛡️';
+          firebaseToast(`${icon} Welcome back, ${label} ${user.displayName || user.email}!`, 'success', 3500);
         } else {
-          // Not on the admin list — deny and sign out
-          await signOut(auth);
-          window._bdcfIsAdmin = false;
-          window._bdcfUser    = null;
-          updateAdminButton(null, false);
+          // Unauthorized — persist authDenied before signOut triggers onAuthStateChanged(null)
+          _authDeniedFlag = true;
+          applyAuthState({ user: null, role: 'guest', isCrew: false, isAdmin: false, authDenied: true });
           firebaseToast(
-            `❌ Access Denied. Not an authorized BDCF officer.\nEmail: ${user.email || ''}\nUID: ${user.uid || ''}`,
+            `❌ Access Denied. Not an authorized BDCF member.\nEmail: ${user.email || ''}\nUID: ${user.uid || ''}`,
             'error', 10000
           );
+          await signOut(auth);
         }
       } catch (err) {
         console.error('[BDCF Auth] Firestore check error:', err);
-        // If Firestore read fails but user is Master Commander, still grant access!
         const emailLower = (user.email || '').toLowerCase();
         if (MASTER_COMMANDERS_UIDS.includes(user.uid) || MASTER_COMMANDERS_EMAILS.includes(emailLower)) {
-          window._bdcfIsAdmin = true;
-          window._bdcfUser    = user;
-          updateAdminButton(user, true);
-          showAuthBar(user);
+          applyAuthState({ user, role: 'commander', isCrew: true, isAdmin: true, authDenied: false });
           firebaseToast(`👑 Welcome Commander ${user.displayName || user.email}!`, 'success', 3500);
         } else {
-          await signOut(auth);
-          window._bdcfIsAdmin = false;
+          _authDeniedFlag = true;
+          applyAuthState({ user: null, role: 'guest', isCrew: false, isAdmin: false, authDenied: true });
           firebaseToast('⚠️ Auth check error. Please check your connection.', 'error');
+          await signOut(auth).catch(() => {});
         }
       }
     });
 
-
-    const isLocalEnvironment = window.location.hostname === 'localhost' ||
-                               window.location.hostname === '127.0.0.1' ||
-                               window.location.protocol === 'file:';
-
-    // ── Sign In via Google Popup (with Local Dev Fallback) ──
+    // ── Sign In via Google Popup (respecting localhost demoAuth flag) ──
     window._bdcfSignIn = async () => {
+      _authDeniedFlag = false;
+      _demoSignedOut = false;
       try {
         await signInWithPopup(auth, provider);
       } catch (e) {
-        if (isLocalEnvironment) {
-          console.warn('[BDCF Auth] Local environment active, enabling Commander access:', e.message);
+        if (isLocalhostDev && demoAuthParam === 'commander') {
           const localCommander = {
             uid: 'tT6YYY5VfuaK4jqlFuVPpWVyfY02',
             email: 'briandivacox@gmail.com',
             displayName: 'BrianDivaCox'
           };
-          window._bdcfIsAdmin = true;
-          window._bdcfUser = localCommander;
-          updateAdminButton(localCommander, true);
-          showAuthBar(localCommander);
+          applyAuthState({ user: localCommander, role: 'commander', isCrew: true, isAdmin: true, authDenied: false });
           firebaseToast('👑 Local Dev Commander Mode Active', 'success', 3000);
-          if (typeof window._bdcfModalOpen === 'function') {
-            window._bdcfModalOpen('tab-weekly-sync');
-          }
+          return;
+        }
+        if (isLocalhostDev && demoAuthParam === 'crew') {
+          const localCrew = {
+            uid: 'demo-crew-member',
+            email: 'crew@bdcf.local',
+            displayName: 'BDCF Crew Member'
+          };
+          applyAuthState({ user: localCrew, role: 'crew', isCrew: true, isAdmin: false, authDenied: false });
+          firebaseToast('🛡️ Local Dev Crew Mode Active', 'success', 3000);
           return;
         }
         if (e.code !== 'auth/popup-closed-by-user') {
@@ -2391,13 +2545,16 @@ function onOpen() {
 
     // ── Sign Out ──
     window._bdcfSignOut = async () => {
-      await signOut(auth);
-      window._bdcfIsAdmin = false;
-      window._bdcfUser    = null;
-      updateAdminButton(null, false);
-      hideAuthBar();
+      _authDeniedFlag = false;
+      _demoSignedOut = true;
+      try {
+        await signOut(auth);
+      } catch (e) {
+        console.warn('[BDCF Auth] Sign out warning:', e.message);
+      }
+      applyAuthState({ user: null, role: 'guest', isCrew: false, isAdmin: false, authDenied: false });
       if (typeof window._bdcfModalClose === 'function') window._bdcfModalClose();
-      firebaseToast('👋 Signed out of BDCF Admin.', 'info');
+      firebaseToast('👋 Signed out of BDCF Crew HQ.', 'info');
     };
 
     // ── Open Admin (called by all admin buttons) ──
@@ -2891,7 +3048,7 @@ function onOpen() {
       "task": "Visit the Gun Van and finish Win five Adversary Modes"
     }
   ],
-  "version": "v3.8.17"
+  "version": "v3.9.0"
 };
 
 
@@ -3404,6 +3561,9 @@ function onOpen() {
 
   </script>
 
+  <!-- CREW HQ PROTECTED DASHBOARD MODULE -->
+  <script type="module" src="./crew-hq.js?v=3.9.0"></script>
+
   <!-- =========================================================================
        OPERATIONS SLIDEOUT DRAWER CONTROLLER
        ========================================================================= -->
@@ -3557,7 +3717,7 @@ function onOpen() {
     (function () {
 
       'use strict';
-      const CURRENT_APP_VERSION = 'v3.8.17';
+      const CURRENT_APP_VERSION = 'v3.9.0';
 
 
 
@@ -3794,7 +3954,7 @@ function onOpen() {
   <script>
     (function () {
       'use strict';
-      const LOCAL_VER = '3.8.17';
+      const LOCAL_VER = '3.9.0';
       const GUARD_KEY = 'bdcf_auto_reload_ts';
       async function checkRemoteVersion() {
         try {

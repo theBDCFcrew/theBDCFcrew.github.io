@@ -4177,7 +4177,31 @@ body.crew-portal-body {
 }
 
 /* =========================================================================
-   UNIFIED 4-TAB GLASSMORPHIC MOBILE BOTTOM DOCK (v3.8.12)
+   CREW HQ NAV LOCK & LIVE DOT INDICATORS (v3.9.0)
+   ========================================================================= */
+.crew-nav-lock {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  line-height: 1;
+  opacity: 0.85;
+  margin-left: 2px;
+}
+
+.crew-nav-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 8px rgba(34, 197, 94, 0.9);
+  margin-left: 3px;
+  flex-shrink: 0;
+}
+
+/* =========================================================================
+   UNIFIED 5-TAB GLASSMORPHIC MOBILE BOTTOM DOCK (v3.9.0)
    ========================================================================= */
 .bdcf-mobile-dock {
   display: none;
@@ -4215,36 +4239,56 @@ body.crew-portal-body {
     bottom: 0;
     z-index: 1200;
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 6px;
-    padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 4px;
+    padding: 7px 6px calc(7px + env(safe-area-inset-bottom, 0px));
     background: rgba(11, 13, 24, 0.88);
     backdrop-filter: blur(18px) saturate(150%);
     -webkit-backdrop-filter: blur(18px) saturate(150%);
     border-top: 1px solid rgba(168, 85, 247, 0.28);
     box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.55);
+    box-sizing: border-box;
+    width: 100%;
+    overflow: hidden;
   }
 
   .bdcf-dock-item {
+    position: relative;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     gap: 2px;
+    min-width: 0;
     min-height: 48px;
-    padding: 6px 4px;
-    border-radius: 14px;
+    padding: 6px 2px;
+    border-radius: 12px;
     border: 1px solid transparent;
     background: transparent;
     color: rgba(226, 232, 240, 0.72);
     font-family: inherit;
-    font-size: 11px;
+    font-size: 10px;
     font-weight: 700;
     line-height: 1.1;
     text-decoration: none;
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
     transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
+  }
+
+  .bdcf-dock-item .crew-dock-badge {
+    position: absolute;
+    top: 5px;
+    right: 7px;
+    margin-left: 0;
+    font-size: 9px;
+  }
+
+  .bdcf-dock-item .crew-nav-dot.crew-dock-badge {
+    width: 6px;
+    height: 6px;
+    top: 6px;
+    right: 10px;
   }
 
   .bdcf-dock-item:active {
@@ -4265,13 +4309,16 @@ body.crew-portal-body {
   }
 
   .bdcf-dock-icon {
-    font-size: 18px;
+    font-size: 17px;
     line-height: 1;
   }
 
   .bdcf-dock-label {
-    letter-spacing: 0.2px;
+    letter-spacing: 0.1px;
     white-space: nowrap;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 }
 

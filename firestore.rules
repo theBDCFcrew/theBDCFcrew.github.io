@@ -3,17 +3,35 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
+    function hasVerifiedEmail() {
+      return request.auth != null
+        && 'email' in request.auth.token
+        && request.auth.token.email is string
+        && request.auth.token.email.size() > 0
+        && 'email_verified' in request.auth.token
+        && request.auth.token.email_verified == true;
+    }
+
     function isCommander() {
       return request.auth != null && (
         request.auth.uid == 'tT6YYY5VfuaK4jqlFuVPpWVyfY02' ||
-        (request.auth.token.email == 'briandivacox@gmail.com' && request.auth.token.email_verified == true)
+        (hasVerifiedEmail() && request.auth.token.email.lower() == 'briandivacox@gmail.com')
       );
     }
 
     function isOfficer() {
       return request.auth != null && (
         isCommander() ||
-        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid)) ||
+        (hasVerifiedEmail() && exists(/databases/$(database)/documents/admins/$(request.auth.token.email.lower())))
+      );
+    }
+
+    function isCrewMember() {
+      return request.auth != null && (
+        isOfficer() ||
+        exists(/databases/$(database)/documents/crew_access/$(request.auth.uid)) ||
+        (hasVerifiedEmail() && exists(/databases/$(database)/documents/crew_access/$(request.auth.token.email.lower())))
       );
     }
 
@@ -22,10 +40,55 @@ service cloud.firestore {
       allow read, write: if false;
     }
 
-    // ── Admin Allowlist (Commander only write) ──
+    // ── Admin Allowlist (Commander only write; Officers read all, signed-in user can check own UID/email) ──
     match /admins/{docId} {
-      allow read: if request.auth != null;
+      allow read: if isOfficer() || (
+        request.auth != null && (
+          docId == request.auth.uid ||
+          (hasVerifiedEmail() && docId == request.auth.token.email.lower())
+        )
+      );
       allow write: if isCommander();
+    }
+
+    // ── Crew HQ Access Allowlist (Officers write; Officers read all, signed-in user can check own UID/email) ──
+    match /crew_access/{docId} {
+      allow read: if isOfficer() || (
+        request.auth != null && (
+          docId == request.auth.uid ||
+          (hasVerifiedEmail() && docId == request.auth.token.email.lower())
+        )
+      );
+      allow write: if isOfficer();
+    }
+
+    // ── Crew HQ Battle Logs (Authorized Crew read; Officers/Commander create/update/delete) ──
+    match /battle_logs/{logId} {
+      allow read: if isCrewMember();
+      allow create, update, delete: if isOfficer();
+    }
+
+    // ── Crew HQ Pending Battle Log Submissions (Authorized Crew read & submit; Officers/Commander approve/delete) ──
+    match /pending_battle_logs/{subId} {
+      allow read: if isCrewMember();
+      allow create: if isCrewMember()
+                    && request.resource.data.keys().hasAll(['gtaName', 'submittedBy', 'submittedAt'])
+                    && request.resource.data.gtaName is string
+                    && request.resource.data.gtaName.size() >= 1
+                    && request.resource.data.gtaName.size() <= 80;
+      allow update, delete: if isOfficer();
+    }
+
+    // ── Crew HQ Master Roster & Live Time Zones (Authorized Crew read; Officers/Commander write) ──
+    match /crew_roster/{memberId} {
+      allow read: if isCrewMember();
+      allow write: if isOfficer();
+    }
+
+    // ── Crew HQ Config & Metadata (Authorized Crew read; Officers/Commander write) ──
+    match /crew_meta/{docId} {
+      allow read: if isCrewMember();
+      allow write: if isOfficer();
     }
 
     // ── Live Weekly Updates & Archives (Read-only for public, Write only for Officers) ──

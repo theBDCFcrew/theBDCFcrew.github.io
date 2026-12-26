@@ -29,7 +29,7 @@ jobs:
         run: |
           rm -rf _site
           mkdir -p _site/data _site/LosSantosWeekly/data _site/assets
-          cp index.html app.js style.css sw.js manifest.json version.json _site/
+          cp index.html app.js style.css crew-hq.js crew-hq.css sw.js manifest.json version.json _site/
           cp *.png *.svg _site/
           cp -r assets/. _site/assets/
           cp data/weekly_current.json _site/data/

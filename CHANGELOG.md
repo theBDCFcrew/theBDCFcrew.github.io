@@ -1,5 +1,14 @@
 # 🌴 Los Santos Weekly — Changelog
 
+## [3.9.0] - 2026-12-26
+- Added Crew HQ tab and mobile bottom dock navigation.
+- Added three-tier Google auth for Commander, Officer, and Crew.
+- Added Battle Logs, Pending Queue, and Crew Roster tabs.
+- Added live crew time zones and Auth Gate screen.
+- Added localhost demoAuth mode for local role testing.
+- Hidden Admin controls from Crew-only signed-in accounts.
+- Updated service worker cache and auto-reload to v3.9.0.
+
 ## [3.8.17] - 2026-12-26
 - Hardened toast helpers to render strictly plain text.
 - Escaped dynamic attributes, video IDs, and CSS backgrounds.
