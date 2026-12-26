@@ -325,9 +325,9 @@ async function fetchWeeklyPost() {
     }
   }
 
-  // Tier 3: Firebase Cloud RTDB fallback ONLY if its week start timestamp is >= expectedThuTs
+  // Tier 3: Officer-locked Firebase Cloud RTDB fallback ONLY if its week start timestamp is >= expectedThuTs
   try {
-    const cloudUrl = 'https://livecounters-8eaa8-default-rtdb.firebaseio.com/labData/gtaWeekly.json';
+    const cloudUrl = 'https://the-bdcf-crew-default-rtdb.firebaseio.com/weekly/current.json';
     const cRes = await fetch(cloudUrl, { signal: AbortSignal.timeout(6000) });
     if (cRes.ok) {
       const cData = await cRes.json();
@@ -1036,7 +1036,7 @@ function applyUpdateToCodebase(data) {
       if (braceCount === 0) {
         const verMatch = content.match(/const APP_VERSION = ['"]([^'"]+)['"]/);
         const currentVersion = verMatch ? verMatch[1] : 'v3.8.11';
-        const replacement = `const DEFAULT_WEEK_DATA = ${JSON.stringify({ ...data, version: currentVersion }, null, 2)}`;
+        const replacement = `const DEFAULT_WEEK_DATA = ${JSON.stringify({ ...data, version: currentVersion }, null, 2).replace(/</g, '\\u003c')}`;
         content = (content.substring(0, startIdx) + replacement + content.substring(endIdx)).replace(/\r\n/g, '\n');
         fs.writeFileSync(filePath, content, 'utf8');
         console.log(`✓ Updated ${path.relative(rootDir, filePath)} (${data.dateRange})`);
@@ -1045,54 +1045,9 @@ function applyUpdateToCodebase(data) {
   }
 }
 
-// ── Push Synchronized Data to Live Cloud RTDB Mirror (livecounters-8eaa8 only; authenticated the-bdcf-crew synced via CLI) ──
+// ── Cloud Sync Notice (untrusted public RTDB mirrors removed; officer-locked the-bdcf-crew synced via authenticated CLI) ──
 async function pushToCloudMirror(data) {
-  try {
-    const matrixBonuses = buildMatrixBonuses(data);
-    // Build dual-compatible payload supporting both LosSantosWeekly web app & BDC Central Command
-    const cloudPayload = {
-      ...data,
-      week_title: data.dateRange,
-      event_name: data.eventTitle,
-      special_claim: data.eventDesc,
-      podium_vehicle: data.podiumVehicle,
-      prize_ride: data.prizeRide?.vehicle || 'TBD',
-      prize_ride_challenge: data.prizeRide?.condition || '',
-      hsw_vehicle: data.hswTestRide || data.timeTrials?.hsw || 'Active',
-      test_track: data.testRides || [],
-      luxury_autos: data.luxuryAutos || [],
-      simeons_pdm: data.pdmShowroom || [],
-      salvage_yard_targets: data.salvageRobberies || [],
-      fib_priority_file: data.fibPriorityFile || 'Active',
-      kortz_targets: data.kortzTargets || [],
-      weekly_challenge: data.weeklyChallenge || {},
-      bonuses: matrixBonuses.length > 0 ? matrixBonuses : (data.bonuses || []),
-      bonus_groups: data.bonuses || [],
-      special_rewards: data.specialRewards || [],
-      gun_van: {
-        location: 'Daily Rotating Location',
-        discount_item: (data.gunVan && data.gunVan[0]) || 'Featured Weapon',
-        weapons: data.gunVan || []
-      },
-      last_updated: Math.floor(Date.now() / 1000),
-      source: `RockstarINTEL Verified Weekly Feed (${data.dateRange})`
-    };
-
-    const rtdbUrl = 'https://livecounters-8eaa8-default-rtdb.firebaseio.com/labData/gtaWeekly.json';
-    const res = await fetch(rtdbUrl, {
-      method: 'PUT',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(cloudPayload),
-      signal: AbortSignal.timeout(8000)
-    });
-    if (res.ok) {
-      console.log(`✓ Pushed live weekly payload to Firebase RTDB (${data.dateRange})`);
-    } else {
-      console.warn(`[Sync] Firebase RTDB PUT returned HTTP ${res.status}`);
-    }
-  } catch (err) {
-    console.warn('[Sync] Cloud mirror push notice:', err.message);
-  }
+  console.log(`✓ Static & codebase weekly data prepared (${data.dateRange}); publish to officer-locked the-bdcf-crew RTDB/Firestore via authenticated CLI.`);
 }
 
 // ── Main Execution Entry ──

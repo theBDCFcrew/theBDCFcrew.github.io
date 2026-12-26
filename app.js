@@ -7,7 +7,7 @@
   'use strict';
 
   // ── Version & App Constants ──
-  const APP_VERSION = 'v3.9.1';
+  const APP_VERSION = 'v3.9.2';
 
   // ── Default State & Fallback Current Week Data (Dec 17 – 22, 2026) ──
   const DEFAULT_WEEK_DATA = {
@@ -376,7 +376,7 @@
       "task": "Visit the Gun Van and finish Win five Adversary Modes"
     }
   ],
-  "version": "v3.9.1"
+  "version": "v3.9.2"
 };
 
 
@@ -588,10 +588,9 @@
   async function syncFromCloudEndpoints() {
     const cb = `?t=${Math.floor(Date.now() / 60000)}`;
     const cloudMirrors = [
-      `https://livecounters-8eaa8-default-rtdb.firebaseio.com/labData/gtaWeekly.json${cb}`,
+      `https://the-bdcf-crew-default-rtdb.firebaseio.com/weekly/current.json${cb}`,
       `./data/weekly_current.json${cb}`,
-      `../data/weekly_current.json${cb}`,
-      `https://the-bdcf-crew-default-rtdb.firebaseio.com/weekly/current.json${cb}`
+      `../data/weekly_current.json${cb}`
     ];
 
     let newestCandidate = null;
@@ -1476,28 +1475,6 @@
       renderAll();
       updateLiveIndicator(true, currentData.dateRange);
 
-      // Self-healing cloud mirror update (publicly writable livecounters-8eaa8 RTDB only; never write unauthenticated to the-bdcf-crew)
-      if (getWeekStartTimestamp(currentData) >= expectedThuTs && currentData.podiumVehicle !== 'TBD') {
-        try {
-          fetch('https://livecounters-8eaa8-default-rtdb.firebaseio.com/labData/gtaWeekly.json', {
-            method: 'PUT',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              ...currentData,
-              week_title: currentData.dateRange,
-              event_name: currentData.eventTitle,
-              special_claim: currentData.eventDesc,
-              podium_vehicle: currentData.podiumVehicle,
-              prize_ride: currentData.prizeRide?.vehicle || 'TBD',
-              prize_ride_challenge: currentData.prizeRide?.condition || '',
-              bonus_groups: currentData.bonuses || [],
-              last_updated: Math.floor(Date.now() / 1000),
-              source: `RockstarINTEL Client Self-Heal (${currentData.dateRange})`
-            })
-          }).catch(() => {});
-        } catch (_) {}
-      }
-
       if (!isSilentAutoRefresh) {
         showToast(`✅ Latest Weekly Update synced live (${currentData.dateRange})!`, 'success');
       }
@@ -2151,7 +2128,7 @@ function setupThursdayGtaTrigger() {
 
   // ── Stale-Tab Auto-Reload Check (60s anti-loop guard) ──
   function initStaleTabAutoReload() {
-    const localVer = '3.9.1';
+    const localVer = '3.9.2';
     const guardKey = 'bdcf_auto_reload_ts';
     async function checkRemoteVersion() {
       try {

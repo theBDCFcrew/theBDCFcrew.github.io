@@ -1,5 +1,12 @@
 # 🌴 Los Santos Weekly — Changelog
 
+## [3.9.2] - 2026-12-26
+- Restored hardened BDC Polls RTDB rules in superset.
+- Removed untrusted public livecounters weekly feed references.
+- Escaped inline weekly JSON script payloads against injection.
+- Added field count and length caps to Firestore rules.
+- Updated service worker cache and auto-reload to v3.9.2.
+
 ## [3.9.1] - 2026-12-26
 - Remodeled Admin Menu into Cyber-Frosted Command Center.
 - Added Overview dashboard with six quick action tiles.

@@ -1,5 +1,5 @@
 /**
- * 🎮 THE BDCF CREW — Built-In 12-Question Crew Application Module (v3.9.1)
+ * 🎮 THE BDCF CREW — Built-In 12-Question Crew Application Module (v3.9.2)
  * Mounts into #bdcfJoinFormMount inside #tab-join.
  * Submits directly to Firestore collection `crew_applications` via window._bdcfFirebase.
  * Security: 100% esc() escaping, ZERO inline on*= handlers, honeypot trap,
@@ -16,7 +16,7 @@ const MOUNT_ID = 'bdcfJoinFormMount';
 const GOOGLE_FORM_URL = 'https://forms.gle/oXgaNAtLArsshFyQ7';
 const COOLDOWN_KEY = 'bdcf_join_last_submit_ts';
 const COOLDOWN_MS = 30000;
-const SOURCE_TAG = 'web-portal-v3.9.1';
+const SOURCE_TAG = 'web-portal-v3.9.2';
 
 const PLATFORM_OPTIONS = ['PC Enhanced', 'Xbox Series', 'PlayStation'];
 const EQUIPMENT_OPTIONS = ['Mic', 'Headset', 'Webcam'];

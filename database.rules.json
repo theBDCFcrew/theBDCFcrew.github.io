@@ -49,8 +49,12 @@
     },
     "bdc_polls": {
       "polls": {
-        ".read": true,
-        ".write": "auth != null && (auth.uid === 'tT6YYY5VfuaK4jqlFuVPpWVyfY02' || (auth.token.email === 'briandivacox@gmail.com' && auth.token.email_verified === true))"
+        ".indexOn": ["isPublic", "createdAt"],
+        ".read": "(auth != null && (auth.uid === 'tT6YYY5VfuaK4jqlFuVPpWVyfY02' || (auth.token.email === 'briandivacox@gmail.com' && auth.token.email_verified === true))) || (query.orderByChild == 'isPublic' && query.equalTo == true)",
+        ".write": "auth != null && (auth.uid === 'tT6YYY5VfuaK4jqlFuVPpWVyfY02' || (auth.token.email === 'briandivacox@gmail.com' && auth.token.email_verified === true))",
+        "$pollId": {
+          ".read": true
+        }
       },
       "slugs": {
         ".read": true,
@@ -62,7 +66,7 @@
           ".read": true,
           ".write": "auth != null && (auth.uid === 'tT6YYY5VfuaK4jqlFuVPpWVyfY02' || (auth.token.email === 'briandivacox@gmail.com' && auth.token.email_verified === true))",
           "$optionId": {
-            ".write": "newData.isNumber() && ((!data.exists() && newData.val() === 1) || (data.exists() && newData.val() === data.val() + 1))"
+            ".write": "root.child('bdc_polls/polls/' + $pollId).exists() && root.child('bdc_polls/polls/' + $pollId + '/status').val() !== 'closed' && (!root.child('bdc_polls/polls/' + $pollId + '/closesAt').exists() || root.child('bdc_polls/polls/' + $pollId + '/closesAt').val() > now) && newData.isNumber() && newData.val() === (data.exists() ? data.val() + 1 : 1) && (auth != null || root.child('bdc_polls/polls/' + $pollId + '/options').exists())"
           }
         }
       },
@@ -72,7 +76,7 @@
           ".write": "auth != null && (auth.uid === 'tT6YYY5VfuaK4jqlFuVPpWVyfY02' || (auth.token.email === 'briandivacox@gmail.com' && auth.token.email_verified === true))",
           "$voterKey": {
             ".read": true,
-            ".write": "!data.exists() && newData.exists() && newData.hasChildren(['optionId', 'votedAt']) && $voterKey.length >= 20"
+            ".write": "!data.exists() && newData.exists() && newData.hasChildren(['optionId', 'votedAt']) && newData.child('optionId').isString() && newData.child('votedAt').isNumber() && $voterKey.length >= 20 && $voterKey.length <= 64 && root.child('bdc_polls/polls/' + $pollId).exists() && root.child('bdc_polls/polls/' + $pollId + '/status').val() !== 'closed' && (!root.child('bdc_polls/polls/' + $pollId + '/closesAt').exists() || root.child('bdc_polls/polls/' + $pollId + '/closesAt').val() > now)"
           }
         }
       }
