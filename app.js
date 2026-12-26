@@ -7,7 +7,7 @@
   'use strict';
 
   // ── Version & App Constants ──
-  const APP_VERSION = 'v3.8.16';
+  const APP_VERSION = 'v3.8.17';
 
   // ── Default State & Fallback Current Week Data (Nov 12 – 19, 2026) ──
   const DEFAULT_WEEK_DATA = {
@@ -376,7 +376,7 @@
       "task": "Visit the Gun Van and finish Win five Adversary Modes"
     }
   ],
-  "version": "v3.8.16"
+  "version": "v3.8.17"
 };
 
 
@@ -850,12 +850,13 @@
     container.innerHTML = currentData.salvageRobberies.map((robbery, idx) => {
       const taskId = `salvage-${idx + 1}`;
       const isChecked = !!taskCheckState[taskId];
+      const safeTaskId = escapeHTML(taskId);
       return `
         <div class="card robbery-card">
           <div class="robbery-header">
             <span class="robbery-badge">Robbery ${idx + 1}</span>
             <label class="task-checkbox-label">
-              <input type="checkbox" class="task-check" data-task-id="${taskId}" ${isChecked ? 'checked' : ''} />
+              <input type="checkbox" class="task-check" data-task-id="${safeTaskId}" ${isChecked ? 'checked' : ''} />
               <span class="custom-checkbox"></span>
               <span class="check-text">Stolen</span>
             </label>
@@ -884,12 +885,13 @@
       const isChecked = !!taskCheckState[taskId];
       const isToday = obj.day.toLowerCase() === todayName.toLowerCase();
 
+      const safeTaskId = escapeHTML(taskId);
       return `
         <div class="daily-card ${isChecked ? 'completed' : ''} ${isToday ? 'today-card' : ''}">
           <div class="daily-card-top">
             <span class="day-badge">${escapeHTML(obj.day)} ${isToday ? '• TODAY' : ''}</span>
             <label class="task-checkbox-label">
-              <input type="checkbox" class="task-check" data-task-id="${taskId}" ${isChecked ? 'checked' : ''} />
+              <input type="checkbox" class="task-check" data-task-id="${safeTaskId}" ${isChecked ? 'checked' : ''} />
               <span class="custom-checkbox"></span>
             </label>
           </div>
@@ -917,7 +919,8 @@
         const isActive = activeFilter === b.tier;
         const multNum = parseFloat(b.multiplier) || 0;
         const icon = (multNum >= 4) ? '🔥' : (multNum >= 3 ? '⚡' : '💰');
-        pillsHtml += `<button class="filter-pill ${isActive ? 'active' : ''}" data-filter="${b.tier}">${icon} ${escapeHTML(b.multiplier)} Payouts</button>`;
+        const safeTier = escapeHTML(String(b.tier || '').replace(/[^a-zA-Z0-9_-]/g, ''));
+        pillsHtml += `<button class="filter-pill ${isActive ? 'active' : ''}" data-filter="${safeTier}">${icon} ${escapeHTML(b.multiplier)} Payouts</button>`;
       });
       filterPillsContainer.innerHTML = pillsHtml;
 
@@ -938,14 +941,17 @@
       });
     }
 
-    container.innerHTML = currentData.bonuses.map(b => `
-      <div class="card bonus-card bonus-${b.tier}" data-tier="${b.tier}">
+    container.innerHTML = currentData.bonuses.map(b => {
+      const safeTier = escapeHTML(String(b.tier || '').replace(/[^a-zA-Z0-9_-]/g, ''));
+      return `
+      <div class="card bonus-card bonus-${safeTier}" data-tier="${safeTier}">
         <div class="bonus-multiplier-badge">${escapeHTML(b.label)}</div>
         <ul class="bonus-item-list">
           ${(Array.isArray(b.items) ? b.items : (b.name ? [b.name] : [])).map(item => `<li>${escapeHTML(item)}</li>`).join('')}
         </ul>
       </div>
-    `).join('');
+    `;
+    }).join('');
   }
 
   function renderDiscounts(filterCat = 'all', searchQuery = '') {
@@ -1021,7 +1027,7 @@
             <div class="discount-name">${icon} ${escapeHTML(d.name)}</div>
             <div class="discount-category">${escapeHTML(d.category ? (d.category.charAt(0).toUpperCase() + d.category.slice(1)) : 'General')}</div>
           </div>
-          <span class="discount-rate-badge ${d.badgeClass || (isFree ? 'rate-free' : 'rate-30')}">${escapeHTML(d.rate)}</span>
+          <span class="discount-rate-badge ${escapeHTML(String(d.badgeClass || (isFree ? 'rate-free' : 'rate-30')).replace(/[^a-zA-Z0-9_\s-]/g, ''))}">${escapeHTML(d.rate)}</span>
         </div>
       `;
     }).join('');
@@ -2132,7 +2138,7 @@ function setupThursdayGtaTrigger() {
 
     const toast = document.createElement('div');
     toast.className = `toast ${type}`;
-    toast.innerHTML = `<span>${escapeHTML(msg)}</span>`;
+    toast.textContent = String(msg ?? '');
     container.appendChild(toast);
 
     setTimeout(() => {
@@ -2145,7 +2151,7 @@ function setupThursdayGtaTrigger() {
 
   // ── Stale-Tab Auto-Reload Check (60s anti-loop guard) ──
   function initStaleTabAutoReload() {
-    const localVer = '3.8.16';
+    const localVer = '3.8.17';
     const guardKey = 'bdcf_auto_reload_ts';
     async function checkRemoteVersion() {
       try {

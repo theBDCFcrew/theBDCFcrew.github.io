@@ -1,5 +1,13 @@
 # 🌴 Los Santos Weekly — Changelog
 
+## [3.8.17] - 2026-12-26
+- Hardened toast helpers to render strictly plain text.
+- Escaped dynamic attributes, video IDs, and CSS backgrounds.
+- Added safe URL scheme checks and removed inline handlers.
+- Staged public-only assets inside GitHub Pages deploy workflow.
+- Tightened staged RTDB and Firestore security rules safely.
+- Bumped cache-busters and service worker to v3.8.17.
+
 ## [3.8.16] - 2026-12-25
 - Set no-cache revalidation headers for HTML, CSS, and JS.
 - Added v3.8.16 query cache-busters to local stylesheets and scripts.

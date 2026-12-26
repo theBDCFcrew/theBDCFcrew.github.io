@@ -4,36 +4,36 @@
     ".write": false,
     "weekly": {
       ".read": true,
-      ".write": "auth != null && (auth.uid === 'tT6YYY5VfuaK4jqlFuVPpWVyfY02' || auth.token.email === 'briandivacox@gmail.com')"
+      ".write": "auth != null && (auth.uid === 'tT6YYY5VfuaK4jqlFuVPpWVyfY02' || (auth.token.email === 'briandivacox@gmail.com' && auth.token.email_verified === true))"
     },
     "weekly_history": {
       ".read": true,
-      ".write": "auth != null && (auth.uid === 'tT6YYY5VfuaK4jqlFuVPpWVyfY02' || auth.token.email === 'briandivacox@gmail.com')"
+      ".write": "auth != null && (auth.uid === 'tT6YYY5VfuaK4jqlFuVPpWVyfY02' || (auth.token.email === 'briandivacox@gmail.com' && auth.token.email_verified === true))"
     },
     "crew_members": {
       ".read": true,
-      ".write": "auth != null && (auth.uid === 'tT6YYY5VfuaK4jqlFuVPpWVyfY02' || auth.token.email === 'briandivacox@gmail.com')"
+      ".write": "auth != null && (auth.uid === 'tT6YYY5VfuaK4jqlFuVPpWVyfY02' || (auth.token.email === 'briandivacox@gmail.com' && auth.token.email_verified === true))"
     },
     "crew_events": {
       ".read": true,
-      ".write": "auth != null && (auth.uid === 'tT6YYY5VfuaK4jqlFuVPpWVyfY02' || auth.token.email === 'briandivacox@gmail.com')"
+      ".write": "auth != null && (auth.uid === 'tT6YYY5VfuaK4jqlFuVPpWVyfY02' || (auth.token.email === 'briandivacox@gmail.com' && auth.token.email_verified === true))"
     },
     "crew_applications": {
       "$app_id": {
-        ".read": "auth != null && (auth.uid === 'tT6YYY5VfuaK4jqlFuVPpWVyfY02' || auth.token.email === 'briandivacox@gmail.com')",
+        ".read": "auth != null && (auth.uid === 'tT6YYY5VfuaK4jqlFuVPpWVyfY02' || (auth.token.email === 'briandivacox@gmail.com' && auth.token.email_verified === true))",
         ".write": "!data.exists() && newData.exists() && newData.hasChildren(['name', 'platform', 'gamertag', 'submittedAt'])"
       }
     },
     "stats": {
       ".read": true,
       "totalViews": {
-        ".write": "newData.isNumber() && (!data.exists() || newData.val() >= data.val())"
+        ".write": "newData.isNumber() && ((!data.exists() && newData.val() === 1) || (data.exists() && newData.val() === data.val() + 1))"
       },
       "initializedAt": {
-        ".write": "auth != null && (auth.uid === 'tT6YYY5VfuaK4jqlFuVPpWVyfY02' || auth.token.email === 'briandivacox@gmail.com')"
+        ".write": "auth != null && (auth.uid === 'tT6YYY5VfuaK4jqlFuVPpWVyfY02' || (auth.token.email === 'briandivacox@gmail.com' && auth.token.email_verified === true))"
       },
       "siteName": {
-        ".write": "auth != null && (auth.uid === 'tT6YYY5VfuaK4jqlFuVPpWVyfY02' || auth.token.email === 'briandivacox@gmail.com')"
+        ".write": "auth != null && (auth.uid === 'tT6YYY5VfuaK4jqlFuVPpWVyfY02' || (auth.token.email === 'briandivacox@gmail.com' && auth.token.email_verified === true))"
       }
     },
     "sessions": {
@@ -45,7 +45,37 @@
     },
     "admins": {
       ".read": "auth != null",
-      ".write": "auth != null && (auth.uid === 'tT6YYY5VfuaK4jqlFuVPpWVyfY02' || auth.token.email === 'briandivacox@gmail.com')"
+      ".write": "auth != null && (auth.uid === 'tT6YYY5VfuaK4jqlFuVPpWVyfY02' || (auth.token.email === 'briandivacox@gmail.com' && auth.token.email_verified === true))"
+    },
+    "bdc_polls": {
+      "polls": {
+        ".read": true,
+        ".write": "auth != null && (auth.uid === 'tT6YYY5VfuaK4jqlFuVPpWVyfY02' || (auth.token.email === 'briandivacox@gmail.com' && auth.token.email_verified === true))"
+      },
+      "slugs": {
+        ".read": true,
+        ".write": "auth != null && (auth.uid === 'tT6YYY5VfuaK4jqlFuVPpWVyfY02' || (auth.token.email === 'briandivacox@gmail.com' && auth.token.email_verified === true))"
+      },
+      "tallies": {
+        ".read": true,
+        "$pollId": {
+          ".read": true,
+          ".write": "auth != null && (auth.uid === 'tT6YYY5VfuaK4jqlFuVPpWVyfY02' || (auth.token.email === 'briandivacox@gmail.com' && auth.token.email_verified === true))",
+          "$optionId": {
+            ".write": "newData.isNumber() && ((!data.exists() && newData.val() === 1) || (data.exists() && newData.val() === data.val() + 1))"
+          }
+        }
+      },
+      "ballots": {
+        "$pollId": {
+          ".read": "auth != null && (auth.uid === 'tT6YYY5VfuaK4jqlFuVPpWVyfY02' || (auth.token.email === 'briandivacox@gmail.com' && auth.token.email_verified === true))",
+          ".write": "auth != null && (auth.uid === 'tT6YYY5VfuaK4jqlFuVPpWVyfY02' || (auth.token.email === 'briandivacox@gmail.com' && auth.token.email_verified === true))",
+          "$voterKey": {
+            ".read": true,
+            ".write": "!data.exists() && newData.exists() && newData.hasChildren(['optionId', 'votedAt']) && $voterKey.length >= 20"
+          }
+        }
+      }
     }
   }
 }

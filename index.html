@@ -35,7 +35,7 @@
   <link rel="icon" type="image/svg+xml" href="./icon-192.svg" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
 
-  <link rel="stylesheet" href="style.css?v=3.8.16" />
+  <link rel="stylesheet" href="style.css?v=3.8.17" />
 </head>
 
 <body class="crew-portal-body">
@@ -298,7 +298,7 @@
 
       <div class="footer-links">
         <button id="footerInstallBtn" class="footer-install-btn" style="display:none;">📲 Install Web App</button>
-        <button id="footerVersionBtn" class="footer-admin-btn" title="View Crew Updates & Changelog">⚡ v3.8.16 Updates</button>
+        <button id="footerVersionBtn" class="footer-admin-btn" title="View Crew Updates & Changelog">⚡ v3.8.17 Updates</button>
         <button id="footerAdminBtn" class="footer-admin-btn">⚙️ Admin Menu</button>
       </div>
 
@@ -326,7 +326,7 @@
   </nav>
 
   <!-- =========================================================================
-       POPUP MODAL WINDOW: CREW UPDATE ALERT (v3.8.16)
+       POPUP MODAL WINDOW: CREW UPDATE ALERT (v3.8.17)
        ========================================================================= -->
   <div id="updateAlertOverlay" class="update-alert-overlay" style="display: none;"></div>
   <div id="updateAlertModal" class="update-alert-modal-container" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="updateAlertTitle">
@@ -336,7 +336,7 @@
         <div>
           <div class="update-headline-row">
             <h3 id="updateAlertTitle">NEW CREW UPDATE</h3>
-            <span class="update-version-tag">v3.8.16</span>
+            <span class="update-version-tag">v3.8.17</span>
           </div>
           <p class="update-subheadline">Set-and-Forget Weekly Sync &amp; Brand Streamline</p>
         </div>
@@ -455,7 +455,7 @@
     </div>
 
     <div class="drawer-footer">
-      <span class="drawer-footer-text">The BDCF Crew Headquarters • v3.8.16</span>
+      <span class="drawer-footer-text">The BDCF Crew Headquarters • v3.8.17</span>
     </div>
   </aside>
 
@@ -1238,7 +1238,7 @@
           }
         }, 50);
 
-        showToast(`📂 Loaded series: <strong>${cat.title}</strong>`, 'info', 2500);
+        showToast(`📂 Loaded series: ${cat.title}`, 'info', 2500);
       }
 
       // ── Set Active Video ──
@@ -1250,7 +1250,7 @@
 
       // ── Render Theater & Categories ──
       function renderAll() {
-        const joinUrl = config.joinFormUrl || "https://forms.gle/oXgaNAtLArsshFyQ7";
+        const joinUrl = safeUrl(config.joinFormUrl || "https://forms.gle/oXgaNAtLArsshFyQ7", "https://forms.gle/oXgaNAtLArsshFyQ7");
         const joinCtaBtn = document.getElementById('joinCtaBtn');
         const formUrlNote = document.getElementById('formUrlNote');
 
@@ -1282,16 +1282,18 @@
         if (categoriesGrid) {
           categoriesGrid.innerHTML = config.categories.map(cat => {
             const isActive = cat.id === config.activeCategoryId;
-            const posterUrl = (cat.videos && cat.videos.length > 0)
-              ? `https://img.youtube.com/vi/${cat.videos[0].id}/mqdefault.jpg`
+            const safeCatId = escapeHTML(cat.id);
+            const firstYtId = (cat.videos && cat.videos.length > 0) ? safeYouTubeId(cat.videos[0].id) : '';
+            const posterUrl = firstYtId
+              ? `https://img.youtube.com/vi/${firstYtId}/mqdefault.jpg`
               : '';
             return `
-              <button class="category-card ${isActive ? 'active' : ''}" data-cat-id="${cat.id}">
-                ${posterUrl ? `<div class="category-bg-thumb" style="background-image: url('${posterUrl}');"></div>` : ''}
+              <button class="category-card ${isActive ? 'active' : ''}" data-cat-id="${safeCatId}">
+                ${posterUrl ? `<div class="category-bg-thumb" data-poster-url="${escapeHTML(posterUrl)}"></div>` : ''}
                 <div class="category-card-overlay"></div>
                 <div class="category-card-content">
                   <div class="category-card-top">
-                    <span class="category-icon">${cat.icon || '🎬'}</span>
+                    <span class="category-icon">${escapeHTML(cat.icon || '🎬')}</span>
                     <span class="category-count-pill">${cat.videos ? cat.videos.length : 0} Videos</span>
                   </div>
                   <div class="category-title">${escapeHTML(cat.title)}</div>
@@ -1301,6 +1303,11 @@
               </button>
             `;
           }).join('');
+
+          categoriesGrid.querySelectorAll('.category-bg-thumb[data-poster-url]').forEach(el => {
+            const pUrl = safeUrl(el.dataset.posterUrl, '');
+            if (pUrl) el.style.backgroundImage = `url("${pUrl.replace(/"/g, '%22')}")`;
+          });
 
           categoriesGrid.querySelectorAll('.category-card').forEach(btn => {
             btn.addEventListener('click', (e) => {
@@ -1334,13 +1341,14 @@
           } else {
             playlistGrid.innerHTML = activeCat.videos.map((v, idx) => {
               const isActive = v.id === config.activeVideoId;
-              const thumbUrl = `https://img.youtube.com/vi/${v.id}/mqdefault.jpg`;
+              const safeVidId = safeYouTubeId(v.id);
+              const thumbUrl = safeVidId ? `https://img.youtube.com/vi/${safeVidId}/mqdefault.jpg` : '';
               return `
-                <button class="playlist-item ${isActive ? 'active' : ''}" data-video-id="${v.id}">
+                <button class="playlist-item ${isActive ? 'active' : ''}" data-video-id="${escapeHTML(v.id)}">
                   <span class="clip-num-badge">${isActive ? '▶' : '#' + (idx + 1)}</span>
                   <div class="playlist-thumb-wrap">
-                    <img class="playlist-thumb-img" src="${thumbUrl}" alt="${escapeHTML(v.title)}" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-                    <div class="playlist-thumb-fallback" style="display: none;">${activeCat.icon || '🎬'}</div>
+                    <img class="playlist-thumb-img" src="${escapeHTML(thumbUrl)}" alt="${escapeHTML(v.title)}" loading="lazy" />
+                    <div class="playlist-thumb-fallback" style="display: none;">${escapeHTML(activeCat.icon || '🎬')}</div>
                     <span class="thumb-hd-tag">HD</span>
                   </div>
                   <div class="item-text">
@@ -1355,6 +1363,13 @@
                 </button>
               `;
             }).join('');
+
+            playlistGrid.querySelectorAll('.playlist-thumb-img').forEach(img => {
+              img.addEventListener('error', () => {
+                img.style.display = 'none';
+                if (img.nextElementSibling) img.nextElementSibling.style.display = 'flex';
+              }, { once: true });
+            });
 
             playlistGrid.querySelectorAll('.playlist-item').forEach(btn => {
               btn.addEventListener('click', () => {
@@ -1388,12 +1403,17 @@
         if (!activeVideo) return;
 
         // Update Facade poster image
+        const safeActiveVidId = safeYouTubeId(activeVideo.id);
         if (poster) {
-          poster.src = `https://img.youtube.com/vi/${activeVideo.id}/maxresdefault.jpg`;
-          poster.onerror = function () {
-            this.onerror = null;
-            this.src = `https://img.youtube.com/vi/${activeVideo.id}/hqdefault.jpg`;
-          };
+          if (safeActiveVidId) {
+            poster.src = `https://img.youtube.com/vi/${safeActiveVidId}/maxresdefault.jpg`;
+            poster.onerror = function () {
+              this.onerror = null;
+              this.src = `https://img.youtube.com/vi/${safeActiveVidId}/hqdefault.jpg`;
+            };
+          } else {
+            poster.removeAttribute('src');
+          }
         }
         if (facadeTag) {
           facadeTag.textContent = `${activeCat.title.toUpperCase()} • TAP TO PLAY`;
@@ -1403,7 +1423,7 @@
           if (facade) facade.style.display = 'none';
           if (player) {
             player.style.display = 'block';
-            player.src = `https://www.youtube-nocookie.com/embed/${activeVideo.id}?rel=0&modestbranding=1&enablejsapi=1&autoplay=1`;
+            player.src = safeActiveVidId ? `https://www.youtube-nocookie.com/embed/${safeActiveVidId}?rel=0&modestbranding=1&enablejsapi=1&autoplay=1` : '';
           }
         } else {
           if (facade) facade.style.display = 'flex';
@@ -1454,8 +1474,8 @@
         // Populate Add Single Video Category Dropdown
         if (selectEl) {
           selectEl.innerHTML = config.categories.map(c => `
-            <option value="${c.id}" ${c.id === config.activeCategoryId ? 'selected' : ''}>
-              ${c.icon || '🎬'} ${escapeHTML(c.title)} (${c.videos ? c.videos.length : 0} clips)
+            <option value="${escapeHTML(c.id)}" ${c.id === config.activeCategoryId ? 'selected' : ''}>
+              ${escapeHTML(c.icon || '🎬')} ${escapeHTML(c.title)} (${c.videos ? c.videos.length : 0} clips)
             </option>
           `).join('');
         }
@@ -1468,7 +1488,7 @@
             <div class="admin-cat-card ${isActive ? 'is-active-cat' : ''}">
               <div class="admin-cat-header">
                 <div class="admin-cat-info">
-                  <span class="admin-cat-icon">${cat.icon || '🎬'}</span>
+                  <span class="admin-cat-icon">${escapeHTML(cat.icon || '🎬')}</span>
                   <div>
                     <div class="admin-cat-title">
                       ${escapeHTML(cat.title)}
@@ -1478,7 +1498,7 @@
                   </div>
                 </div>
                 <div class="admin-cat-actions">
-                  ${!isActive ? `<button class="btn-sm btn-accent set-cat-active-btn" data-cat-id="${cat.id}">▶ Set Active</button>` : ''}
+                  ${!isActive ? `<button class="btn-sm btn-accent set-cat-active-btn" data-cat-id="${escapeHTML(cat.id)}">▶ Set Active</button>` : ''}
                   ${config.categories.length > 1 ? `<button class="btn-sm btn-danger delete-cat-btn" data-cat-idx="${cIdx}" title="Delete entire category">🗑️</button>` : ''}
                 </div>
               </div>
@@ -1489,7 +1509,7 @@
                   <div class="admin-video-mini-item">
                     <span class="mini-num">${vIdx + 1}</span>
                     <span class="mini-title">${escapeHTML(v.title)}</span>
-                    <button class="mini-delete-btn" data-cat-id="${cat.id}" data-v-idx="${vIdx}" title="Remove video">✕</button>
+                    <button class="mini-delete-btn" data-cat-id="${escapeHTML(cat.id)}" data-v-idx="${vIdx}" title="Remove video">✕</button>
                   </div>
                 `).join('') || '<div class="text-xs text-muted" style="padding:4px 0;">No clips yet.</div>'}
               </div>
@@ -1539,7 +1559,7 @@
       }
 
       function escapeHTML(str) {
-        if (!str) return '';
+        if (str === null || str === undefined) return '';
         return String(str)
           .replace(/&/g, '&amp;')
           .replace(/</g, '&lt;')
@@ -1548,12 +1568,33 @@
           .replace(/'/g, '&#039;');
       }
 
+      function safeYouTubeId(id) {
+        const s = String(id ?? '').trim();
+        return /^[a-zA-Z0-9_-]{11}$/.test(s) ? s : '';
+      }
+
+      function safeUrl(raw, fallback = '') {
+        const s = String(raw ?? '').trim();
+        if (!s) return fallback;
+        if (/^(?:\.\/|\.\.\/|\/(?!\/)|#)/.test(s)) return s;
+        try {
+          const parsed = new URL(s, window.location.origin);
+          if (parsed.protocol === 'https:' || parsed.protocol === 'http:') return s;
+        } catch (_) {}
+        return fallback;
+      }
+
+      window._bdcfEscapeHTML = escapeHTML;
+      window._bdcfSafeYouTubeId = safeYouTubeId;
+      window._bdcfSafeUrl = safeUrl;
+
       function showToast(msg, type = 'info', duration = 4000) {
         const container = document.getElementById('toastContainer');
         if (!container) return;
         const toast = document.createElement('div');
-        toast.className = `toast toast-${type}`;
-        toast.innerHTML = msg;
+        toast.className = `toast toast-${escapeHTML(type).replace(/[^a-zA-Z0-9_-]/g, '') || 'info'}`;
+        toast.style.whiteSpace = 'pre-line';
+        toast.textContent = String(msg ?? '');
         
         let timer = null;
         let remaining = duration;
@@ -1579,6 +1620,7 @@
         startTimer(duration);
         container.appendChild(toast);
       }
+      window.showToast = showToast;
 
       // ── Admin Modal Interactions ──
       const adminModal = document.getElementById('adminModal');
@@ -1701,27 +1743,35 @@
         );
 
         if (matches.length === 0) {
-          playlistGrid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:30px; color:var(--text-muted); font-family:var(--font-tech);">No videos matching "${query}" found.</div>`;
+          playlistGrid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:30px; color:var(--text-muted); font-family:var(--font-tech);">No videos matching "${escapeHTML(query)}" found.</div>`;
           return;
         }
 
         playlistGrid.innerHTML = matches.map((vid, idx) => {
           const isCur = vid.youtubeId === activeVideoId;
-          const thumbUrl = vid.customThumb || `https://i.ytimg.com/vi/${vid.youtubeId}/hqdefault.jpg`;
+          const safeVidId = safeYouTubeId(vid.youtubeId);
+          const thumbUrl = safeUrl(vid.customThumb || (safeVidId ? `https://i.ytimg.com/vi/${safeVidId}/hqdefault.jpg` : ''), '');
           return `
-            <div class="playlist-item ${isCur ? 'active' : ''}" data-video-id="${vid.youtubeId}" onclick="playVideo('${vid.youtubeId}')">
+            <div class="playlist-item ${isCur ? 'active' : ''}" data-video-id="${escapeHTML(safeVidId || vid.youtubeId)}">
               <span class="clip-num-badge">#${idx + 1}</span>
               <div class="playlist-thumb-wrap">
-                <img src="${thumbUrl}" alt="${vid.title}" class="playlist-thumb" loading="lazy" />
+                <img src="${escapeHTML(thumbUrl)}" alt="${escapeHTML(vid.title)}" class="playlist-thumb" loading="lazy" />
                 <span class="thumb-play-overlay">▶</span>
               </div>
               <div class="item-meta">
-                <h5 class="item-title">${vid.title}</h5>
-                <p class="item-desc">${vid.desc || ''}</p>
+                <h5 class="item-title">${escapeHTML(vid.title)}</h5>
+                <p class="item-desc">${escapeHTML(vid.desc || '')}</p>
               </div>
             </div>
           `;
         }).join('');
+
+        playlistGrid.querySelectorAll('.playlist-item[data-video-id]').forEach(item => {
+          item.addEventListener('click', () => {
+            const vidId = safeYouTubeId(item.dataset.videoId);
+            if (vidId && typeof playVideo === 'function') playVideo(vidId);
+          });
+        });
       }
 
       // ── Category Sliding Bar Interactive Controls (Touch, Pointer & Buttons) ──
@@ -1899,7 +1949,7 @@
                 <div class="fetched-video-item">
                   <span class="fetched-v-num">${i + 1}</span>
                   <span class="fetched-v-title">${escapeHTML(v.title)}</span>
-                  <code class="fetched-v-id">${v.id}</code>
+                  <code class="fetched-v-id">${escapeHTML(v.id)}</code>
                 </div>
               `).join('');
             }
@@ -2127,7 +2177,16 @@ function onOpen() {
         if (footerBtn) footerBtn.textContent = '🔑 Admin Login';
       } else if (isAdmin) {
         const initial = (user.displayName || user.email || '?')[0].toUpperCase();
-        if (headerBtn) headerBtn.innerHTML = `<span class="btn-avatar-initial">${initial}</span><span>⚙️ Admin</span>`;
+        if (headerBtn) {
+          headerBtn.textContent = '';
+          const av = document.createElement('span');
+          av.className = 'btn-avatar-initial';
+          av.textContent = initial;
+          const lbl = document.createElement('span');
+          lbl.textContent = '⚙️ Admin';
+          headerBtn.appendChild(av);
+          headerBtn.appendChild(lbl);
+        }
         if (footerBtn) footerBtn.textContent = '⚙️ Admin Menu';
       }
     }
@@ -2156,13 +2215,26 @@ function onOpen() {
     }
 
 
+    // ── Escape helper for module scope ──
+    function escHtml(str) {
+      if (typeof window._bdcfEscapeHTML === 'function') return window._bdcfEscapeHTML(str);
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
     // ── Toast helper with hover-pause & selectable text ──
     function firebaseToast(msg, type = 'info', duration = 5000) {
       const container = document.getElementById('toastContainer');
       if (!container) return;
       const toast = document.createElement('div');
-      toast.className = `toast toast-${type}`;
-      toast.innerHTML = msg;
+      toast.className = `toast toast-${String(type || 'info').replace(/[^a-zA-Z0-9_-]/g, '') || 'info'}`;
+      toast.style.whiteSpace = 'pre-line';
+      toast.textContent = String(msg ?? '');
 
       let timer = null;
       let remaining = duration;
@@ -2188,6 +2260,7 @@ function onOpen() {
       startTimer(duration);
       container.appendChild(toast);
     }
+    window.firebaseToast = firebaseToast;
 
     // ── Master Commanders (Always Authorized by UID or Email) ──
     const MASTER_COMMANDERS_UIDS = ['tT6YYY5VfuaK4jqlFuVPpWVyfY02'];
@@ -2261,9 +2334,7 @@ function onOpen() {
           window._bdcfUser    = null;
           updateAdminButton(null, false);
           firebaseToast(
-            `❌ <strong>Access Denied.</strong> Not an authorized BDCF officer.<br>
-             <strong>Email:</strong> <code>${user.email}</code><br>
-             <strong>UID:</strong> <code style="font-size:10px;" id="denyUid">${user.uid}</code>`,
+            `❌ Access Denied. Not an authorized BDCF officer.\nEmail: ${user.email || ''}\nUID: ${user.uid || ''}`,
             'error', 10000
           );
         }
@@ -2306,7 +2377,7 @@ function onOpen() {
           window._bdcfUser = localCommander;
           updateAdminButton(localCommander, true);
           showAuthBar(localCommander);
-          firebaseToast('👑 <strong>Local Dev Commander Mode Active</strong>', 'success', 3000);
+          firebaseToast('👑 Local Dev Commander Mode Active', 'success', 3000);
           if (typeof window._bdcfModalOpen === 'function') {
             window._bdcfModalOpen('tab-weekly-sync');
           }
@@ -2820,7 +2891,7 @@ function onOpen() {
       "task": "Visit the Gun Van and finish Win five Adversary Modes"
     }
   ],
-  "version": "v3.8.16"
+  "version": "v3.8.17"
 };
 
 
@@ -3040,9 +3111,9 @@ function onOpen() {
         const discountCount = data.discounts ? data.discounts.length : 0;
         const salvageVehicles = data.salvageRobberies ? data.salvageRobberies.map(r => r.vehicle).join(', ') : 'None';
         summaryEl.innerHTML = `
-          <strong>🎡 Podium:</strong> ${data.podiumVehicle || 'N/A'}<br>
-          <strong>🏁 Prize Ride:</strong> ${data.prizeRide ? data.prizeRide.vehicle : 'N/A'}<br>
-          <strong>🏗️ Salvage:</strong> ${salvageVehicles}<br>
+          <strong>🎡 Podium:</strong> ${escHtml(data.podiumVehicle || 'N/A')}<br>
+          <strong>🏁 Prize Ride:</strong> ${escHtml(data.prizeRide ? data.prizeRide.vehicle : 'N/A')}<br>
+          <strong>🏗️ Salvage:</strong> ${escHtml(salvageVehicles)}<br>
           <strong>💰 Bonuses:</strong> ${bonusCount} categories | <strong>🏷️ Discounts:</strong> ${discountCount} items
         `;
       }
@@ -3079,7 +3150,7 @@ function onOpen() {
             if (drawerDateEl && (data.dateRange || data.title)) drawerDateEl.textContent = data.dateRange || data.title;
             if (metaEl) {
               const updatedStr = data.updatedAt && data.updatedAt.toDate ? data.updatedAt.toDate().toLocaleString() : 'Just now';
-              metaEl.innerHTML = `Event: <strong>${data.eventTitle || data.title || 'Weekly Event'}</strong> • Podium: <strong>${data.podiumVehicle || 'N/A'}</strong> <span style="font-size:11px; opacity:0.7;">(Synced: ${updatedStr})</span>`;
+              metaEl.innerHTML = `Event: <strong>${escHtml(data.eventTitle || data.title || 'Weekly Event')}</strong> • Podium: <strong>${escHtml(data.podiumVehicle || 'N/A')}</strong> <span style="font-size:11px; opacity:0.7;">(Synced: ${escHtml(updatedStr)})</span>`;
             }
           }
         });
@@ -3486,7 +3557,7 @@ function onOpen() {
     (function () {
 
       'use strict';
-      const CURRENT_APP_VERSION = 'v3.8.16';
+      const CURRENT_APP_VERSION = 'v3.8.17';
 
 
 
@@ -3723,7 +3794,7 @@ function onOpen() {
   <script>
     (function () {
       'use strict';
-      const LOCAL_VER = '3.8.16';
+      const LOCAL_VER = '3.8.17';
       const GUARD_KEY = 'bdcf_auto_reload_ts';
       async function checkRemoteVersion() {
         try {
