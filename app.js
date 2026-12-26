@@ -7,9 +7,9 @@
   'use strict';
 
   // ── Version & App Constants ──
-  const APP_VERSION = 'v3.9.0';
+  const APP_VERSION = 'v3.9.1';
 
-  // ── Default State & Fallback Current Week Data (Nov 12 – 19, 2026) ──
+  // ── Default State & Fallback Current Week Data (Dec 17 – 22, 2026) ──
   const DEFAULT_WEEK_DATA = {
   "title": "Weekly Bonuses and Discounts - December 17th to December 22nd",
   "eventTitle": "3X Snowball Deathmatches, 2X Holiday Adversary Modes: Entourage & Beast vs. Slasher & Community Series, 5X Pizza Deliveries",
@@ -376,7 +376,7 @@
       "task": "Visit the Gun Van and finish Win five Adversary Modes"
     }
   ],
-  "version": "v3.9.0"
+  "version": "v3.9.1"
 };
 
 
@@ -2151,7 +2151,7 @@ function setupThursdayGtaTrigger() {
 
   // ── Stale-Tab Auto-Reload Check (60s anti-loop guard) ──
   function initStaleTabAutoReload() {
-    const localVer = '3.9.0';
+    const localVer = '3.9.1';
     const guardKey = 'bdcf_auto_reload_ts';
     async function checkRemoteVersion() {
       try {

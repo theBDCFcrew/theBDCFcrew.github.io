@@ -1,5 +1,13 @@
 # 🌴 Los Santos Weekly — Changelog
 
+## [3.9.1] - 2026-12-26
+- Remodeled Admin Menu into Cyber-Frosted Command Center.
+- Added Overview dashboard with six quick action tiles.
+- Built twelve-question Crew Join application form directly on site.
+- Compacted mobile Crew HQ layout and navigation pills.
+- Synced active December weekly defaults across Admin panels.
+- Updated service worker cache and auto-reload to v3.9.1.
+
 ## [3.9.0] - 2026-12-26
 - Added Crew HQ tab and mobile bottom dock navigation.
 - Added three-tier Google auth for Commander, Officer, and Crew.

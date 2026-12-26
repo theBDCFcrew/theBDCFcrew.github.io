@@ -24,6 +24,11 @@ const TIMEZONES = [
   { id: 'America/New_York',    name: 'Eastern', short: 'ET', label: 'Eastern (EST)' }
 ];
 
+const ALL_MEMBER_TIMEZONES = [
+  ...TIMEZONES,
+  { id: 'America/Halifax',     name: 'Atlantic', short: 'AT', label: 'Atlantic (AST)' }
+];
+
 const HOLIDAY_PRESETS = ['Easter', 'Halloween', 'Christmas', 'Independence Day', 'Thanksgiving', 'New Year', 'Summer'];
 
 // ── Strict HTML Escaping (100% of dynamic content) ──
@@ -76,7 +81,46 @@ function createDemoFixtures() {
       { id: 'pend_002', gtaName: 'ChillHeistRunner', reported: false, requestKick: false, friendly: true, helper: true, hitList: false, notes: 'Ran Cayo setups with crew and took 15% cut', member: 'Slicker2004', submittedBy: 'Slicker2004', submittedAt: '2026-12-26T01:40:00Z' }
     ],
     crewApplications: [
-      { id: 'app_001', name: 'Marcus V.', gamertag: 'VinewoodAce88', platform: 'Xbox Series X|S', submittedAt: '2026-12-24T19:20:00Z', status: 'Pending' }
+      {
+        id: 'app_001',
+        name: 'Marcus Vance',
+        email: 'vinewood.ace88@gmail.com',
+        location: 'Tampa, FL (USA)',
+        platform: 'Xbox Series',
+        gamertag: 'VinewoodAce88',
+        xboxTag: 'VinewoodAce88',
+        discord: 'marcus_v#8842',
+        equipment: ['Mic', 'Headset'],
+        partyChatAgreement: 'Yes',
+        timeZone: 'Eastern Time Zone (EST): UTC-5.',
+        referral: 'YouTube — @BrianDivaCox',
+        chainOfCommand: 'Yes',
+        contributions: ['Ground Shooter', 'Heists Knowledge'],
+        motivation: 'Active daily grinder looking for an organized adult crew for Cayo/Casino heists and clean cargo sales.',
+        submittedAt: '2026-12-24T19:20:00Z',
+        status: 'pending',
+        source: 'web-portal-v3.9.1'
+      },
+      {
+        id: 'app_002',
+        name: 'Devon Mercer',
+        email: 'halifax.pilot@gmail.com',
+        location: 'Halifax, NS (Canada)',
+        platform: 'PC Enhanced',
+        gamertag: 'NovaSkyline',
+        xboxTag: '',
+        discord: 'novaskyline_gg',
+        equipment: ['Mic', 'Headset', 'Webcam'],
+        partyChatAgreement: 'Yes',
+        timeZone: 'Atlantic Time Zone (AST): UTC-4.',
+        referral: 'Friend in Los Santos session',
+        chainOfCommand: 'Yes',
+        contributions: ['Air Fighter', 'Heists Knowledge'],
+        motivation: 'Experienced Raiju/Hydra escort pilot ready to protect crew sell lobbies and run organized heist rotations.',
+        submittedAt: '2026-12-26T02:10:00Z',
+        status: 'pending',
+        source: 'web-portal-v3.9.1'
+      }
     ],
     crewRoster: [
       { id: 'member_briandcox', gamertag: 'BrianDcox', role: 'Commander', joinDate: '2023-03-02', timezone: 'America/Los_Angeles', tzLabel: 'Pacific (PST)', email: 'briandivacox@gmail.com', active: true },
@@ -106,6 +150,8 @@ const state = {
   searchQuery: '',
   flagFilter: 'all',          // 'all' | 'hitList' | 'reported' | 'requestKick' | 'friendly' | 'helper'
   memberFilter: 'all',
+  mobileStatsOpen: false,
+  mobileFilterOpen: false,
   page: 1,
   battleLogs: [],
   pendingLogs: [],
@@ -124,6 +170,8 @@ const state = {
 let unsubscribers = [];
 let clockIntervalId = null;
 let delegatedBound = false;
+const _approvingPendingIds = new Set();
+const _approvingAppIds = new Set();
 
 // ── Utility Formatters ──
 function getRoleOrder(role) {
@@ -134,7 +182,49 @@ function getRoleOrder(role) {
 }
 
 function getTzInfo(tzId) {
-  return TIMEZONES.find(z => z.id === tzId) || TIMEZONES[0];
+  return ALL_MEMBER_TIMEZONES.find(z => z.id === tzId) || TIMEZONES[0];
+}
+
+function mapApplicationTimeZone(rawTz) {
+  const s = String(rawTz || '').trim();
+  if (!s) return ALL_MEMBER_TIMEZONES[0];
+  const direct = ALL_MEMBER_TIMEZONES.find(z => z.id.toLowerCase() === s.toLowerCase());
+  if (direct) return direct;
+  if (/atlantic|\bast\b|\badt\b|utc-4|halifax/i.test(s)) return ALL_MEMBER_TIMEZONES[4];
+  if (/eastern|\best\b|\bedt\b|utc-5|new[\s_]?york/i.test(s)) return ALL_MEMBER_TIMEZONES[3];
+  if (/central|\bcst\b|\bcdt\b|utc-6|chicago/i.test(s)) return ALL_MEMBER_TIMEZONES[2];
+  if (/mountain|\bmst\b|\bmdt\b|utc-7|denver/i.test(s)) return ALL_MEMBER_TIMEZONES[1];
+  if (/pacific|\bpst\b|\bpdt\b|utc-8|los[\s_]?angeles/i.test(s)) return ALL_MEMBER_TIMEZONES[0];
+  return ALL_MEMBER_TIMEZONES[0];
+}
+
+function toEpochMs(val) {
+  if (!val) return 0;
+  if (typeof val === 'number') return val;
+  if (typeof val === 'object') {
+    if (typeof val.toMillis === 'function') return val.toMillis();
+    if (typeof val.seconds === 'number') return val.seconds * 1000;
+  }
+  if (typeof val === 'string') {
+    const parsed = Date.parse(val);
+    return Number.isNaN(parsed) ? 0 : parsed;
+  }
+  return 0;
+}
+
+function getTodayYmd() {
+  const d = new Date();
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
+}
+
+function getCompactRolePrefix(role) {
+  const r = String(role || 'Crew').toLowerCase();
+  if (r === 'commander') return '👑 Commander';
+  if (r === 'officer') return '⭐ Officer';
+  return '🎮 Crew';
 }
 
 function calcTenure(isoDateStr) {
@@ -356,6 +446,8 @@ function startFirestoreSubscriptions() {
           timezone: tzInfo.id,
           tzLabel: String(data.tzLabel || tzInfo.label),
           email: String(data.email || ''),
+          discord: String(data.discord || ''),
+          platform: String(data.platform || ''),
           active: data.active !== false
         });
       });
@@ -391,18 +483,34 @@ function startFirestoreSubscriptions() {
         const rows = [];
         snap.forEach(d => {
           const data = d.data() || {};
+          const equipment = Array.isArray(data.equipment)
+            ? data.equipment.map(x => String(x || '').trim()).filter(Boolean)
+            : [];
+          const contributions = Array.isArray(data.contributions)
+            ? data.contributions.map(x => String(x || '').trim()).filter(Boolean)
+            : [];
           rows.push({
             id: d.id,
             name: String(data.name || ''),
-            gamertag: String(data.gamertag || ''),
+            email: String(data.email || ''),
+            location: String(data.location || ''),
             platform: String(data.platform || ''),
+            gamertag: String(data.gamertag || data.xboxTag || ''),
+            xboxTag: String(data.xboxTag || ''),
             discord: String(data.discord || ''),
-            notes: String(data.notes || data.message || ''),
-            status: String(data.status || 'Pending'),
+            equipment,
+            partyChatAgreement: String(data.partyChatAgreement || ''),
+            timeZone: String(data.timeZone || data.timezone || ''),
+            referral: String(data.referral || ''),
+            chainOfCommand: String(data.chainOfCommand || ''),
+            contributions,
+            motivation: String(data.motivation || data.whyJoin || data.notes || data.message || ''),
+            status: String(data.status || 'pending'),
+            source: String(data.source || ''),
             submittedAt: data.submittedAt || ''
           });
         });
-        rows.sort((a, b) => String(b.submittedAt || '').localeCompare(String(a.submittedAt || '')));
+        rows.sort((a, b) => toEpochMs(b.submittedAt) - toEpochMs(a.submittedAt));
         state.crewApplications = rows;
         renderCurrentView();
       }, onSnapError('crew_applications'))
@@ -614,8 +722,16 @@ function renderBattleLogsPane() {
 
   return `
     <div id="hqPaneLogs" class="hq-dashboard">
-      <!-- 4-Card KPI Strip -->
-      <div class="hq-kpi-grid">
+      <!-- Compact Collapsible Mobile Stats Bar (<= 768px ONLY) -->
+      <div class="hq-mobile-stats-bar">
+        <span class="hq-mobile-stats-summary">${totalCount} Total • ${hitListCount} Hit • ${reportedCount} Rep</span>
+        <button type="button" id="hqMobileStatsToggle" class="hq-mobile-stats-toggle${state.mobileStatsOpen ? ' is-open' : ''}" data-action="toggle-mobile-stats" aria-expanded="${state.mobileStatsOpen ? 'true' : 'false'}">
+          📊 Stats ${state.mobileStatsOpen ? '▴' : '▾'}
+        </button>
+      </div>
+
+      <!-- 4-Card KPI Strip (Collapsed by default on <= 768px; always expanded on Desktop) -->
+      <div class="hq-kpi-grid${state.mobileStatsOpen ? ' is-mobile-open' : ''}">
         <div class="hq-kpi-card">
           <div class="hq-kpi-label">⚔️ Total Battle Logs</div>
           <div class="hq-kpi-value" id="hqKpiTotalLogs">${totalCount}</div>
@@ -645,7 +761,9 @@ function renderBattleLogsPane() {
             <span class="hq-search-icon" aria-hidden="true">🔍</span>
             <input type="search" id="hqLogSearch" class="hq-input" placeholder="Search GTA gamertag, notes, or logger..." value="${esc(state.searchQuery)}" autocomplete="off" />
           </div>
-          <select id="hqLogMemberFilter" class="hq-select" aria-label="Filter by Logger">
+          <button type="button" id="hqMobileOpenLogBtn" class="hq-btn hq-btn-primary hq-mobile-log-btn" data-action="open-log-modal">+ Log</button>
+          <button type="button" id="hqMobileFilterToggle" class="hq-btn hq-btn-secondary hq-mobile-filter-btn${state.mobileFilterOpen || state.memberFilter !== 'all' ? ' is-active' : ''}" data-action="toggle-mobile-filter" aria-expanded="${state.mobileFilterOpen ? 'true' : 'false'}" aria-label="Toggle Logger Filter" title="Filter by Logger">🎛️</button>
+          <select id="hqLogMemberFilter" class="hq-select${state.mobileFilterOpen ? ' is-mobile-open' : ''}" aria-label="Filter by Logger">
             <option value="all"${state.memberFilter === 'all' ? ' selected' : ''}>All Loggers (${totalCount})</option>
             ${uniqueLoggers.map(name => `<option value="${esc(name)}"${state.memberFilter === name ? ' selected' : ''}>${esc(name)} (${loggerCounts.get(name)})</option>`).join('')}
           </select>
@@ -751,27 +869,95 @@ function renderPendingPane() {
         <div class="hq-pending-grid">
           ${state.crewApplications.map(app => {
             const isReviewed = String(app.status || '').toLowerCase() === 'reviewed';
+            const isApproving = _approvingAppIds.has(app.id);
+            const displayTag = app.gamertag || app.xboxTag || app.discord || app.name || 'Applicant';
+            const tagDisplay = app.xboxTag && app.gamertag && app.xboxTag !== app.gamertag
+              ? `${app.xboxTag} / ${app.gamertag}`
+              : (app.xboxTag || app.gamertag || '—');
+            const gearList = Array.isArray(app.equipment) ? app.equipment : [];
+            const contribList = Array.isArray(app.contributions) ? app.contributions : [];
+            const partyYes = String(app.partyChatAgreement || '').toLowerCase() === 'yes';
+            const partyVal = app.partyChatAgreement || '—';
+            const cocYes = String(app.chainOfCommand || '').toLowerCase() === 'yes';
+            const cocVal = app.chainOfCommand || '—';
+            const gearHtml = gearList.length
+              ? gearList.map(g => `<span class="hq-app-chip hq-app-chip-gear">${esc(g)}</span>`).join('')
+              : '<span class="hq-app-chip hq-app-chip-muted">None listed</span>';
+            const contribHtml = contribList.length
+              ? contribList.map(c => `<span class="hq-app-chip hq-app-chip-contrib">${esc(c)}</span>`).join('')
+              : '<span class="hq-app-chip hq-app-chip-muted">None listed</span>';
+
             return `
-              <article class="hq-pending-card is-app">
+              <article class="hq-pending-card is-app" data-app-id="${esc(app.id)}">
                 <div class="hq-pending-head">
-                  <div>
-                    <div class="hq-pending-title">${esc(app.gamertag || app.name || 'Applicant')}</div>
-                    <div style="font-size:12px; color:#94a3b8; margin-top:2px;">Name: ${esc(app.name || '—')} • Platform: <strong>${esc(app.platform || '—')}</strong></div>
+                  <div class="hq-app-head-main">
+                    <div class="hq-pending-title">${esc(displayTag)}</div>
+                    <div class="hq-app-subline">
+                      <span>👤 ${esc(app.name || '—')}</span>
+                      <span class="hq-app-platform-badge">${esc(app.platform || '—')}</span>
+                    </div>
                   </div>
                   <span class="hq-pending-status${isReviewed ? ' is-reviewed' : ''}">${isReviewed ? '✓ REVIEWED' : '📝 NEW APP'}</span>
                 </div>
-                ${app.notes || app.discord ? `
-                  <div class="hq-pending-notes">
-                    ${app.discord ? `<div><strong>Discord:</strong> ${esc(app.discord)}</div>` : ''}
-                    ${app.notes ? `<div>${esc(app.notes)}</div>` : ''}
+
+                <div class="hq-app-details-grid">
+                  <div class="hq-app-field">
+                    <span class="hq-app-field-label">📧 Email</span>
+                    <span class="hq-app-field-value">${esc(app.email || '—')}</span>
                   </div>
-                ` : ''}
-                <div class="hq-pending-meta">
-                  <span>Submitted: ${esc(formatDateShort(app.submittedAt))}</span>
+                  <div class="hq-app-field">
+                    <span class="hq-app-field-label">📍 Location</span>
+                    <span class="hq-app-field-value">${esc(app.location || '—')}</span>
+                  </div>
+                  <div class="hq-app-field">
+                    <span class="hq-app-field-label">🎮 Xbox / GTA Tag</span>
+                    <span class="hq-app-field-value">${esc(tagDisplay)}</span>
+                  </div>
+                  <div class="hq-app-field">
+                    <span class="hq-app-field-label">💬 Discord</span>
+                    <span class="hq-app-field-value">${esc(app.discord || '—')}</span>
+                  </div>
+                  <div class="hq-app-field">
+                    <span class="hq-app-field-label">🕒 Time Zone</span>
+                    <span class="hq-app-field-value">${esc(app.timeZone || '—')}</span>
+                  </div>
+                  <div class="hq-app-field">
+                    <span class="hq-app-field-label">📣 Referral</span>
+                    <span class="hq-app-field-value">${esc(app.referral || '—')}</span>
+                  </div>
                 </div>
+
+                <div class="hq-app-compliance-row">
+                  <span class="hq-app-yn-pill ${partyVal === '—' ? 'is-neutral' : (partyYes ? 'is-yes' : 'is-no')}">🎧 Party Chat: ${esc(partyVal)}</span>
+                  <span class="hq-app-yn-pill ${cocVal === '—' ? 'is-neutral' : (cocYes ? 'is-yes' : 'is-no')}">🫡 Chain of Command: ${esc(cocVal)}</span>
+                </div>
+
+                <div class="hq-app-chips-section">
+                  <div class="hq-app-chips-row">
+                    <span class="hq-app-chips-label">🎙️ Gear:</span>
+                    <div class="hq-app-chips-list">${gearHtml}</div>
+                  </div>
+                  <div class="hq-app-chips-row">
+                    <span class="hq-app-chips-label">⚡ Brings:</span>
+                    <div class="hq-app-chips-list">${contribHtml}</div>
+                  </div>
+                </div>
+
+                <div class="hq-pending-notes">
+                  <div class="hq-app-why-label">Why Join BDCF</div>
+                  <div>${app.motivation ? esc(app.motivation) : '<span style="color:#64748b;">No response provided</span>'}</div>
+                </div>
+
+                <div class="hq-pending-meta">
+                  <span>🕒 Submitted: ${esc(formatDateShort(app.submittedAt))}</span>
+                  ${app.email ? `<span class="hq-app-auto-hint">🔑 Auto-links Crew HQ Gmail</span>` : ''}
+                </div>
+
                 <div class="hq-pending-actions">
-                  ${!isReviewed ? `<button type="button" class="hq-btn hq-btn-emerald hq-btn-xs" data-action="review-app" data-id="${esc(app.id)}">✓ Mark Reviewed</button>` : ''}
-                  <button type="button" class="hq-btn hq-btn-danger hq-btn-xs" data-action="delete-app" data-id="${esc(app.id)}">✕ Remove</button>
+                  ${isAdmin ? `
+                    <button type="button" class="hq-btn hq-btn-emerald hq-btn-xs" data-action="approve-app" data-id="${esc(app.id)}"${isApproving ? ' disabled' : ''}>${isApproving ? '⏳ Approving...' : '✓ Approve &amp; Add to Roster'}</button>
+                    <button type="button" class="hq-btn hq-btn-danger hq-btn-xs" data-action="reject-app" data-id="${esc(app.id)}"${isApproving ? ' disabled' : ''}>✕ Reject</button>
+                  ` : ''}
                 </div>
               </article>
             `;
@@ -786,16 +972,19 @@ function renderPendingPane() {
       <div class="hq-queue-toggle-row">
         <div class="hq-queue-pills" role="tablist" aria-label="Pending Queue Views">
           <button type="button" id="hqQueueTabLogs" class="hq-queue-pill${state.activeQueueTab === 'pending' ? ' active' : ''}" data-action="switch-queue" data-queue="pending">
-            <span>⚔️ Battle Log Submissions</span>
+            <span class="hq-label-desktop">⚔️ Battle Log Submissions</span>
+            <span class="hq-label-mobile">⚔️ Logs</span>
             <span class="hq-count-chip${state.pendingLogs.length ? ' has-pending' : ''}">${state.pendingLogs.length}</span>
           </button>
           ${isAdmin ? `
             <button type="button" id="hqQueueTabApps" class="hq-queue-pill${state.activeQueueTab === 'applications' ? ' active' : ''}" data-action="switch-queue" data-queue="applications">
-              <span>📝 Join Applications</span>
-              <span class="hq-count-chip">${state.crewApplications.length}</span>
+              <span class="hq-label-desktop">📝 Join Applications</span>
+              <span class="hq-label-mobile">📝 Apps</span>
+              <span class="hq-count-chip${state.crewApplications.length ? ' has-pending' : ''}">${state.crewApplications.length}</span>
             </button>
           ` : ''}
         </div>
+        <button type="button" class="hq-btn hq-btn-primary hq-btn-xs hq-mobile-queue-log-btn" data-action="open-log-modal">+ Log</button>
       </div>
 
       ${bodyHtml}
@@ -835,35 +1024,36 @@ function renderRosterPane() {
     `;
   }).join('');
 
-  // Milestones & Holiday Banner
+  // Milestones & Holiday Banner (Desktop: 3 cards; Mobile <= 768px: slim bar with + Member)
   const pcTenure = calcTenure(state.crewMeta.foundedPc);
   const xboxTenure = calcTenure(state.crewMeta.foundedXbox);
   const milestonesHtml = `
     <div class="hq-milestones-banner">
       <div class="hq-milestone-card">
-        <div>
-          <div class="hq-milestone-label">🖥️ Crew Founded — PC</div>
-          <div class="hq-milestone-title">${esc(formatDateShort(state.crewMeta.foundedPc))}</div>
+        <div class="hq-milestone-content">
+          <div class="hq-milestone-label">🖥️ <span class="hq-label-desktop">Crew Founded — </span>PC</div>
+          <div class="hq-milestone-title hq-label-desktop">${esc(formatDateShort(state.crewMeta.foundedPc))}</div>
           <div class="hq-milestone-tenure">${esc(pcTenure)}</div>
         </div>
-        <span style="font-size:24px;" aria-hidden="true">🏴‍☠️</span>
+        <span class="hq-milestone-emoji" aria-hidden="true">🏴‍☠️</span>
       </div>
       <div class="hq-milestone-card">
-        <div>
-          <div class="hq-milestone-label">🎮 Crew Founded — Xbox</div>
-          <div class="hq-milestone-title">${esc(formatDateShort(state.crewMeta.foundedXbox))}</div>
+        <div class="hq-milestone-content">
+          <div class="hq-milestone-label">🎮 <span class="hq-label-desktop">Crew Founded — </span>Xbox</div>
+          <div class="hq-milestone-title hq-label-desktop">${esc(formatDateShort(state.crewMeta.foundedXbox))}</div>
           <div class="hq-milestone-tenure">${esc(xboxTenure)}</div>
         </div>
-        <span style="font-size:24px;" aria-hidden="true">🟢</span>
+        <span class="hq-milestone-emoji" aria-hidden="true">🟢</span>
       </div>
       <div class="hq-milestone-card is-holiday">
-        <div>
-          <div class="hq-milestone-label">🎉 Holiday Crew Pic Theme</div>
+        <div class="hq-milestone-content">
+          <div class="hq-milestone-label">🎉 <span class="hq-label-desktop">Holiday Crew Pic Theme</span><span class="hq-label-mobile">Theme</span></div>
           <div class="hq-milestone-title" id="hqHolidayPicValue">${esc(state.crewMeta.holidayPic || 'Easter')}</div>
-          <div class="hq-milestone-tenure" style="color:#fcd34d;">Active Crew Theme</div>
+          <div class="hq-milestone-tenure hq-label-desktop" style="color:#fcd34d;">Active Crew Theme</div>
         </div>
-        ${isAdmin ? `<button type="button" class="hq-btn hq-btn-secondary hq-btn-xs" data-action="open-holiday-modal">✏️ Edit</button>` : '<span style="font-size:24px;" aria-hidden="true">📸</span>'}
+        ${isAdmin ? `<button type="button" class="hq-btn hq-btn-secondary hq-btn-xs hq-milestone-edit-btn" data-action="open-holiday-modal" title="Edit Holiday Theme">✏️<span class="hq-label-desktop"> Edit</span></button>` : '<span class="hq-milestone-emoji" aria-hidden="true">📸</span>'}
       </div>
+      ${isAdmin ? `<button type="button" id="hqMobileOpenMemberBtn" class="hq-btn hq-btn-primary hq-btn-xs hq-mobile-add-member-btn" data-action="open-member-modal">+ Member</button>` : ''}
     </div>
   `;
 
@@ -871,12 +1061,12 @@ function renderRosterPane() {
   const renderAuthStatusHtml = (m) => {
     const hasEmail = Boolean(m.email && m.email.trim());
     if (hasEmail) {
-      return `<span class="hq-auth-pill hq-auth-linked" title="${isAdmin ? esc(m.email) : 'Google account linked'}">● Google Linked</span>`;
+      return `<span class="hq-auth-pill hq-auth-linked" title="${isAdmin ? esc(m.email) : 'Google account linked'}"><span class="hq-label-desktop">● Google Linked</span><span class="hq-label-mobile">● Linked</span></span>`;
     }
     if (isAdmin) {
-      return `<button type="button" class="hq-auth-pill hq-auth-unlinked hq-auth-unlinked-btn" data-action="edit-member" data-id="${esc(m.id)}" title="Click to link authorized Google email">● Link Email</button>`;
+      return `<button type="button" class="hq-auth-pill hq-auth-unlinked hq-auth-unlinked-btn" data-action="edit-member" data-id="${esc(m.id)}" title="Click to link authorized Google email"><span class="hq-label-desktop">● Link Email</span><span class="hq-label-mobile">● Link Gmail ✎</span></button>`;
     }
-    return '<span class="hq-auth-pill hq-auth-unlinked">● Link Email</span>';
+    return '<span class="hq-auth-pill hq-auth-unlinked"><span class="hq-label-desktop">● Link Email</span><span class="hq-label-mobile">● Unlinked</span></span>';
   };
 
   const isProtectedMember = (m) => (m.email || '').toLowerCase() === PROTECTED_COMMANDER_EMAIL || m.id === 'member_briandcox';
@@ -917,22 +1107,18 @@ function renderRosterPane() {
     const tzInfo = getTzInfo(m.timezone);
     const tenure = calcTenure(m.joinDate);
     return `
-      <article class="hq-mobile-card">
+      <article class="hq-mobile-card hq-roster-card">
         <div class="hq-mobile-card-head">
           <div class="hq-member-cell">
             <span class="hq-member-avatar" aria-hidden="true">${esc(initial)}</span>
-            <div>
+            <div class="hq-member-info-min">
               <div class="hq-gta-name">${esc(m.gamertag)}</div>
-              <div style="font-size:11px; color:#94a3b8;">${esc(m.tzLabel || tzInfo.label)}</div>
+              <div class="hq-roster-submeta">${esc(m.tzLabel || tzInfo.label)} • ${esc(formatDateShort(m.joinDate))} • <span class="hq-tenure-mono">${esc(tenure)}</span></div>
             </div>
           </div>
           ${renderRolePillHtml(m.role)}
         </div>
-        <div class="hq-mobile-card-meta">
-          <span>📅 ${esc(formatDateShort(m.joinDate))}</span>
-          <span class="hq-tenure-mono">⏱ ${esc(tenure)}</span>
-        </div>
-        <div class="hq-mobile-card-meta">
+        <div class="hq-mobile-card-meta hq-roster-card-foot">
           ${renderAuthStatusHtml(m)}
           ${isAdmin ? `
             <div class="hq-row-actions">
@@ -1056,7 +1242,7 @@ function renderModalsHtml() {
             <div class="hq-field">
               <label for="hqMemberTimezone">Time Zone *</label>
               <select id="hqMemberTimezone" class="hq-select" style="width:100%;" required>
-                ${TIMEZONES.map(tz => `<option value="${esc(tz.id)}">${esc(tz.label)}</option>`).join('')}
+                ${ALL_MEMBER_TIMEZONES.map(tz => `<option value="${esc(tz.id)}">${esc(tz.label)}</option>`).join('')}
               </select>
             </div>
           </div>
@@ -1140,9 +1326,12 @@ function renderDashboardViewHtml() {
   else activePaneHtml = renderRosterPane();
 
   const totalPendingCount = state.pendingLogs.length + (isAdmin ? state.crewApplications.length : 0);
+  const compactUserName = state.auth.user?.displayName
+    || (state.auth.user?.email ? state.auth.user.email.split('@')[0] : getDefaultLoggerName());
+  const rolePrefix = getCompactRolePrefix(state.auth.role);
 
   return `
-    <!-- Top Identity Bar -->
+    <!-- Top Identity Bar (Desktop: full emblem + subtext; Mobile <= 768px: slim 1-line strip <= 38px) -->
     <div class="hq-topbar">
       <div class="hq-topbar-left">
         <div class="hq-topbar-emblem" aria-hidden="true">🛡️</div>
@@ -1154,25 +1343,34 @@ function renderDashboardViewHtml() {
           </div>
           <div class="hq-topbar-sub">Signed in as ${esc(userLabel)}${state.auth.user?.email && state.auth.user?.displayName ? ` (${esc(state.auth.user.email)})` : ''}</div>
         </div>
+        <div class="hq-mobile-auth-strip">
+          <span class="hq-mobile-auth-role">${esc(rolePrefix)}</span>
+          <span class="hq-mobile-auth-dot" aria-hidden="true">·</span>
+          <span class="hq-mobile-auth-name">${esc(compactUserName)}</span>
+          ${state.demoMode ? '<span class="hq-demo-pill hq-demo-pill-sm">DEMO</span>' : ''}
+        </div>
       </div>
       <div class="hq-topbar-right">
-        <button type="button" id="crewHqSignOutBtn" class="hq-btn hq-btn-secondary hq-btn-xs" data-action="sign-out">🚪 Sign Out</button>
+        <button type="button" id="crewHqSignOutBtn" class="hq-btn hq-btn-secondary hq-btn-xs hq-signout-btn" data-action="sign-out"><span class="hq-label-desktop">🚪 Sign Out</span><span class="hq-label-mobile">Sign Out</span></button>
       </div>
     </div>
 
-    <!-- Sub-Tabs Bar + Contextual Actions -->
+    <!-- Sub-Tabs Bar + Contextual Actions (Mobile <= 768px: 1-row 3-column segmented control ~38px) -->
     <div class="hq-subtabs-bar">
       <div class="hq-subtabs-group" role="tablist" aria-label="Crew HQ Sections">
         <button type="button" id="hqSubTabLogs" class="hq-subtab-btn${sub === 'logs' ? ' active' : ''}" data-action="switch-subtab" data-subtab="logs" role="tab" aria-selected="${sub === 'logs'}">
-          <span>⚔️ Battle Logs</span>
+          <span class="hq-label-desktop">⚔️ Battle Logs</span>
+          <span class="hq-label-mobile">⚔️ Logs</span>
           <span class="hq-count-chip">${state.battleLogs.length}</span>
         </button>
         <button type="button" id="hqSubTabPending" class="hq-subtab-btn${sub === 'pending' ? ' active' : ''}" data-action="switch-subtab" data-subtab="pending" role="tab" aria-selected="${sub === 'pending'}">
-          <span>⏳ Pending Queue</span>
+          <span class="hq-label-desktop">⏳ Pending Queue</span>
+          <span class="hq-label-mobile">⏳ Queue</span>
           <span class="hq-count-chip${totalPendingCount ? ' has-pending' : ''}">${totalPendingCount}</span>
         </button>
         <button type="button" id="hqSubTabRoster" class="hq-subtab-btn${sub === 'roster' ? ' active' : ''}" data-action="switch-subtab" data-subtab="roster" role="tab" aria-selected="${sub === 'roster'}">
-          <span>👥 Crew Roster &amp; Time Zones</span>
+          <span class="hq-label-desktop">👥 Crew Roster &amp; Time Zones</span>
+          <span class="hq-label-mobile">👥 Roster</span>
           <span class="hq-count-chip">${state.crewRoster.length}</span>
         </button>
       </div>
@@ -1490,8 +1688,6 @@ async function deleteBattleLog(logId) {
   );
 }
 
-const _approvingPendingIds = new Set();
-
 async function approvePendingLog(subId) {
   if (!state.auth.isAdmin || _approvingPendingIds.has(subId)) return;
   const pending = state.pendingLogs.find(p => p.id === subId);
@@ -1559,50 +1755,101 @@ async function rejectPendingLog(subId) {
   );
 }
 
-async function markApplicationReviewed(appId) {
-  if (!state.auth.isAdmin) return;
+async function approveApplicationAndAddToRoster(appId) {
+  if (!state.auth.isAdmin || _approvingAppIds.has(appId)) return;
+  const app = state.crewApplications.find(a => a.id === appId);
+  if (!app) return;
+  _approvingAppIds.add(appId);
+  renderCurrentView();
+
+  const gamertag = String(app.gamertag || app.xboxTag || app.discord || app.name || 'Recruit').trim();
+  const slug = gamertag.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '') || `recruit_${Date.now()}`;
+  const docId = state.crewRoster.some(m => m.id === `member_${slug}`) ? `member_${slug}_${Date.now()}` : `member_${slug}`;
+  const tz = mapApplicationTimeZone(app.timeZone);
+  const rawEmailLower = String(app.email || '').trim().toLowerCase();
+  const emailLower = rawEmailLower && rawEmailLower.includes('@') && !rawEmailLower.includes('/') ? rawEmailLower : '';
+  const nowIso = new Date().toISOString();
+  const joinDate = getTodayYmd();
+
+  const rosterPayload = {
+    gamertag,
+    role: 'Crew',
+    joinDate,
+    timezone: tz.id,
+    tzLabel: tz.label,
+    email: emailLower,
+    active: true,
+    discord: String(app.discord || '').trim(),
+    platform: String(app.platform || '').trim(),
+    approvedFromApp: appId,
+    approvedBy: state.auth.user?.email || getDefaultLoggerName(),
+    updatedAt: nowIso
+  };
+
   try {
     if (state.demoMode) {
-      const item = state.crewApplications.find(a => a.id === appId);
-      if (item) item.status = 'Reviewed';
-      renderCurrentView();
-      toast('✅ Application marked as Reviewed.', 'success');
+      state.crewRoster.push({ id: docId, ...rosterPayload });
+      state.crewRoster.sort((a, b) => {
+        const ro = getRoleOrder(a.role) - getRoleOrder(b.role);
+        return ro !== 0 ? ro : String(a.joinDate || '9999').localeCompare(String(b.joinDate || '9999'));
+      });
+      state.crewApplications = state.crewApplications.filter(a => a.id !== appId);
+      toast(`✅ Approved "${gamertag}" & added to Crew Roster${emailLower ? ' + Crew Access' : ''}!`, 'success');
       return;
     }
+
     const db = window._bdcfFirebase?.db;
-    await updateDoc(doc(db, 'crew_applications', appId), {
-      status: 'Reviewed',
-      reviewedBy: state.auth.user?.email || getDefaultLoggerName(),
-      reviewedAt: new Date().toISOString()
-    });
-    toast('✅ Application marked as Reviewed.', 'success');
+    if (!db) throw new Error('Firestore not initialized');
+
+    // 1. Create crew_roster doc
+    await setDoc(doc(db, 'crew_roster', docId), rosterPayload, { merge: true });
+
+    // 2. If email is valid, grant Crew HQ access via crew_access/{emailLower}
+    if (emailLower) {
+      await setDoc(doc(db, 'crew_access', emailLower), {
+        gamertag,
+        role: 'Crew',
+        email: emailLower,
+        active: true,
+        approvedFromApp: appId,
+        updatedAt: nowIso
+      }, { merge: true });
+    }
+
+    // 3. Delete approved doc from crew_applications
+    await deleteDoc(doc(db, 'crew_applications', appId));
+    toast(`✅ Approved "${gamertag}" & added to Crew Roster${emailLower ? ' + Crew Access' : ''}!`, 'success');
   } catch (err) {
-    toast(`❌ Update failed: ${err?.message || 'Error'}`, 'error');
+    console.error('[Crew HQ] Approve application failed:', err);
+    toast(`❌ Approve failed: ${err?.message || 'Permission error'}`, 'error', 5000);
+  } finally {
+    _approvingAppIds.delete(appId);
+    renderCurrentView();
   }
 }
 
-async function deleteApplication(appId) {
+async function rejectApplication(appId) {
   if (!state.auth.isAdmin) return;
   const app = state.crewApplications.find(a => a.id === appId);
-  const label = app ? (app.gamertag || app.name || appId) : appId;
+  const label = app ? (app.gamertag || app.xboxTag || app.discord || app.name || appId) : appId;
 
   openConfirmModal(
-    '🗑 Remove Application',
-    `Remove join application for "${label}"?`,
-    'Remove',
+    '✕ Reject Join Application',
+    `Reject and permanently remove the join application for "${label}"?`,
+    'Reject Application',
     async () => {
       try {
         if (state.demoMode) {
           state.crewApplications = state.crewApplications.filter(a => a.id !== appId);
           renderCurrentView();
-          toast(`🗑 Removed application for "${label}".`, 'info');
+          toast(`✕ Rejected application for "${label}".`, 'info');
           return;
         }
         const db = window._bdcfFirebase?.db;
         await deleteDoc(doc(db, 'crew_applications', appId));
-        toast(`🗑 Removed application for "${label}".`, 'info');
+        toast(`✕ Rejected application for "${label}".`, 'info');
       } catch (err) {
-        toast(`❌ Remove failed: ${err?.message || 'Error'}`, 'error');
+        toast(`❌ Reject failed: ${err?.message || 'Error'}`, 'error');
       }
     }
   );
@@ -1844,6 +2091,14 @@ function bindDelegatedEvents() {
         }
         break;
       }
+      case 'toggle-mobile-stats':
+        state.mobileStatsOpen = !state.mobileStatsOpen;
+        renderCurrentView();
+        break;
+      case 'toggle-mobile-filter':
+        state.mobileFilterOpen = !state.mobileFilterOpen;
+        renderCurrentView();
+        break;
       case 'filter-flag': {
         const flag = actionEl.getAttribute('data-flag') || 'all';
         state.flagFilter = flag;
@@ -1876,11 +2131,12 @@ function bindDelegatedEvents() {
       case 'reject-pending':
         if (id) rejectPendingLog(id);
         break;
-      case 'review-app':
-        if (id) markApplicationReviewed(id);
+      case 'approve-app':
+        if (id) approveApplicationAndAddToRoster(id);
         break;
+      case 'reject-app':
       case 'delete-app':
-        if (id) deleteApplication(id);
+        if (id) rejectApplication(id);
         break;
       case 'open-member-modal':
         openMemberModal(null);
@@ -1998,6 +2254,36 @@ function initCrewHq() {
 
   window.addEventListener('bdcf:auth-changed', (e) => {
     handleAuthChanged(e.detail || window._bdcfAuthState);
+  });
+
+  // Localhost demo interoperability with join-form.js
+  window.addEventListener('bdcf:demo-application-submitted', (e) => {
+    if (!isLocalhostDomain() || !state.demoMode || !state.auth.isAdmin) return;
+    const data = e.detail && typeof e.detail === 'object' ? e.detail : null;
+    if (!data) return;
+    const equipment = Array.isArray(data.equipment) ? data.equipment.map(x => String(x || '').trim()).filter(Boolean) : [];
+    const contributions = Array.isArray(data.contributions) ? data.contributions.map(x => String(x || '').trim()).filter(Boolean) : [];
+    state.crewApplications.unshift({
+      id: `app_demo_${Date.now()}`,
+      name: String(data.name || ''),
+      email: String(data.email || ''),
+      location: String(data.location || ''),
+      platform: String(data.platform || ''),
+      gamertag: String(data.gamertag || data.xboxTag || data.discord || data.name || ''),
+      xboxTag: String(data.xboxTag || ''),
+      discord: String(data.discord || ''),
+      equipment,
+      partyChatAgreement: String(data.partyChatAgreement || ''),
+      timeZone: String(data.timeZone || ''),
+      referral: String(data.referral || ''),
+      chainOfCommand: String(data.chainOfCommand || ''),
+      contributions,
+      motivation: String(data.motivation || ''),
+      status: 'pending',
+      source: String(data.source || 'web-portal-v3.9.1'),
+      submittedAt: new Date().toISOString()
+    });
+    renderCurrentView();
   });
 
   // Read window._bdcfAuthState immediately in case auth resolved before crew-hq.js loaded

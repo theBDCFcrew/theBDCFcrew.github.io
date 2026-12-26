@@ -35,8 +35,9 @@
   <link rel="icon" type="image/svg+xml" href="./icon-192.svg" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
 
-  <link rel="stylesheet" href="style.css?v=3.9.0" />
-  <link rel="stylesheet" href="crew-hq.css?v=3.9.0" />
+  <link rel="stylesheet" href="style.css?v=3.9.1" />
+  <link rel="stylesheet" href="crew-hq.css?v=3.9.1" />
+  <link rel="stylesheet" href="join-form.css?v=3.9.1" />
 </head>
 
 <body class="crew-portal-body">
@@ -228,14 +229,14 @@
           <p class="section-subtitle">Join our active crew for heist payouts, car meets, and protected business lobbies</p>
         </div>
 
-        <div class="steps-grid">
+        <div class="steps-grid steps-grid-compact">
           
           <div class="step-card">
             <div class="step-number">1</div>
             <div class="step-icon">📝</div>
             <h3 class="step-title">Submit Application</h3>
             <p class="step-desc">
-              Fill out the quick 1-minute BDCF Crew application form with your gaming tag and platform.
+              Complete the built-in 12-question BDCF Crew application right below.
             </p>
           </div>
 
@@ -259,20 +260,8 @@
 
         </div>
 
-        <!-- Join Form CTA Box -->
-        <div class="join-cta-banner">
-          <div class="cta-banner-text">
-            <h3>Ready to Roll With The Crew?</h3>
-            <p>Applications are reviewed daily. All active GTA Online players on PC &amp; Consoles are welcome.</p>
-          </div>
-          <div class="cta-banner-action">
-            <a href="https://forms.gle/oXgaNAtLArsshFyQ7" target="_blank" rel="noopener noreferrer" class="btn-apply-now" id="joinCtaBtn">
-              <span>APPLY TO JOIN CREW NOW</span>
-              <span class="btn-arrow">➔</span>
-            </a>
-            <span class="form-url-note" id="formUrlNote">Official Google Form: forms.gle/oXgaNAtLArsshFyQ7</span>
-          </div>
-        </div>
+        <!-- Built-In BDCF Crew Application Form Mount -->
+        <div id="bdcfJoinFormMount"></div>
 
       </section>
     </div>
@@ -311,7 +300,7 @@
 
       <div class="footer-links">
         <button id="footerInstallBtn" class="footer-install-btn" style="display:none;">📲 Install Web App</button>
-        <button id="footerVersionBtn" class="footer-admin-btn" title="View Crew Updates & Changelog">⚡ v3.9.0 Updates</button>
+        <button id="footerVersionBtn" class="footer-admin-btn" title="View Crew Updates & Changelog">⚡ v3.9.1 Updates</button>
         <button id="footerAdminBtn" class="footer-admin-btn">⚙️ Admin Menu</button>
       </div>
 
@@ -344,7 +333,7 @@
   </nav>
 
   <!-- =========================================================================
-       POPUP MODAL WINDOW: CREW UPDATE ALERT (v3.9.0)
+       POPUP MODAL WINDOW: CREW UPDATE ALERT (v3.9.1)
        ========================================================================= -->
   <div id="updateAlertOverlay" class="update-alert-overlay" style="display: none;"></div>
   <div id="updateAlertModal" class="update-alert-modal-container" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="updateAlertTitle">
@@ -354,9 +343,9 @@
         <div>
           <div class="update-headline-row">
             <h3 id="updateAlertTitle">NEW CREW UPDATE</h3>
-            <span class="update-version-tag">v3.9.0</span>
+            <span class="update-version-tag">v3.9.1</span>
           </div>
-          <p class="update-subheadline">Crew HQ Launch: Battle Logs, Roster &amp; Live Time Zones</p>
+          <p class="update-subheadline">Command Center, Compact Mobile Crew HQ &amp; Built-In Join Form</p>
         </div>
       </div>
       <button id="closeUpdateAlertBtn" class="update-close-btn" aria-label="Close Update Alert">&times;</button>
@@ -366,39 +355,39 @@
     <div class="update-alert-body">
       <div class="update-featured-banner">
         <span class="update-badge-pill">🔥 WHAT'S NEW</span>
-        <p>Introducing <strong>Crew HQ</strong> — our private crew operations hub featuring Battle Logs, a Pending Queue for approvals, the Crew Roster, and Live Time Zones.</p>
+        <p>Welcome to <strong>v3.9.1</strong> — featuring the redesigned <strong>BDCF Command Center</strong>, a sleeker <strong>Compact Mobile Crew HQ</strong>, and our new <strong>Built-In 12-Question Join Application Form</strong>.</p>
       </div>
 
       <div class="update-features-list">
         <div class="update-feature-item">
-          <span class="feature-icon">🛡️</span>
+          <span class="feature-icon">🎛️</span>
           <div class="feature-text">
-            <strong>Crew HQ Protected Dashboard</strong>
-            <p>Sign in with your approved Google account to unlock Battle Logs, Pending Queue, Crew Roster, and Live Time Zones.</p>
+            <strong>BDCF Admin Command Center</strong>
+            <p>Refreshed Syndicate Purple sidebar navigation with Cyber-Frosted Quick Action tiles for 1-click playlist imports, weekly sync, and roster management.</p>
           </div>
         </div>
 
         <div class="update-feature-item">
-          <span class="feature-icon">⚔️</span>
+          <span class="feature-icon">📱</span>
           <div class="feature-text">
-            <strong>Battle Logs &amp; Pending Queue</strong>
-            <p>Track crew activity, submit logs, and review pending approvals in real time from any device.</p>
+            <strong>Compact Mobile Crew HQ</strong>
+            <p>Streamlined mobile layout and crisp horizontal pills make checking Battle Logs, Pending Queue, and Crew Roster effortless on phones.</p>
           </div>
         </div>
 
         <div class="update-feature-item">
-          <span class="feature-icon">🌍</span>
+          <span class="feature-icon">📝</span>
           <div class="feature-text">
-            <strong>Crew Roster &amp; Live Time Zones</strong>
-            <p>See active members and live local clocks across the crew to coordinate heists and meets effortlessly.</p>
+            <strong>Built-In 12-Question Join Form</strong>
+            <p>Apply to join The BDCF Crew directly inside the portal with zero redirects or external Google Forms required.</p>
           </div>
         </div>
 
         <div class="update-feature-item">
-          <span class="feature-icon">🔐</span>
+          <span class="feature-icon">🌴</span>
           <div class="feature-text">
-            <strong>3-Tier Role Access Security</strong>
-            <p>Commander, Officer, and Crew access tiers keep Admin controls private while unlocking Crew HQ for verified members.</p>
+            <strong>Synced Active Weekly Defaults</strong>
+            <p>Updated Command Center weekly tunables and PWA offline cache to v3.9.1 for instant fresh sync across all devices.</p>
           </div>
         </div>
       </div>
@@ -465,343 +454,467 @@
       <!-- Actions & Tools -->
       <div class="drawer-section-title">⚡ ACTIONS &amp; TOOLS</div>
       <div class="drawer-actions-grid">
-        <button type="button" id="drawerOpenAdminBtn" class="btn btn-accent btn-sm full-width" style="background: linear-gradient(135deg, #a855f7, #ec4899); border:none; font-weight:700; padding:11px 14px; font-size:13px;">
+        <button type="button" id="drawerOpenAdminBtn" class="btn btn-cmd-purple btn-sm full-width">
           ⚙️ Admin &amp; Settings Hub
         </button>
       </div>
     </div>
 
     <div class="drawer-footer">
-      <span class="drawer-footer-text">The BDCF Crew Headquarters • v3.9.0</span>
+      <span class="drawer-footer-text">The BDCF Crew Headquarters • v3.9.1</span>
     </div>
   </aside>
 
   <!-- =========================================================================
-       MODAL: BDCF CREW ADMIN MENU
+       MODAL: BDCF COMMAND CENTER (ADMIN HUB)
        ========================================================================= -->
 
   <div id="adminModalOverlay" class="admin-modal-overlay"></div>
-  <div id="adminModal" class="admin-modal-container">
+  <div id="adminModal" class="admin-modal-container" role="dialog" aria-modal="true" aria-labelledby="adminModalHeading">
     
     <div class="admin-modal-header">
       <div class="admin-title-wrap">
-        <span class="admin-header-icon">⚙️</span>
+        <span class="admin-header-icon">🎛️</span>
         <div>
-          <h3>BDCF Crew Admin Menu</h3>
-          <p class="text-xs text-muted">Manage Theater Videos, Import Playlists, and Portal Settings</p>
+          <h3 id="adminModalHeading">BDCF Command Center</h3>
+          <p class="text-xs text-muted">Syndicate Operations, Weekly Tunables &amp; Theater Control</p>
         </div>
       </div>
       <div class="admin-header-right">
         <!-- Auth Status Strip -->
-        <button id="adminSignInBtn" class="btn btn-sm btn-accent" style="display:inline-flex; font-size:11px; padding:6px 12px; align-items:center; gap:6px;">🔑 Commander Sign In</button>
+        <button type="button" id="adminSignInBtn" class="btn btn-sm btn-cmd-purple admin-signin-btn">🔑 Commander Sign In</button>
         <div id="adminAuthStatus" class="admin-auth-status" style="display:none;">
           <span class="auth-avatar-circle" id="authAvatarCircle">?</span>
           <span class="auth-user-name" id="authUserName">—</span>
           <span class="auth-role-pill">ADMIN</span>
         </div>
-        <button id="adminSignOutBtn" class="btn-sign-out" style="display:none;" title="Sign out of admin">🚪 Sign Out</button>
-        <button id="closeAdminModalBtn" class="admin-close-btn" aria-label="Close Admin Menu">&times;</button>
+        <button type="button" id="adminSignOutBtn" class="btn-sign-out" style="display:none;" title="Sign out of admin">🚪 Sign Out</button>
+        <button type="button" id="closeAdminModalBtn" class="admin-close-btn" aria-label="Close Admin Menu">&times;</button>
       </div>
-
     </div>
 
-    <div class="admin-modal-body">
-      
-      <!-- Admin Navigation Tabs (4 Clean Grouped Tabs) -->
-      <div class="admin-tabs-bar">
-        <button class="admin-tab-btn active" data-tab="tab-videos-hub">🎬 Videos &amp; Series</button>
-        <button class="admin-tab-btn" data-tab="tab-weekly-sync">🌴 Weekly Hub &amp; APIs</button>
-        <button class="admin-tab-btn" data-tab="tab-settings">⚙️ Crew Settings</button>
-        <button class="admin-tab-btn" data-tab="tab-export">💾 Export &amp; Backup</button>
-      </div>
+    <div class="admin-modal-body admin-cmd-shell">
 
+      <!-- Command Center Sidebar (Desktop 235px Left Rail / Mobile 1-Row Pill Strip) -->
+      <aside class="admin-sidebar" aria-label="Command Center Navigation">
+        <nav class="admin-sidebar-nav">
+          <div class="admin-nav-group-label">COMMAND</div>
+          <button type="button" class="admin-tab-btn active" data-tab="tab-admin-overview">
+            <span class="admin-nav-ico" aria-hidden="true">⚡</span>
+            <span class="admin-nav-txt">Overview &amp; Actions</span>
+          </button>
+          <button type="button" class="admin-tab-btn" data-tab="tab-weekly-sync">
+            <span class="admin-nav-ico" aria-hidden="true">🌴</span>
+            <span class="admin-nav-txt">Weekly Tunables</span>
+          </button>
+          <button type="button" class="admin-tab-btn" data-tab="tab-videos-hub">
+            <span class="admin-nav-ico" aria-hidden="true">🎬</span>
+            <span class="admin-nav-txt">Theater &amp; Series</span>
+          </button>
+          <button type="button" class="admin-tab-btn admin-nav-jump-btn" id="adminJumpCrewHqBtn">
+            <span class="admin-nav-ico" aria-hidden="true">🛡️</span>
+            <span class="admin-nav-txt">Open Crew HQ</span>
+            <span class="admin-nav-ext" aria-hidden="true">↗</span>
+          </button>
 
-      <!-- TAB 1: GROUPED VIDEOS & SERIES HUB -->
-      <div id="tab-videos-hub" class="admin-tab-pane active">
-        
-        <!-- Inner Sub-Tabs Bar -->
-        <div class="admin-subtabs-bar">
-          <button type="button" class="admin-subtab-btn active" data-subtab="subtab-manage-series">📂 Manage Series &amp; Videos</button>
-          <button type="button" class="admin-subtab-btn" data-subtab="subtab-import-playlist">📥 Import Playlist as Series</button>
-          <button type="button" class="admin-subtab-btn" data-subtab="subtab-add-video">➕ Add Single Video</button>
+          <div class="admin-nav-group-label">SYSTEM</div>
+          <button type="button" class="admin-tab-btn" data-tab="tab-settings">
+            <span class="admin-nav-ico" aria-hidden="true">⚙️</span>
+            <span class="admin-nav-txt">Portal Settings</span>
+          </button>
+          <button type="button" class="admin-tab-btn" data-tab="tab-export">
+            <span class="admin-nav-ico" aria-hidden="true">💾</span>
+            <span class="admin-nav-txt">Export &amp; Backups</span>
+          </button>
+        </nav>
+
+        <!-- Compact Sidebar Live Status Box -->
+        <div class="admin-sidebar-status" aria-label="System Status">
+          <div class="cmd-status-row cmd-status-live">
+            <span class="cmd-status-dot" aria-hidden="true"></span>
+            <span class="cmd-status-label">Firebase Synced</span>
+          </div>
+          <div class="cmd-status-row">
+            <span class="cmd-status-key">Version</span>
+            <span class="cmd-status-val">v3.9.1</span>
+          </div>
+          <div class="cmd-status-row">
+            <span class="cmd-status-key">Hosting</span>
+            <span class="cmd-status-host">thebdcfcrew.web.app</span>
+          </div>
         </div>
+      </aside>
 
-        <!-- SUBTAB 1: MANAGE SERIES CATEGORIES & VIDEOS -->
-        <div id="subtab-manage-series" class="admin-subtab-pane active">
-          <div class="admin-section-info" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-            <div>
-              <h4>Playlist Categories &amp; Series (<span id="adminCategoryCount">5</span>)</h4>
-              <p>Click any category to manage its videos, reorder, change active series, or delete.</p>
+      <!-- Main Command Content Pane -->
+      <div class="admin-main">
+
+        <!-- TAB 0 (DEFAULT): OVERVIEW & QUICK COMMAND ACTIONS -->
+        <div id="tab-admin-overview" class="admin-tab-pane active">
+          <!-- Live Active Weekly Status Bar -->
+          <div class="admin-live-weekly-bar">
+            <div class="admin-live-weekly-info">
+              <div class="cmd-live-headline">
+                <span class="pulse-dot cmd-pulse-green"></span>
+                <span class="cmd-live-kicker">LIVE ACTIVE WEEKLY</span>
+                <span id="adminOverviewWeekDate" class="cmd-live-date">Dec 17 – 22, 2026</span>
+              </div>
+              <div id="adminOverviewWeekMeta" class="cmd-live-meta">
+                3X Snowball Deathmatches, 2X Holiday Adversary Modes &amp; 5X Pizza Deliveries • Nagasaki Shinobi • Übermacht SC1 • GTA$200,000
+              </div>
             </div>
-            <button type="button" id="syncAllSeriesBtn" class="btn btn-secondary btn-sm" style="font-size:11px; padding:6px 12px;">
-              🔄 Sync All with YouTube
+            <button type="button" id="adminOverviewEditWeeklyBtn" class="btn btn-cmd-frost btn-sm">
+              Edit Tunables ➔
             </button>
           </div>
 
-          <div class="admin-categories-list" id="adminCategoriesList">
-            <!-- Rendered dynamically -->
+          <div class="admin-section-info">
+            <h4>⚡ Command Deck — Quick Actions</h4>
+            <p>Launch directly into Theater imports, Crew HQ roster controls, Weekly Tunables, or JSON backups.</p>
+          </div>
+
+          <!-- 6 Cyber-Frosted Minimalist Action Tiles (Option 3) -->
+          <div class="admin-frost-grid">
+            <button type="button" id="tileImportPlaylist" class="admin-frost-tile tile-accent-purple">
+              <div class="frost-tile-top">
+                <span class="frost-tile-icon" aria-hidden="true">📥</span>
+                <span class="frost-tile-arrow" aria-hidden="true">➔</span>
+              </div>
+              <div class="frost-tile-title">Import YouTube Playlist</div>
+              <div class="frost-tile-desc">Create a Theater series box straight from a YouTube playlist link.</div>
+            </button>
+
+            <button type="button" id="tileAddVideo" class="admin-frost-tile tile-accent-cyan">
+              <div class="frost-tile-top">
+                <span class="frost-tile-icon" aria-hidden="true">➕</span>
+                <span class="frost-tile-arrow" aria-hidden="true">➔</span>
+              </div>
+              <div class="frost-tile-title">Add Single Video</div>
+              <div class="frost-tile-desc">Drop an individual YouTube clip into any existing series category.</div>
+            </button>
+
+            <button type="button" id="tileManageEmails" class="admin-frost-tile tile-accent-emerald">
+              <div class="frost-tile-top">
+                <span class="frost-tile-icon" aria-hidden="true">🛡️</span>
+                <span class="frost-tile-arrow" aria-hidden="true">➔</span>
+              </div>
+              <div class="frost-tile-title">Manage Crew Emails</div>
+              <div class="frost-tile-desc">Jump to Crew HQ Roster to approve or revoke member access.</div>
+            </button>
+
+            <button type="button" id="tileSyncSeries" class="admin-frost-tile tile-accent-violet">
+              <div class="frost-tile-top">
+                <span class="frost-tile-icon" aria-hidden="true">🔄</span>
+                <span class="frost-tile-arrow" aria-hidden="true">➔</span>
+              </div>
+              <div class="frost-tile-title">Sync All Series</div>
+              <div class="frost-tile-desc">Pull newly uploaded clips across all linked YouTube playlists.</div>
+            </button>
+
+            <button type="button" id="tilePasteWeekly" class="admin-frost-tile tile-accent-amber">
+              <div class="frost-tile-top">
+                <span class="frost-tile-icon" aria-hidden="true">📋</span>
+                <span class="frost-tile-arrow" aria-hidden="true">➔</span>
+              </div>
+              <div class="frost-tile-title">Paste Weekly Update</div>
+              <div class="frost-tile-desc">Open Direct JSON / Text Paste inside Weekly Tunables immediately.</div>
+            </button>
+
+            <button type="button" id="tileExportConfig" class="admin-frost-tile tile-accent-slate">
+              <div class="frost-tile-top">
+                <span class="frost-tile-icon" aria-hidden="true">💾</span>
+                <span class="frost-tile-arrow" aria-hidden="true">➔</span>
+              </div>
+              <div class="frost-tile-title">Export Configuration</div>
+              <div class="frost-tile-desc">Copy current portal JSON configuration or reset series to defaults.</div>
+            </button>
           </div>
         </div>
 
-        <!-- SUBTAB 2: IMPORT PLAYLIST AS NEW SERIES CATEGORY -->
-        <div id="subtab-import-playlist" class="admin-subtab-pane">
-          <div class="admin-section-info">
-            <h4>Import YouTube Playlist as a Brand New Category Box</h4>
-            <p>Paste any YouTube Playlist URL. The system will create a new Category Box with all its clips!</p>
+        <!-- TAB 1: GROUPED VIDEOS & SERIES HUB -->
+        <div id="tab-videos-hub" class="admin-tab-pane">
+          
+          <!-- Inner Sub-Tabs Bar -->
+          <div class="admin-subtabs-bar">
+            <button type="button" class="admin-subtab-btn active" data-subtab="subtab-manage-series">📂 Manage Series &amp; Videos</button>
+            <button type="button" class="admin-subtab-btn" data-subtab="subtab-import-playlist">📥 Import Playlist as Series</button>
+            <button type="button" class="admin-subtab-btn" data-subtab="subtab-add-video">➕ Add Single Video</button>
           </div>
 
-          <div class="import-box">
-            <div class="import-box-header">
-              <span class="import-box-tag">1-CLICK IMPORT</span>
-              <h5>📺 YouTube Playlist Series Importer</h5>
+          <!-- SUBTAB 1: MANAGE SERIES CATEGORIES & VIDEOS -->
+          <div id="subtab-manage-series" class="admin-subtab-pane active">
+            <div class="admin-section-info admin-section-row">
+              <div>
+                <h4>Playlist Categories &amp; Series (<span id="adminCategoryCount">5</span>)</h4>
+                <p>Click any category to manage its videos, reorder, change active series, or delete.</p>
+              </div>
+              <button type="button" id="syncAllSeriesBtn" class="btn btn-cmd-frost btn-sm">
+                🔄 Sync All with YouTube
+              </button>
             </div>
-            <p class="import-box-desc">
-              Paste any YouTube Playlist URL. Click <strong>🔍 Fetch Series Info</strong> to auto-load the title and all video clips, then click <strong>➕ Create Category Box</strong>!
-            </p>
-            <form id="playlistCategoryForm" class="admin-form">
-              <div class="form-group">
-                <label for="ytPlaylistUrl">YouTube Playlist URL or Playlist ID:</label>
-                <div class="input-with-btn">
-                  <input type="text" id="ytPlaylistUrl" placeholder="e.g. https://www.youtube.com/playlist?list=PLxxxxxxxxxxxxxxx" />
-                  <button type="button" id="fetchPlaylistInfoBtn" class="btn btn-secondary">🔍 Fetch Series Info</button>
+
+            <div class="admin-categories-list" id="adminCategoriesList">
+              <!-- Rendered dynamically -->
+            </div>
+          </div>
+
+          <!-- SUBTAB 2: IMPORT PLAYLIST AS NEW SERIES CATEGORY -->
+          <div id="subtab-import-playlist" class="admin-subtab-pane">
+            <div class="admin-section-info">
+              <h4>Import YouTube Playlist as a Brand New Category Box</h4>
+              <p>Paste any YouTube Playlist URL. The system will create a new Category Box with all its clips!</p>
+            </div>
+
+            <div class="import-box">
+              <div class="import-box-header">
+                <span class="import-box-tag">1-CLICK IMPORT</span>
+                <h5>📺 YouTube Playlist Series Importer</h5>
+              </div>
+              <p class="import-box-desc">
+                Paste any YouTube Playlist URL. Click <strong>🔍 Fetch Series Info</strong> to auto-load the title and all video clips, then click <strong>➕ Create Category Box</strong>!
+              </p>
+              <form id="playlistCategoryForm" class="admin-form">
+                <div class="form-group">
+                  <label for="ytPlaylistUrl">YouTube Playlist URL or Playlist ID:</label>
+                  <div class="input-with-btn">
+                    <input type="text" id="ytPlaylistUrl" placeholder="e.g. https://www.youtube.com/playlist?list=PLxxxxxxxxxxxxxxx" />
+                    <button type="button" id="fetchPlaylistInfoBtn" class="btn btn-secondary">🔍 Fetch Series Info</button>
+                  </div>
+                  <small class="form-hint">Supports full playlist links with <code>list=PL...</code> or raw Playlist IDs starting with <code>PL...</code></small>
                 </div>
-                <small class="form-hint">Supports full playlist links with <code>list=PL...</code> or raw Playlist IDs starting with <code>PL...</code></small>
+
+                <!-- Series Info & Customization (hidden until fetched) -->
+                <div id="playlistPreviewBox" class="playlist-preview-box" style="display:none;">
+                  <div class="preview-label">📋 NEW CATEGORY PREVIEW</div>
+                  
+                  <div class="form-row">
+                    <div class="form-group flex-1">
+                      <label for="newCatTitle">Category Display Title: *</label>
+                      <input type="text" id="newCatTitle" required />
+                    </div>
+                    <div class="form-group" style="width: 130px;">
+                      <label for="newCatIcon">Icon Emoji:</label>
+                      <input type="text" id="newCatIcon" value="🎬" style="text-align:center; font-size:18px;" />
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="newCatSubtitle">Category Subtitle / Focus:</label>
+                    <input type="text" id="newCatSubtitle" placeholder="e.g. Crew Operations" />
+                  </div>
+
+                  <div class="preview-meta">
+                    <span>Channel: <strong id="previewPlaylistAuthor">—</strong></span>
+                    <span id="previewVideoCount" class="preview-id-tag">0 clips detected</span>
+                  </div>
+
+                  <!-- Fetched Video List -->
+                  <div id="fetchedVideoList" class="fetched-video-list"></div>
+
+                  <button type="submit" class="btn btn-cmd-purple full-width mt-3" id="createCategoryBtn">
+                    ➕ Create &amp; Add Category Box
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <!-- SUBTAB 3: ADD SINGLE VIDEO TO A CATEGORY -->
+          <div id="subtab-add-video" class="admin-subtab-pane">
+            <div class="admin-section-info">
+              <h4>Add a Single Video to a Category</h4>
+              <p>Select which category to place this video under, then paste the YouTube URL.</p>
+            </div>
+
+            <form id="addVideoForm" class="admin-form">
+              <div class="form-group">
+                <label for="targetCategorySelect">Target Category / Series: *</label>
+                <select id="targetCategorySelect" required>
+                  <!-- Populated dynamically -->
+                </select>
               </div>
 
-              <!-- Series Info & Customization (hidden until fetched) -->
-              <div id="playlistPreviewBox" class="playlist-preview-box" style="display:none;">
-                <div class="preview-label">📋 NEW CATEGORY PREVIEW</div>
-                
-                <div class="form-row">
-                  <div class="form-group flex-1">
-                    <label for="newCatTitle">Category Display Title: *</label>
-                    <input type="text" id="newCatTitle" required />
-                  </div>
-                  <div class="form-group" style="width: 130px;">
-                    <label for="newCatIcon">Icon Emoji:</label>
-                    <input type="text" id="newCatIcon" value="🎬" style="text-align:center; font-size:18px;" />
-                  </div>
-                </div>
+              <div class="form-group">
+                <label for="newVideoUrl">YouTube Video URL or Video ID: *</label>
+                <input type="text" id="newVideoUrl" placeholder="e.g. https://youtu.be/jgp3oTp5WVU or jgp3oTp5WVU" required />
+              </div>
 
-                <div class="form-group">
-                  <label for="newCatSubtitle">Category Subtitle / Focus:</label>
-                  <input type="text" id="newCatSubtitle" placeholder="e.g. Crew Operations" />
-                </div>
+              <div class="form-group">
+                <label for="newVideoTitle">Video Title: *</label>
+                <input type="text" id="newVideoTitle" placeholder="e.g. BDCF Crew Heist Compilation #1" required />
+              </div>
 
-                <div class="preview-meta">
-                  <span>Channel: <strong id="previewPlaylistAuthor">—</strong></span>
-                  <span id="previewVideoCount" class="preview-id-tag">0 clips detected</span>
-                </div>
-
-                <!-- Fetched Video List -->
-                <div id="fetchedVideoList" class="fetched-video-list"></div>
-
-                <button type="submit" class="btn btn-accent full-width mt-3" id="createCategoryBtn">
-                  ➕ Create &amp; Add Category Box
-                </button>
+              <div class="form-actions">
+                <button type="submit" class="btn btn-cmd-purple full-width">➕ Add Video to Category</button>
               </div>
             </form>
           </div>
+
         </div>
 
-        <!-- SUBTAB 3: ADD SINGLE VIDEO TO A CATEGORY -->
-        <div id="subtab-add-video" class="admin-subtab-pane">
+        <!-- TAB 2: WEEKLY HUB & TUNABLES MANAGER -->
+        <div id="tab-weekly-sync" class="admin-tab-pane">
           <div class="admin-section-info">
-            <h4>Add a Single Video to a Category</h4>
-            <p>Select which category to place this video under, then paste the YouTube URL.</p>
+            <div class="admin-section-row">
+              <h4>🌴 Los Santos Weekly — Live Tunables Manager</h4>
+              <span class="active-tag-pill cmd-sync-badge">
+                🟢 INSTANT 1-CLICK SYNC
+              </span>
+            </div>
+            <p>Pull live GTA Online bonuses &amp; discounts with 1-click, review or tweak the details below, and publish live to all visitors.</p>
           </div>
 
-          <form id="addVideoForm" class="admin-form">
-            <div class="form-group">
-              <label for="targetCategorySelect">Target Category / Series: *</label>
-              <select id="targetCategorySelect" required>
-                <!-- Populated dynamically -->
-              </select>
+          <!-- 1-Click Action Bar -->
+          <div class="admin-action-bar-card">
+            <div class="admin-action-bar-inner">
+              <div>
+                <div class="cmd-live-headline">
+                  <span class="pulse-dot cmd-pulse-green"></span>
+                  <span>Currently Active:</span>
+                  <span id="adminLiveWeekDate" class="cmd-live-date">Dec 17 – 22, 2026</span>
+                </div>
+                <div class="cmd-live-meta" id="adminLiveWeekMeta">
+                  Event: 3X Snowball Deathmatches, 2X Holiday Adversary Modes &amp; 5X Pizza Deliveries • Nagasaki Shinobi • Übermacht SC1
+                </div>
+              </div>
+              <div class="admin-action-bar-btns">
+                <button type="button" id="adminQuickAutoFetchBtn" class="btn btn-cmd-purple">
+                  ⚡ 1-Click Auto-Fetch
+                </button>
+                <button type="button" id="adminResetToBundledBtn" class="btn btn-cmd-frost btn-sm">
+                  🔄 Reset to Current Week
+                </button>
+                <a href="./LosSantosWeekly/" target="_blank" rel="noopener noreferrer" class="btn btn-cmd-frost btn-sm" style="text-decoration:none;">
+                  👀 View Page ➔
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Live Interactive Visual Editor Form -->
+          <form id="adminWeeklyForm" class="admin-form cmd-editor-card">
+            <div class="cmd-editor-header">
+              <span class="cmd-editor-title">📝 Quick Visual Editor</span>
+              <span class="cmd-editor-hint">Edit any field and click Publish</span>
+            </div>
+
+            <div class="form-row cmd-form-grid-1-2">
+              <div class="form-group">
+                <label for="adminFieldDateRange">📅 ACTIVE DATES:</label>
+                <input type="text" id="adminFieldDateRange" value="Dec 17 – 22, 2026" required class="cmd-input-accent" />
+              </div>
+              <div class="form-group">
+                <label for="adminFieldEventTitle">⚡ EVENT THEME / TITLE:</label>
+                <input type="text" id="adminFieldEventTitle" value="3X Snowball Deathmatches, 2X Holiday Adversary Modes: Entourage &amp; Beast vs. Slasher &amp; Community Series, 5X Pizza Deliveries" required />
+              </div>
+            </div>
+
+            <div class="form-row cmd-form-grid-1-1">
+              <div class="form-group">
+                <label for="adminFieldPodium">🎡 PODIUM VEHICLE (CASINO):</label>
+                <input type="text" id="adminFieldPodium" value="Nagasaki Shinobi" required />
+              </div>
+              <div class="form-group">
+                <label for="adminFieldPrizeRide">🏁 PRIZE RIDE VEHICLE (LS CAR MEET):</label>
+                <input type="text" id="adminFieldPrizeRide" value="Übermacht SC1" required />
+              </div>
             </div>
 
             <div class="form-group">
-              <label for="newVideoUrl">YouTube Video URL or Video ID: *</label>
-              <input type="text" id="newVideoUrl" placeholder="e.g. https://youtu.be/jgp3oTp5WVU or jgp3oTp5WVU" required />
+              <label for="adminFieldPrizeCond">🏁 PRIZE RIDE CHALLENGE CONDITION:</label>
+              <input type="text" id="adminFieldPrizeCond" value="Place Top 4 in a LS Car Meet Series Race for 3 days in a row" />
+            </div>
+
+            <div class="form-row cmd-form-grid-2-1">
+              <div class="form-group">
+                <label for="adminFieldChallengeTask">🏆 WEEKLY CHALLENGE TASK:</label>
+                <input type="text" id="adminFieldChallengeTask" value="Win five Adversary Modes" />
+              </div>
+              <div class="form-group">
+                <label for="adminFieldChallengeReward">💰 CHALLENGE REWARD:</label>
+                <input type="text" id="adminFieldChallengeReward" value="GTA$200,000" />
+              </div>
             </div>
 
             <div class="form-group">
-              <label for="newVideoTitle">Video Title: *</label>
-              <input type="text" id="newVideoTitle" placeholder="e.g. BDCF Crew Heist Compilation #1" required />
+              <label for="adminFieldEventDesc">📢 WEEKLY HIGHLIGHTS &amp; SUMMARY:</label>
+              <textarea id="adminFieldEventDesc" rows="3">Earn 3X on Snowball Deathmatches, 2X on Holiday Adversary Modes: Entourage (Festive Remix) &amp; Beast vs. Slasher and Community Series and Cocaine Sell Missions and Street Dealers and FIB Priority File: The Fine Art File, 5X on Pizza Deliveries, plus spin for the Nagasaki Shinobi ($2,480,500) and win the Übermacht SC1 ($950,000)!</textarea>
+            </div>
+
+            <div class="cmd-editor-actions">
+              <button type="submit" id="adminSaveWeeklyBtn" class="btn btn-cmd-emerald flex-1">
+                🚀 Publish &amp; Update Live Site (Instant)
+              </button>
+              <button type="button" id="adminToggleJsonBtn" class="btn btn-cmd-frost">
+                📄 Direct JSON / Paste
+              </button>
+            </div>
+          </form>
+
+          <!-- Collapsible Direct JSON / Text Paste -->
+          <div id="adminDirectPasteBox" class="cmd-direct-paste-box" style="display:none;">
+            <label for="adminManualRedditText" class="cmd-paste-label">
+              Direct JSON Payload or Raw Reddit Update Text:
+            </label>
+            <textarea id="adminManualRedditText" rows="6" class="form-control cmd-paste-textarea" placeholder="Paste JSON or update text here..."></textarea>
+            <div class="cmd-paste-actions">
+              <button type="button" id="adminParseManualBtn" class="btn btn-cmd-frost flex-1">
+                ⚡ Parse &amp; Load into Form
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: CREW SETTINGS & FORM -->
+        <div id="tab-settings" class="admin-tab-pane">
+          <div class="admin-section-info">
+            <h4>Recruitment &amp; Portal Settings</h4>
+            <p>Update your backup application URL and crew branding information.</p>
+          </div>
+
+          <form id="crewSettingsForm" class="admin-form">
+            <div class="form-group">
+              <label for="settingJoinFormUrl">Backup External Application Link: *</label>
+              <input type="url" id="settingJoinFormUrl" value="https://forms.gle/oXgaNAtLArsshFyQ7" required />
+              <small class="form-hint">Fallback link stored in portal configuration.</small>
+            </div>
+
+            <div class="form-group">
+              <label for="settingCrewTag">Crew Tag:</label>
+              <input type="text" id="settingCrewTag" value="BDCF" maxlength="6" />
+            </div>
+
+            <div class="form-group">
+              <label for="settingCrewMotto">Crew Headline / Motto:</label>
+              <textarea id="settingCrewMotto" rows="3">Official GTA Online Crew Hub &amp; Operations Headquarters. Watch crew video highlights, track weekly updates, or apply to join our ranks.</textarea>
             </div>
 
             <div class="form-actions">
-              <button type="submit" class="btn btn-accent full-width">➕ Add Video to Category</button>
+              <button type="submit" class="btn btn-cmd-purple full-width">💾 Save Portal Settings</button>
             </div>
           </form>
         </div>
 
+        <!-- TAB 4: EXPORT / BACKUP -->
+        <div id="tab-export" class="admin-tab-pane">
+          <div class="admin-section-info">
+            <h4>Export / Reset Data</h4>
+            <p>Your changes are saved locally in your browser. You can export the JSON configuration or reset to defaults.</p>
+          </div>
+
+          <div class="admin-form">
+            <div class="form-group">
+              <label for="exportJsonTextarea">Current Configuration (JSON):</label>
+              <textarea id="exportJsonTextarea" rows="8" readonly class="code-textarea"></textarea>
+            </div>
+
+            <div class="form-actions-row">
+              <button type="button" id="copyJsonConfigBtn" class="btn btn-cmd-frost flex-1">📋 Copy JSON Config</button>
+              <button type="button" id="resetAllDefaultsBtn" class="btn btn-danger flex-1">🧹 Reset to Defaults</button>
+            </div>
+          </div>
+        </div>
+
       </div>
-
-
-
-      <!-- TAB 2: WEEKLY HUB & TUNABLES MANAGER (SIMPLIFIED & POWERFUL) -->
-      <div id="tab-weekly-sync" class="admin-tab-pane">
-        <div class="admin-section-info">
-          <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
-            <h4>🌴 Los Santos Weekly — Live Tunables Manager</h4>
-            <span class="active-tag-pill" style="color:#22c55e; background:rgba(34,197,94,0.15); border-color:rgba(34,197,94,0.35);">
-              🟢 INSTANT 1-CLICK SYNC
-            </span>
-          </div>
-          <p>Pull live GTA Online bonuses &amp; discounts with 1-click, review or tweak the details below, and publish live to all visitors.</p>
-        </div>
-
-        <!-- 1-Click Action Bar -->
-        <div class="admin-action-bar-card" style="background:linear-gradient(135deg, rgba(147,51,234,0.15), rgba(236,72,153,0.15)); border:1px solid rgba(168,85,247,0.3); border-radius:12px; padding:16px; margin-bottom:20px;">
-          <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center; justify-content:space-between;">
-            <div>
-              <div style="font-weight:800; font-size:15px; color:#fff; display:flex; align-items:center; gap:8px;">
-                <span class="pulse-dot" style="background:#22c55e;"></span> Currently Active: <span id="adminLiveWeekDate" style="color:#f472b6;">Nov 12 – 19, 2026</span>
-              </div>
-              <div style="font-size:12px; color:var(--text-muted); margin-top:4px;" id="adminLiveWeekMeta">
-                Event: 4X Freemode Challenges, 3X Stunt Race Series &amp; Community Series, 2X All Contact Missions &amp; Sumo • Karin Everon • Western Powersurge
-              </div>
-            </div>
-            <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              <button type="button" id="adminQuickAutoFetchBtn" class="btn btn-accent" style="padding:10px 16px; font-weight:700; background:linear-gradient(135deg, #a855f7, #ec4899); border:none; box-shadow:0 0 15px rgba(168,85,247,0.4);">
-                ⚡ 1-Click Auto-Fetch
-              </button>
-              <button type="button" id="adminResetToBundledBtn" class="btn btn-secondary" style="padding:10px 14px; font-size:12px;">
-                🔄 Reset to Current Week
-              </button>
-              <a href="./LosSantosWeekly/" target="_blank" class="btn btn-secondary" style="padding:10px 14px; font-size:12px; text-decoration:none;">
-                👀 View Page ➔
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <!-- Live Interactive Visual Editor Form -->
-        <form id="adminWeeklyForm" class="admin-form" style="background:rgba(0,0,0,0.25); border:1px solid rgba(255,255,255,0.08); border-radius:12px; padding:18px; margin-bottom:20px;">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; border-bottom:1px solid rgba(255,255,255,0.08); padding-bottom:10px;">
-            <span style="font-weight:700; font-size:13px; color:#e2e8f0; text-transform:uppercase; letter-spacing:1px;">📝 Quick Visual Editor</span>
-            <span style="font-size:11px; color:#94a3b8;">Edit any field and click Publish</span>
-          </div>
-
-          <div class="form-row" style="display:grid; grid-template-columns: 1fr 2fr; gap:12px;">
-            <div class="form-group">
-              <label for="adminFieldDateRange" style="font-size:11px; font-weight:700; color:#e2e8f0;">📅 ACTIVE DATES:</label>
-              <input type="text" id="adminFieldDateRange" value="Nov 12 – 19, 2026" required style="font-weight:700; color:#38bdf8;" />
-            </div>
-            <div class="form-group">
-              <label for="adminFieldEventTitle" style="font-size:11px; font-weight:700; color:#e2e8f0;">⚡ EVENT THEME / TITLE:</label>
-              <input type="text" id="adminFieldEventTitle" value="4X Freemode Challenges, 3X Stunt Race Series &amp; Community Series, 2X All Contact Missions &amp; Sumo" required />
-            </div>
-          </div>
-
-          <div class="form-row" style="display:grid; grid-template-columns: 1fr 1fr; gap:12px;">
-            <div class="form-group">
-              <label for="adminFieldPodium" style="font-size:11px; font-weight:700; color:#e2e8f0;">🎡 PODIUM VEHICLE (CASINO):</label>
-              <input type="text" id="adminFieldPodium" value="Karin Everon" required />
-            </div>
-            <div class="form-group">
-              <label for="adminFieldPrizeRide" style="font-size:11px; font-weight:700; color:#e2e8f0;">🏁 PRIZE RIDE VEHICLE (LS CAR MEET):</label>
-              <input type="text" id="adminFieldPrizeRide" value="Western Powersurge" required />
-            </div>
-          </div>
-
-          <div class="form-group">
-            <label for="adminFieldPrizeCond" style="font-size:11px; font-weight:700; color:#e2e8f0;">🏁 PRIZE RIDE CHALLENGE CONDITION:</label>
-            <input type="text" id="adminFieldPrizeCond" value="Place Top 4 in a LS Car Meet Series Race for 2 days in a row" />
-          </div>
-
-          <div class="form-row" style="display:grid; grid-template-columns: 2fr 1fr; gap:12px;">
-            <div class="form-group">
-              <label for="adminFieldChallengeTask" style="font-size:11px; font-weight:700; color:#e2e8f0;">🏆 WEEKLY CHALLENGE TASK:</label>
-              <input type="text" id="adminFieldChallengeTask" value="Win two Stunt Races" />
-            </div>
-            <div class="form-group">
-              <label for="adminFieldChallengeReward" style="font-size:11px; font-weight:700; color:#e2e8f0;">💰 CHALLENGE REWARD:</label>
-              <input type="text" id="adminFieldChallengeReward" value="GTA$100,000" />
-            </div>
-          </div>
-
-          <div class="form-group">
-            <label for="adminFieldEventDesc" style="font-size:11px; font-weight:700; color:#e2e8f0;">📢 WEEKLY HIGHLIGHTS &amp; SUMMARY:</label>
-            <textarea id="adminFieldEventDesc" rows="3">Earn 4X on Freemode Challenges, 3X on Stunt Race Series and Community Series, 2X on All Contact Missions (4X for GTA+ Members) and Sumo (Remix) and FIB Priority File: The Brute Force File, plus spin for the Karin Everon ($1,475,000) and win the Western Powersurge ($1,605,000)!</textarea>
-          </div>
-
-          <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap;">
-            <button type="submit" id="adminSaveWeeklyBtn" class="btn btn-accent flex-1" style="padding:14px; font-weight:800; font-size:14px; background:linear-gradient(135deg, #22c55e, #10b981); border:none; box-shadow:0 0 15px rgba(34,197,94,0.4);">
-              🚀 Publish &amp; Update Live Site (Instant)
-            </button>
-            <button type="button" id="adminToggleJsonBtn" class="btn btn-secondary" style="padding:14px 18px;">
-              📄 Direct JSON / Paste
-            </button>
-          </div>
-        </form>
-
-        <!-- Collapsible Direct JSON / Text Paste -->
-        <div id="adminDirectPasteBox" style="display:none; background:rgba(0,0,0,0.3); border:1px solid rgba(255,255,255,0.1); border-radius:10px; padding:14px; margin-bottom:20px;">
-          <label style="font-size:12px; color:#e2e8f0; font-weight:700; display:block; margin-bottom:6px;">
-            Direct JSON Payload or Raw Reddit Update Text:
-          </label>
-          <textarea id="adminManualRedditText" rows="6" class="form-control" style="width:100%; box-sizing:border-box; background:rgba(0,0,0,0.5); color:#a5f3fc; border:1px solid rgba(255,255,255,0.15); border-radius:6px; padding:10px; font-family:monospace; font-size:12px;" placeholder="Paste JSON or update text here..."></textarea>
-          <div style="display:flex; gap:10px; margin-top:8px;">
-            <button type="button" id="adminParseManualBtn" class="btn btn-secondary flex-1" style="padding:10px;">
-              ⚡ Parse &amp; Load into Form
-            </button>
-          </div>
-        </div>
-      </div>
-
-
-      <!-- TAB 5: CREW SETTINGS & FORM -->
-      <div id="tab-settings" class="admin-tab-pane">
-        <div class="admin-section-info">
-          <h4>Recruitment &amp; Portal Settings</h4>
-          <p>Update your Google Form application URL and crew branding information.</p>
-        </div>
-
-
-        <form id="crewSettingsForm" class="admin-form">
-          <div class="form-group">
-            <label for="settingJoinFormUrl">Google Form Application Link: *</label>
-            <input type="url" id="settingJoinFormUrl" value="https://forms.gle/oXgaNAtLArsshFyQ7" required />
-            <small class="form-hint">The "Apply to Join" button will open this link.</small>
-          </div>
-
-          <div class="form-group">
-            <label for="settingCrewTag">Crew Tag:</label>
-            <input type="text" id="settingCrewTag" value="BDCF" maxlength="6" />
-          </div>
-
-          <div class="form-group">
-            <label for="settingCrewMotto">Crew Headline / Motto:</label>
-            <textarea id="settingCrewMotto" rows="3">Official GTA Online Crew Hub &amp; Operations Headquarters. Watch crew video highlights, track weekly updates, or apply to join our ranks.</textarea>
-          </div>
-
-          <div class="form-actions">
-            <button type="submit" class="btn btn-accent full-width">💾 Save Portal Settings</button>
-          </div>
-        </form>
-      </div>
-
-      <!-- TAB 5: EXPORT / BACKUP -->
-      <div id="tab-export" class="admin-tab-pane">
-        <div class="admin-section-info">
-          <h4>Export / Reset Data</h4>
-          <p>Your changes are saved locally in your browser. You can export the JSON configuration or reset to defaults.</p>
-        </div>
-
-        <div class="admin-form">
-          <div class="form-group">
-            <label>Current Configuration (JSON):</label>
-            <textarea id="exportJsonTextarea" rows="8" readonly class="code-textarea"></textarea>
-          </div>
-
-          <div class="form-actions-row">
-            <button id="copyJsonConfigBtn" class="btn btn-secondary flex-1">📋 Copy JSON Config</button>
-            <button id="resetAllDefaultsBtn" class="btn btn-danger flex-1">🧹 Reset to Defaults</button>
-          </div>
-        </div>
-      </div>
-
     </div>
 
   </div>
@@ -1649,7 +1762,7 @@
       const managePlaylistBtn = document.getElementById('managePlaylistBtn');
       const closeAdminBtn = document.getElementById('closeAdminModalBtn');
 
-      function openModal(defaultTab = 'tab-categories') {
+      function openModal(defaultTab = 'tab-admin-overview') {
         switchAdminTab(defaultTab);
         renderAdminCategoriesList();
         
@@ -1673,7 +1786,7 @@
       }
       window._bdcfModalClose = closeModal;
 
-      function handleAdminClick(defaultTab = 'tab-categories') {
+      function handleAdminClick(defaultTab = 'tab-admin-overview') {
         if (window._bdcfIsCrew && !window._bdcfIsAdmin) {
           switchMainTab('tab-crew-hq');
           return;
@@ -1692,12 +1805,13 @@
         });
       }
 
-      if (openAdminBtn) openAdminBtn.addEventListener('click', () => handleAdminClick('tab-categories'));
+      if (openAdminBtn) openAdminBtn.addEventListener('click', () => handleAdminClick('tab-admin-overview'));
       const headerUserAvatarBtn = document.getElementById('headerUserAvatarBtn');
-      if (headerUserAvatarBtn) headerUserAvatarBtn.addEventListener('click', () => handleAdminClick('tab-categories'));
-      if (footerAdminBtn) footerAdminBtn.addEventListener('click', () => handleAdminClick('tab-categories'));
-      if (managePlaylistBtn) managePlaylistBtn.addEventListener('click', () => handleAdminClick('tab-categories'));
+      if (headerUserAvatarBtn) headerUserAvatarBtn.addEventListener('click', () => handleAdminClick('tab-admin-overview'));
+      if (footerAdminBtn) footerAdminBtn.addEventListener('click', () => handleAdminClick('tab-admin-overview'));
+      if (managePlaylistBtn) managePlaylistBtn.addEventListener('click', () => handleAdminClick('tab-videos-hub'));
       if (closeAdminBtn) closeAdminBtn.addEventListener('click', closeModal);
+      if (adminOverlay) adminOverlay.addEventListener('click', closeModal);
 
 
 
@@ -1871,7 +1985,7 @@
       }
 
       function switchAdminTab(tabId) {
-        let mainTabId = tabId;
+        let mainTabId = tabId || 'tab-admin-overview';
         let subTabId = null;
 
         if (tabId === 'tab-categories' || tabId === 'subtab-manage-series' || tabId === 'tab-videos-hub') {
@@ -1898,6 +2012,9 @@
         if (subTabId) {
           switchAdminSubtab(subTabId);
         }
+
+        const adminMainPane = document.querySelector('#adminModal .admin-main');
+        if (adminMainPane) adminMainPane.scrollTop = 0;
       }
 
       function switchAdminSubtab(subtabId) {
@@ -1912,7 +2029,7 @@
         });
       }
 
-      document.querySelectorAll('.admin-tab-btn').forEach(btn => {
+      document.querySelectorAll('.admin-tab-btn[data-tab]').forEach(btn => {
         btn.addEventListener('click', () => {
           const tab = btn.dataset.tab;
           if (tab) switchAdminTab(tab);
@@ -1925,6 +2042,84 @@
           if (subtab) switchAdminSubtab(subtab);
         });
       });
+
+      // ── Command Center Sidebar & Cyber-Frosted Quick Tile Actions ──
+      const adminJumpCrewHqBtn = document.getElementById('adminJumpCrewHqBtn');
+      if (adminJumpCrewHqBtn) {
+        adminJumpCrewHqBtn.addEventListener('click', () => {
+          closeModal();
+          switchMainTab('tab-crew-hq');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+
+      const adminOverviewEditWeeklyBtn = document.getElementById('adminOverviewEditWeeklyBtn');
+      if (adminOverviewEditWeeklyBtn) {
+        adminOverviewEditWeeklyBtn.addEventListener('click', () => {
+          switchAdminTab('tab-weekly-sync');
+        });
+      }
+
+      const tileImportPlaylist = document.getElementById('tileImportPlaylist');
+      if (tileImportPlaylist) {
+        tileImportPlaylist.addEventListener('click', () => {
+          switchAdminTab('subtab-import-playlist');
+        });
+      }
+
+      const tileAddVideo = document.getElementById('tileAddVideo');
+      if (tileAddVideo) {
+        tileAddVideo.addEventListener('click', () => {
+          switchAdminTab('subtab-add-video');
+        });
+      }
+
+      const tileManageEmails = document.getElementById('tileManageEmails');
+      if (tileManageEmails) {
+        tileManageEmails.addEventListener('click', () => {
+          closeModal();
+          switchMainTab('tab-crew-hq');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          const activateRosterTab = () => {
+            const rosterBtn = document.getElementById('hqSubTabRoster');
+            if (rosterBtn && !rosterBtn.classList.contains('active')) {
+              rosterBtn.click();
+            }
+          };
+          activateRosterTab();
+          setTimeout(activateRosterTab, 120);
+        });
+      }
+
+      const tileSyncSeries = document.getElementById('tileSyncSeries');
+      if (tileSyncSeries) {
+        tileSyncSeries.addEventListener('click', () => {
+          switchAdminTab('tab-videos-hub');
+          const syncBtn = document.getElementById('syncAllSeriesBtn');
+          if (syncBtn) syncBtn.click();
+        });
+      }
+
+      const tilePasteWeekly = document.getElementById('tilePasteWeekly');
+      if (tilePasteWeekly) {
+        tilePasteWeekly.addEventListener('click', () => {
+          switchAdminTab('tab-weekly-sync');
+          const pasteBox = document.getElementById('adminDirectPasteBox');
+          if (pasteBox) {
+            pasteBox.style.display = 'block';
+            pasteBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }
+          const pasteTextarea = document.getElementById('adminManualRedditText');
+          if (pasteTextarea) pasteTextarea.focus();
+        });
+      }
+
+      const tileExportConfig = document.getElementById('tileExportConfig');
+      if (tileExportConfig) {
+        tileExportConfig.addEventListener('click', () => {
+          switchAdminTab('tab-export');
+        });
+      }
 
 
       // ── Form: Import YouTube Playlist as Brand New Category ──
@@ -2558,7 +2753,7 @@ function onOpen() {
     };
 
     // ── Open Admin (called by all admin buttons) ──
-    window._bdcfOpenAdmin = (defaultTab = 'tab-categories') => {
+    window._bdcfOpenAdmin = (defaultTab = 'tab-admin-overview') => {
       if (typeof window._bdcfModalOpen === 'function') {
         window._bdcfModalOpen(defaultTab);
       }
@@ -3048,7 +3243,7 @@ function onOpen() {
       "task": "Visit the Gun Van and finish Win five Adversary Modes"
     }
   ],
-  "version": "v3.9.0"
+  "version": "v3.9.1"
 };
 
 
@@ -3296,6 +3491,8 @@ function onOpen() {
         onSnapshot(weeklyDocRef, (snap) => {
           const dateEl = document.getElementById('adminLiveWeekDate');
           const metaEl = document.getElementById('adminLiveWeekMeta');
+          const overviewDateEl = document.getElementById('adminOverviewWeekDate');
+          const overviewMetaEl = document.getElementById('adminOverviewWeekMeta');
           const drawerDateEl = document.getElementById('drawerDateRange');
           if (snap.exists()) {
             const data = snap.data();
@@ -3304,11 +3501,12 @@ function onOpen() {
             if (cloudTs < bundledTs) return; // Ignore stale Firestore snapshot when bundled week is newer
             const liveDateText = data.dateRange || data.title || 'Live Active Week';
             if (dateEl) dateEl.textContent = liveDateText;
+            if (overviewDateEl) overviewDateEl.textContent = liveDateText;
             if (drawerDateEl && (data.dateRange || data.title)) drawerDateEl.textContent = data.dateRange || data.title;
-            if (metaEl) {
-              const updatedStr = data.updatedAt && data.updatedAt.toDate ? data.updatedAt.toDate().toLocaleString() : 'Just now';
-              metaEl.innerHTML = `Event: <strong>${escHtml(data.eventTitle || data.title || 'Weekly Event')}</strong> • Podium: <strong>${escHtml(data.podiumVehicle || 'N/A')}</strong> <span style="font-size:11px; opacity:0.7;">(Synced: ${escHtml(updatedStr)})</span>`;
-            }
+            const updatedStr = data.updatedAt && data.updatedAt.toDate ? data.updatedAt.toDate().toLocaleString() : 'Just now';
+            const metaHtml = `Event: <strong>${escHtml(data.eventTitle || data.title || 'Weekly Event')}</strong> • Podium: <strong>${escHtml(data.podiumVehicle || 'N/A')}</strong> <span style="font-size:11px; opacity:0.7;">(Synced: ${escHtml(updatedStr)})</span>`;
+            if (metaEl) metaEl.innerHTML = metaHtml;
+            if (overviewMetaEl) overviewMetaEl.innerHTML = metaHtml;
           }
         });
       } catch (err) {
@@ -3343,11 +3541,19 @@ function onOpen() {
 
       const liveDate = document.getElementById('adminLiveWeekDate');
       const liveMeta = document.getElementById('adminLiveWeekMeta');
-      if (liveDate && data.dateRange) liveDate.textContent = data.dateRange;
-      if (liveMeta && data.eventTitle) {
+      const overviewDate = document.getElementById('adminOverviewWeekDate');
+      const overviewMeta = document.getElementById('adminOverviewWeekMeta');
+      if (data.dateRange) {
+        if (liveDate) liveDate.textContent = data.dateRange;
+        if (overviewDate) overviewDate.textContent = data.dateRange;
+      }
+      if (data.eventTitle) {
         const pod = data.podiumVehicle || 'Podium';
         const prz = (data.prizeRide && data.prizeRide.vehicle) ? data.prizeRide.vehicle : 'Prize Ride';
-        liveMeta.textContent = `Event: ${data.eventTitle} • ${pod} • ${prz}`;
+        const rew = (data.weeklyChallenge && data.weeklyChallenge.reward) ? ` • ${data.weeklyChallenge.reward}` : '';
+        const metaText = `Event: ${data.eventTitle} • ${pod} • ${prz}${rew}`;
+        if (liveMeta) liveMeta.textContent = metaText;
+        if (overviewMeta) overviewMeta.textContent = metaText;
       }
     }
 
@@ -3514,11 +3720,14 @@ function onOpen() {
 
         const liveDate = document.getElementById('adminLiveWeekDate');
         if (liveDate) liveDate.textContent = dateRange;
+        const overviewDate = document.getElementById('adminOverviewWeekDate');
+        if (overviewDate) overviewDate.textContent = dateRange;
 
         const liveMeta = document.getElementById('adminLiveWeekMeta');
-        if (liveMeta) {
-          liveMeta.textContent = `Event: ${eventTitle} • ${podiumVehicle} • ${prizeVehicle}`;
-        }
+        const overviewMeta = document.getElementById('adminOverviewWeekMeta');
+        const updatedMetaText = `Event: ${eventTitle} • ${podiumVehicle} • ${prizeVehicle}${challengeReward ? ' • ' + challengeReward : ''}`;
+        if (liveMeta) liveMeta.textContent = updatedMetaText;
+        if (overviewMeta) overviewMeta.textContent = updatedMetaText;
 
         // 3. Broadcast custom event across window
         window.dispatchEvent(new CustomEvent('bdcf_weekly_updated', { detail: updatedPayload }));
@@ -3562,7 +3771,9 @@ function onOpen() {
   </script>
 
   <!-- CREW HQ PROTECTED DASHBOARD MODULE -->
-  <script type="module" src="./crew-hq.js?v=3.9.0"></script>
+  <script type="module" src="./crew-hq.js?v=3.9.1"></script>
+  <!-- BUILT-IN BDCF JOIN APPLICATION FORM -->
+  <script type="module" src="./join-form.js?v=3.9.1"></script>
 
   <!-- =========================================================================
        OPERATIONS SLIDEOUT DRAWER CONTROLLER
@@ -3717,7 +3928,7 @@ function onOpen() {
     (function () {
 
       'use strict';
-      const CURRENT_APP_VERSION = 'v3.9.0';
+      const CURRENT_APP_VERSION = 'v3.9.1';
 
 
 
@@ -3954,7 +4165,7 @@ function onOpen() {
   <script>
     (function () {
       'use strict';
-      const LOCAL_VER = '3.9.0';
+      const LOCAL_VER = '3.9.1';
       const GUARD_KEY = 'bdcf_auto_reload_ts';
       async function checkRemoteVersion() {
         try {
