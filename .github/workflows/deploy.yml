@@ -25,13 +25,29 @@ jobs:
       - name: Checkout Repository
         uses: actions/checkout@v4
 
+      - name: Stage Strictly Public Web Assets
+        run: |
+          rm -rf _site
+          mkdir -p _site/data _site/LosSantosWeekly/data _site/assets
+          cp index.html app.js style.css sw.js manifest.json version.json _site/
+          cp *.png *.svg _site/
+          cp -r assets/. _site/assets/
+          cp data/weekly_current.json _site/data/
+          cp LosSantosWeekly/index.html LosSantosWeekly/app.js LosSantosWeekly/style.css _site/LosSantosWeekly/
+          cp LosSantosWeekly/data/weekly_current.json _site/LosSantosWeekly/data/
+          # Guard: ensure no rules, configs, scripts, backups, or markdown leaked into _site
+          if find _site \( -name '*.rules' -o -name 'database.rules.json' -o -name 'firebase.json' -o -name '.firebaserc' -o -name '*.gs' -o -name '*.md' -o -name '*.zip' -o -name '*.mjs' \) | grep -q .; then
+            echo "ERROR: Forbidden non-public file detected in _site!"
+            exit 1
+          fi
+
       - name: Setup GitHub Pages
         uses: actions/configure-pages@v5
 
       - name: Upload Pages Artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: '.'
+          path: '_site'
 
       - name: Deploy to GitHub Pages
         id: deployment
