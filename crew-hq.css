@@ -1716,11 +1716,10 @@
     display: inline;
   }
 
-  /* Slim 1-line Mobile Auth Strip (<= 38px) */
+  /* Slim 1-line Mobile Auth Strip (<= 44px) */
   .hq-topbar {
-    padding: 4px 10px;
-    min-height: 34px;
-    max-height: 38px;
+    padding: 5px 10px;
+    min-height: 42px;
     border-radius: 10px;
     flex-wrap: nowrap;
     gap: 8px;
@@ -1781,18 +1780,17 @@
   }
 
   .hq-signout-btn {
-    min-height: 24px;
-    height: 24px;
-    padding: 2px 9px;
-    font-size: 10.5px;
+    min-height: 32px;
+    padding: 4px 10px;
+    font-size: 11px;
     border-radius: 9999px;
   }
 
-  /* 1-Row 3-Column Segmented Sub-Tabs (~38px tall) */
+  /* 1-Row 3-Column Segmented Sub-Tabs */
   .hq-subtabs-bar {
     flex-direction: row;
     align-items: center;
-    padding: 3px;
+    padding: 4px;
     border-radius: 11px;
     gap: 0;
   }
@@ -1800,14 +1798,13 @@
   .hq-subtabs-group {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 3px;
+    gap: 4px;
     width: 100%;
   }
 
   .hq-subtab-btn {
-    min-height: 30px;
-    height: 30px;
-    padding: 3px 4px;
+    min-height: 34px;
+    padding: 5px 4px;
     font-size: 11px;
     gap: 4px;
     border-radius: 8px;
@@ -1825,15 +1822,14 @@
     display: none;
   }
 
-  /* Collapsible Mobile Stats Bar (<= 34px) + Collapsed KPI Grid by default */
+  /* Collapsible Mobile Stats Bar + Collapsed KPI Grid by default */
   .hq-mobile-stats-bar {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    min-height: 30px;
-    max-height: 34px;
-    padding: 3px 10px;
+    min-height: 40px;
+    padding: 4px 10px;
     background: rgba(14, 17, 29, 0.92);
     border: 1px solid rgba(168, 85, 247, 0.28);
     border-radius: 9px;
@@ -1862,8 +1858,8 @@
     font-family: var(--font-header, 'Montserrat', sans-serif);
     font-size: 10.5px;
     font-weight: 800;
-    padding: 3px 9px;
-    min-height: 24px;
+    padding: 4px 11px;
+    min-height: 32px;
     cursor: pointer;
     white-space: nowrap;
     transition: all 0.16s ease;
@@ -1982,9 +1978,22 @@
   .hq-filter-pill {
     flex: 0 0 auto;
     white-space: nowrap;
-    min-height: 27px;
+    min-height: 32px;
+    padding: 5px 11px;
+    font-size: 11px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .hq-btn-xs {
+    min-height: 32px;
+    padding: 5px 10px;
+  }
+
+  .hq-auth-unlinked-btn {
+    min-height: 32px;
     padding: 4px 10px;
-    font-size: 10.5px;
   }
 
   /* Battle Log Cards & Tables */
@@ -2019,8 +2028,8 @@
   }
 
   .hq-queue-pill {
-    min-height: 30px;
-    padding: 4px 8px;
+    min-height: 34px;
+    padding: 5px 8px;
     font-size: 11px;
     justify-content: center;
   }
@@ -2093,45 +2102,47 @@
   }
 
   .hq-milestones-banner {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 5px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
     background: rgba(14, 17, 29, 0.92);
     border: 1px solid rgba(168, 85, 247, 0.28);
-    border-radius: 11px;
-    padding: 6px 8px;
+    border-radius: 12px;
+    padding: 8px;
   }
 
   .hq-milestone-card {
-    flex: 1 1 auto;
     background: rgba(255, 255, 255, 0.03);
     border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 8px;
-    padding: 4px 7px;
-    gap: 5px;
+    border-radius: 9px;
+    padding: 8px 10px;
+    gap: 6px;
+    min-width: 0;
+  }
+
+  .hq-milestone-card.is-holiday {
+    grid-column: 1 / -1;
   }
 
   .hq-milestone-content {
     display: flex;
     align-items: center;
-    gap: 4px;
+    gap: 5px;
     flex-wrap: wrap;
     min-width: 0;
   }
 
   .hq-milestone-label {
-    font-size: 9px;
+    font-size: 9.5px;
     margin-bottom: 0;
   }
 
   .hq-milestone-title {
-    font-size: 11px;
+    font-size: 12px;
   }
 
   .hq-milestone-tenure {
-    font-size: 10px;
+    font-size: 10.5px;
     margin-top: 0;
   }
 
@@ -2140,18 +2151,22 @@
   }
 
   .hq-milestone-edit-btn {
-    min-height: 22px;
-    padding: 2px 6px;
-    font-size: 10px;
+    min-width: 32px;
+    min-height: 32px;
+    padding: 4px 8px;
+    font-size: 11px;
+    flex-shrink: 0;
   }
 
   .hq-btn.hq-mobile-add-member-btn {
     display: inline-flex;
-    flex-shrink: 0;
-    min-height: 28px;
-    padding: 4px 10px;
-    font-size: 11px;
-    border-radius: 8px;
+    grid-column: 1 / -1;
+    width: 100%;
+    justify-content: center;
+    min-height: 36px;
+    padding: 6px 12px;
+    font-size: 12px;
+    border-radius: 9px;
   }
 
   .hq-roster-card {

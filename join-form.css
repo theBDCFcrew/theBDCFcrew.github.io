@@ -693,6 +693,9 @@
 }
 
 .jf-fallback-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
   color: #c084fc;
   text-decoration: underline;
   text-underline-offset: 3px;

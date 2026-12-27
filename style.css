@@ -201,7 +201,8 @@ body.crew-portal-body {
 .header-neon-brand-text {
   display: flex;
   flex-direction: column;
-  line-height: 0.90;
+  line-height: 1.08;
+  gap: 1px;
   font-family: var(--font-header), 'Montserrat', sans-serif;
   font-weight: 900;
   text-transform: uppercase;
@@ -1958,6 +1959,12 @@ body.crew-portal-body {
   border: none;
   color: var(--text-muted);
   font-size: 26px;
+  min-width: 34px;
+  min-height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
   cursor: pointer;
   line-height: 1;
   transition: color 0.2s ease;
@@ -2682,6 +2689,7 @@ body.crew-portal-body {
   .admin-sidebar .admin-tab-btn {
     width: auto;
     padding: 7px 12px;
+    min-height: 34px;
     border-radius: var(--radius-full);
     font-size: 11.5px;
     border: 1px solid rgba(255, 255, 255, 0.08);
@@ -4007,12 +4015,18 @@ body.crew-portal-body {
   }
 
   .btn-sign-out {
-    padding: 5px 8px;
+    padding: 6px 10px;
+    min-height: 32px;
     font-size: 11px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
   }
 
   .admin-close-btn {
     flex-shrink: 0;
+    min-width: 34px;
+    min-height: 34px;
   }
 
   .admin-modal-body {
@@ -4031,7 +4045,11 @@ body.crew-portal-body {
 
   .admin-tab-btn {
     font-size: 10.5px;
-    padding: 6px 10px;
+    padding: 7px 12px;
+    min-height: 34px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
   }
 
   .admin-subtabs-bar {
@@ -4041,8 +4059,33 @@ body.crew-portal-body {
   }
 
   .admin-subtab-btn {
-    font-size: 9.5px;
-    padding: 5px 6px;
+    font-size: 10px;
+    padding: 6px 8px;
+    min-height: 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .cat-nav-arrow {
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+    min-height: 32px;
+  }
+
+  .channel-link-badge,
+  .btn-manage-playlist,
+  .footer-install-btn,
+  .footer-admin-btn,
+  .btn-sm.btn-accent,
+  .btn-sm.btn-danger,
+  .mini-delete-btn {
+    min-height: 32px;
+    min-width: 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
   }
 
   /* Prevent iOS Safari auto-zoom on input focus */
@@ -4148,6 +4191,7 @@ body.crew-portal-body {
   transform: translate(-50%, -50%);
   width: 92%;
   max-width: 520px;
+  max-height: 90dvh;
   background: #0d1020;
   border: 1.5px solid #d946ef;
   border-radius: 20px;
@@ -4223,8 +4267,10 @@ body.crew-portal-body {
   background: rgba(255, 255, 255, 0.08);
   border: 1px solid rgba(255, 255, 255, 0.15);
   color: #fff;
-  width: 30px;
-  height: 30px;
+  width: 34px;
+  height: 34px;
+  min-width: 34px;
+  flex-shrink: 0;
   border-radius: 50%;
   font-size: 16px;
   cursor: pointer;
@@ -4241,7 +4287,8 @@ body.crew-portal-body {
 
 .update-alert-body {
   padding: 18px 22px;
-  max-height: 60vh;
+  flex: 1 1 auto;
+  min-height: 0;
   overflow-y: auto;
 }
 

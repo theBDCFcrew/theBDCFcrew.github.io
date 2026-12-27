@@ -1,5 +1,14 @@
 # 🌴 Los Santos Weekly — Changelog
 
+## [3.9.3] - 2026-12-27
+- Fixed broken media query collapsing Weekly card grids.
+- Fixed Gun Van weapon name hyphen truncation bug.
+- Fixed stacked neon logo text overlap across headers.
+- Upgraded Crew HQ milestone cards into clean grid.
+- Fixed Weekly discount search bar and badge wrapping.
+- Enlarged mobile buttons to meet 32px touch targets.
+- Updated service worker cache and auto-reload to v3.9.3.
+
 ## [3.9.2] - 2026-12-26
 - Restored hardened BDC Polls RTDB rules in superset.
 - Removed untrusted public livecounters weekly feed references.

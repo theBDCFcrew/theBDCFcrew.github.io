@@ -134,7 +134,8 @@ body {
 .header-neon-brand-text {
   display: flex;
   flex-direction: column;
-  line-height: 0.90;
+  line-height: 1.08;
+  gap: 1px;
   font-family: 'Montserrat', sans-serif;
   font-weight: 900;
   text-transform: uppercase;
@@ -741,13 +742,13 @@ body {
 /* ── Grids ── */
 .grid-cards-3 {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
   gap: 20px;
 }
 
 .grid-cards-2 {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
   gap: 20px;
 }
 
@@ -787,6 +788,8 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
   margin-bottom: 14px;
 }
 
@@ -832,6 +835,8 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
   font-size: 12px;
   color: var(--text-muted);
   border-top: 1px solid rgba(255, 255, 255, 0.05);
@@ -982,6 +987,8 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
   margin-bottom: 10px;
 }
 
@@ -1014,6 +1021,8 @@ body {
 .robbery-meta {
   display: flex;
   justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
   font-size: 11px;
   color: var(--text-muted);
   border-top: 1px solid rgba(255, 255, 255, 0.05);
@@ -1058,6 +1067,8 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
   margin-bottom: 16px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.06);
   padding-bottom: 10px;
@@ -1082,14 +1093,16 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 10px;
   padding: 8px 12px;
   background: rgba(0, 0, 0, 0.2);
   border-radius: var(--radius-sm);
   border: 1px solid rgba(255, 255, 255, 0.03);
+  min-width: 0;
 }
 
-.car-bullet { font-size: 18px; margin-right: 10px; }
-.car-info { flex: 1; font-size: 13px; color: var(--text-main); }
+.car-bullet { font-size: 18px; margin-right: 4px; flex-shrink: 0; }
+.car-info { flex: 1; min-width: 0; font-size: 13px; color: var(--text-main); overflow-wrap: break-word; }
 .car-sub { display: block; font-size: 11px; color: var(--text-muted); }
 
 .inspect-tag {
@@ -1099,6 +1112,8 @@ body {
   background: rgba(6, 182, 212, 0.12);
   padding: 3px 8px;
   border-radius: 4px;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .discount-badge-sm {
@@ -1108,12 +1123,14 @@ body {
   background: rgba(245, 158, 11, 0.15);
   padding: 3px 8px;
   border-radius: 4px;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 /* ── Daily Objectives ── */
 .daily-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
   gap: 16px;
 }
 
@@ -1219,7 +1236,7 @@ body {
 
 .bonuses-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
   gap: 20px;
 }
 
@@ -1273,11 +1290,16 @@ body {
   display: flex;
   gap: 12px;
   align-items: center;
+  flex-wrap: wrap;
+  flex: 1 1 260px;
+  max-width: 420px;
+  min-width: 0;
 }
 
 .search-input-wrapper {
   position: relative;
-  min-width: 260px;
+  width: 100%;
+  min-width: 0;
 }
 
 .search-icon {
@@ -1309,7 +1331,7 @@ body {
 
 .discounts-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
   gap: 16px;
   margin-top: 20px;
 }
@@ -1323,6 +1345,7 @@ body {
   justify-content: space-between;
   align-items: center;
   gap: 12px;
+  min-width: 0;
   transition: 0.2s;
 }
 
@@ -1353,6 +1376,7 @@ body {
   padding: 4px 10px;
   border-radius: var(--radius-full);
   white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .rate-free { background: var(--emerald); color: #fff; box-shadow: 0 0 8px var(--emerald-glow); }
@@ -1372,10 +1396,17 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 10px;
   padding: 8px 12px;
   background: rgba(0, 0, 0, 0.2);
   border-radius: var(--radius-sm);
   font-size: 13px;
+  min-width: 0;
+}
+
+.gun-van-list li .weapon-name {
+  min-width: 0;
+  overflow-wrap: break-word;
 }
 
 .free-weapon-item {
@@ -1390,6 +1421,8 @@ body {
   color: #fff;
   padding: 2px 8px;
   border-radius: 4px;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .tag-discount {
@@ -1399,6 +1432,8 @@ body {
   color: var(--gold-light);
   padding: 2px 8px;
   border-radius: 4px;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .tag-gta-plus {
@@ -1408,11 +1443,15 @@ body {
   color: #a5b4fc;
   padding: 2px 8px;
   border-radius: 4px;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .tag-instock {
   font-size: 11px;
   color: var(--text-muted);
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 /* ── GTA+ & Drops ── */
@@ -1984,9 +2023,6 @@ body {
     height: 36px;
   }
 
-    justify-content: center;
-  }
-
   .reset-timer {
     font-size: 11.5px;
     padding: 2px 7px;
@@ -2069,10 +2105,27 @@ body {
   .grid-cards-3,
   .grid-cards-2,
   .test-rides-grid,
-  .bonus-grid,
+  .bonuses-grid,
+  .daily-grid,
   .discounts-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 12px;
+  }
+
+  .search-filter-bar {
+    flex: 1 1 100%;
+    max-width: 100%;
+  }
+
+  #headerAdminBtn,
+  .filter-pill,
+  .btn-outline-sm,
+  .btn-accent,
+  .btn-sm {
+    min-height: 34px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
   }
 
   .card-feature,

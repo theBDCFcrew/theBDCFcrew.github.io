@@ -99,7 +99,7 @@ function createDemoFixtures() {
         motivation: 'Active daily grinder looking for an organized adult crew for Cayo/Casino heists and clean cargo sales.',
         submittedAt: '2026-12-24T19:20:00Z',
         status: 'pending',
-        source: 'web-portal-v3.9.2'
+        source: 'web-portal-v3.9.3'
       },
       {
         id: 'app_002',
@@ -119,7 +119,7 @@ function createDemoFixtures() {
         motivation: 'Experienced Raiju/Hydra escort pilot ready to protect crew sell lobbies and run organized heist rotations.',
         submittedAt: '2026-12-26T02:10:00Z',
         status: 'pending',
-        source: 'web-portal-v3.9.2'
+        source: 'web-portal-v3.9.3'
       }
     ],
     crewRoster: [
@@ -2280,7 +2280,7 @@ function initCrewHq() {
       contributions,
       motivation: String(data.motivation || ''),
       status: 'pending',
-      source: String(data.source || 'web-portal-v3.9.2'),
+      source: String(data.source || 'web-portal-v3.9.3'),
       submittedAt: new Date().toISOString()
     });
     renderCurrentView();

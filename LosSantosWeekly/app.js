@@ -7,7 +7,7 @@
   'use strict';
 
   // ── Version & App Constants ──
-  const APP_VERSION = 'v3.9.2';
+  const APP_VERSION = 'v3.9.3';
 
   // ── Default State & Fallback Current Week Data (Dec 17 – 22, 2026) ──
   const DEFAULT_WEEK_DATA = {
@@ -376,7 +376,7 @@
       "task": "Visit the Gun Van and finish Win five Adversary Modes"
     }
   ],
-  "version": "v3.9.2"
+  "version": "v3.9.3"
 };
 
 
@@ -817,9 +817,9 @@
         const isFree = /free/i.test(w);
         const isGtaPlus = /gta\+/i.test(w);
         const isOff = /%\s*off/i.test(w);
-        const parts = w.split(/[–—-]/);
-        const wName = parts[0].trim();
-        const wTag = parts[1] ? parts[1].trim().toUpperCase() : (isFree ? '100% FREE' : 'In Stock');
+        const dashMatch = w.match(/^(.*?)\s+[–—-]\s+(.+)$/);
+        const wName = dashMatch ? dashMatch[1].trim() : w.trim();
+        const wTag = dashMatch ? dashMatch[2].trim().toUpperCase() : (isFree ? '100% FREE' : 'In Stock');
         let tagClass = 'tag-instock';
         if (isFree) tagClass = 'tag-free';
         else if (isGtaPlus) tagClass = 'tag-gta-plus';
@@ -2303,7 +2303,7 @@ function setupThursdayGtaTrigger() {
 
   // ── Stale-Tab Auto-Reload Check (60s anti-loop guard) ──
   function initStaleTabAutoReload() {
-    const localVer = '3.9.2';
+    const localVer = '3.9.3';
     const guardKey = 'bdcf_auto_reload_ts';
     async function checkRemoteVersion() {
       try {
