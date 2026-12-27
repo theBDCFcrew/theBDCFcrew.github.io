@@ -1,9 +1,9 @@
 // =========================================================================
-// BDCF CREW PWA SERVICE WORKER (v3.9.3)
+// BDCF CREW PWA SERVICE WORKER (v3.9.4)
 // High-performance offline caching, asset pre-fetching & network strategy
 // =========================================================================
 
-const CACHE_NAME = 'bdcf-pwa-cache-v3.9.3';
+const CACHE_NAME = 'bdcf-pwa-cache-v3.9.4';
 
 
 
@@ -14,11 +14,11 @@ const CACHE_NAME = 'bdcf-pwa-cache-v3.9.3';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
-  './style.css?v=3.9.3',
-  './crew-hq.css?v=3.9.3',
-  './crew-hq.js?v=3.9.3',
-  './join-form.css?v=3.9.3',
-  './join-form.js?v=3.9.3',
+  './style.css?v=3.9.4',
+  './crew-hq.css?v=3.9.4',
+  './crew-hq.js?v=3.9.4',
+  './join-form.css?v=3.9.4',
+  './join-form.js?v=3.9.4',
   './manifest.json',
   './bdcf-neon-skull.png',
   './user-avatar.png',
@@ -28,8 +28,8 @@ const ASSETS_TO_CACHE = [
   './icon-512.png',
   './apple-touch-icon.png',
   './LosSantosWeekly/index.html',
-  './LosSantosWeekly/style.css?v=3.9.3',
-  './LosSantosWeekly/app.js?v=3.9.3'
+  './LosSantosWeekly/style.css?v=3.9.4',
+  './LosSantosWeekly/app.js?v=3.9.4'
 ];
 
 // Install Event — Pre-cache critical core shell resiliently

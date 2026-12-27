@@ -35,9 +35,9 @@
   <link rel="icon" type="image/svg+xml" href="./icon-192.svg" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
 
-  <link rel="stylesheet" href="style.css?v=3.9.3" />
-  <link rel="stylesheet" href="crew-hq.css?v=3.9.3" />
-  <link rel="stylesheet" href="join-form.css?v=3.9.3" />
+  <link rel="stylesheet" href="style.css?v=3.9.4" />
+  <link rel="stylesheet" href="crew-hq.css?v=3.9.4" />
+  <link rel="stylesheet" href="join-form.css?v=3.9.4" />
 </head>
 
 <body class="crew-portal-body">
@@ -283,27 +283,7 @@
         <p class="footer-copy">Official GTA Online Crew Hub. All GTA trademarks belong to Rockstar Games / Take-Two Interactive.</p>
       </div>
 
-      <!-- Site Stats Strip -->
-      <div class="footer-stats">
-        <div class="footer-stat-item">
-          <span class="footer-stat-icon">👁</span>
-          <span id="totalViewsDisplay">—</span>
-          <span class="footer-stat-label">Total Views</span>
-        </div>
-        <div class="footer-stat-divider"></div>
-        <div class="footer-stat-item">
-          <span class="footer-stat-icon">👥</span>
-          <span id="footerLiveCount">—</span>
-          <span class="footer-stat-label">Online Now</span>
-        </div>
-      </div>
-
-      <div class="footer-links">
-        <button id="footerInstallBtn" class="footer-install-btn" style="display:none;">📲 Install Web App</button>
-        <button id="footerVersionBtn" class="footer-admin-btn" title="View Crew Updates & Changelog">⚡ v3.9.3 Updates</button>
-        <button id="footerAdminBtn" class="footer-admin-btn">⚙️ Admin Menu</button>
-      </div>
-
+      <!-- v3.9.4: Stats, Install, Updates & Admin tools live in the Menu drawer (#sideoutDrawer) -->
     </div>
   </footer>
 
@@ -333,7 +313,7 @@
   </nav>
 
   <!-- =========================================================================
-       POPUP MODAL WINDOW: CREW UPDATE ALERT (v3.9.3)
+       POPUP MODAL WINDOW: CREW UPDATE ALERT (v3.9.4)
        ========================================================================= -->
   <div id="updateAlertOverlay" class="update-alert-overlay" style="display: none;"></div>
   <div id="updateAlertModal" class="update-alert-modal-container" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="updateAlertTitle">
@@ -343,9 +323,9 @@
         <div>
           <div class="update-headline-row">
             <h3 id="updateAlertTitle">NEW CREW UPDATE</h3>
-            <span class="update-version-tag">v3.9.3</span>
+            <span class="update-version-tag">v3.9.4</span>
           </div>
-          <p class="update-subheadline">Command Center, Compact Mobile Crew HQ &amp; Built-In Join Form</p>
+          <p class="update-subheadline">Sign Out &amp; Tools Now Live in the Crew Menu</p>
         </div>
       </div>
       <button id="closeUpdateAlertBtn" class="update-close-btn" aria-label="Close Update Alert">&times;</button>
@@ -355,23 +335,23 @@
     <div class="update-alert-body">
       <div class="update-featured-banner">
         <span class="update-badge-pill">🔥 WHAT'S NEW</span>
-        <p>Welcome to <strong>v3.9.3</strong> — fixed mobile card stacking, Weekly multi-column grids, Gun Van weapon names, and touch targets.</p>
+        <p>Welcome to <strong>v3.9.4</strong> — Sign Out, stats, updates and install now live in the Menu, freeing the top of Crew HQ.</p>
       </div>
 
       <div class="update-features-list">
         <div class="update-feature-item">
           <span class="feature-icon">🎛️</span>
           <div class="feature-text">
-            <strong>BDCF Admin Command Center</strong>
-            <p>Refreshed Syndicate Purple sidebar navigation with Cyber-Frosted Quick Action tiles for 1-click playlist imports, weekly sync, and roster management.</p>
+            <strong>Sign Out Lives in the Menu</strong>
+            <p>Open the Menu to see your role, sign out, view stats, check updates, or install the web app — all in one place.</p>
           </div>
         </div>
 
         <div class="update-feature-item">
           <span class="feature-icon">📱</span>
           <div class="feature-text">
-            <strong>Compact Mobile Crew HQ</strong>
-            <p>Streamlined mobile layout and crisp horizontal pills make checking Battle Logs, Pending Queue, and Crew Roster effortless on phones.</p>
+            <strong>Cleaner Crew HQ &amp; Footer</strong>
+            <p>The Crew HQ top bar and bottom footer buttons are gone, so Battle Logs, Queue, and Roster sit right at the top.</p>
           </div>
         </div>
 
@@ -387,7 +367,7 @@
           <span class="feature-icon">🌴</span>
           <div class="feature-text">
             <strong>Synced Active Weekly Defaults</strong>
-            <p>Updated Command Center weekly tunables and PWA offline cache to v3.9.3 for instant fresh sync across all devices.</p>
+            <p>Updated Command Center weekly tunables and PWA offline cache to v3.9.4 for instant fresh sync across all devices.</p>
           </div>
         </div>
       </div>
@@ -423,6 +403,18 @@
     </div>
 
     <div class="drawer-body">
+      <!-- Crew Account & Sign Out Card (v3.9.4; hidden when signed out) -->
+      <div id="drawerAccountCard" class="drawer-card drawer-account-card" hidden>
+        <div class="drawer-card-label">🛡️ CREW ACCOUNT</div>
+        <div class="drawer-account-row">
+          <span id="drawerAccountRole" class="drawer-role-badge drawer-role-crew">🎮 Crew</span>
+          <span id="drawerAccountDemo" class="drawer-demo-pill" hidden>DEMO</span>
+        </div>
+        <div id="drawerAccountName" class="drawer-account-name">—</div>
+        <div id="drawerAccountEmail" class="drawer-account-email" hidden></div>
+        <button type="button" id="drawerSignOutBtn" class="drawer-action-btn drawer-signout-btn">🚪 Sign Out</button>
+      </div>
+
       <!-- Active Week & Live Reset Card -->
       <div class="drawer-card drawer-timer-card">
         <div class="drawer-card-label">📅 ACTIVE GTA ONLINE WEEK</div>
@@ -454,14 +446,16 @@
       <!-- Actions & Tools -->
       <div class="drawer-section-title">⚡ ACTIONS &amp; TOOLS</div>
       <div class="drawer-actions-grid">
-        <button type="button" id="drawerOpenAdminBtn" class="btn btn-cmd-purple btn-sm full-width">
+        <button type="button" id="drawerOpenAdminBtn" class="btn btn-cmd-purple btn-sm full-width drawer-action-btn">
           ⚙️ Admin &amp; Settings Hub
         </button>
+        <button type="button" id="drawerVersionBtn" class="drawer-action-btn" title="View Crew Updates & Changelog">⚡ v3.9.4 Updates</button>
+        <button type="button" id="drawerInstallBtn" class="drawer-action-btn drawer-install-btn" style="display:none;">📲 Install Web App</button>
       </div>
     </div>
 
     <div class="drawer-footer">
-      <span class="drawer-footer-text">The BDCF Crew Headquarters • v3.9.3</span>
+      <span class="drawer-footer-text">The BDCF Crew Headquarters • v3.9.4</span>
     </div>
   </aside>
 
@@ -536,7 +530,7 @@
           </div>
           <div class="cmd-status-row">
             <span class="cmd-status-key">Version</span>
-            <span class="cmd-status-val">v3.9.3</span>
+            <span class="cmd-status-val">v3.9.4</span>
           </div>
           <div class="cmd-status-row">
             <span class="cmd-status-key">Hosting</span>
@@ -1758,7 +1752,6 @@
       const adminModal = document.getElementById('adminModal');
       const adminOverlay = document.getElementById('adminModalOverlay');
       const openAdminBtn = document.getElementById('openAdminBtn');
-      const footerAdminBtn = document.getElementById('footerAdminBtn');
       const managePlaylistBtn = document.getElementById('managePlaylistBtn');
       const closeAdminBtn = document.getElementById('closeAdminModalBtn');
 
@@ -1808,7 +1801,6 @@
       if (openAdminBtn) openAdminBtn.addEventListener('click', () => handleAdminClick('tab-admin-overview'));
       const headerUserAvatarBtn = document.getElementById('headerUserAvatarBtn');
       if (headerUserAvatarBtn) headerUserAvatarBtn.addEventListener('click', () => handleAdminClick('tab-admin-overview'));
-      if (footerAdminBtn) footerAdminBtn.addEventListener('click', () => handleAdminClick('tab-admin-overview'));
       if (managePlaylistBtn) managePlaylistBtn.addEventListener('click', () => handleAdminClick('tab-videos-hub'));
       if (closeAdminBtn) closeAdminBtn.addEventListener('click', closeModal);
       if (adminOverlay) adminOverlay.addEventListener('click', closeModal);
@@ -2419,22 +2411,19 @@ function onOpen() {
       });
     }
 
-    // ── Update the header/footer/drawer Admin button appearance ──
+    // ── Update the header/drawer Admin button appearance ──
     function updateAdminButton(user, isAdmin, isCrew) {
       const headerBtn = document.getElementById('openAdminBtn');
-      const footerBtn = document.getElementById('footerAdminBtn');
       const drawerBtn = document.getElementById('drawerOpenAdminBtn');
       const isCrewOnly = Boolean(isCrew && !isAdmin);
 
       if (isCrewOnly) {
         if (headerBtn) { headerBtn.style.display = 'none'; headerBtn.disabled = true; }
-        if (footerBtn) { footerBtn.style.display = 'none'; footerBtn.disabled = true; }
         if (drawerBtn) { drawerBtn.style.display = 'none'; drawerBtn.disabled = true; }
         return;
       }
 
       if (headerBtn) { headerBtn.style.display = ''; headerBtn.disabled = false; }
-      if (footerBtn) { footerBtn.style.display = ''; footerBtn.disabled = false; }
       if (drawerBtn) { drawerBtn.style.display = ''; drawerBtn.disabled = false; }
 
       if (!user) {
@@ -2444,7 +2433,6 @@ function onOpen() {
           lbl.textContent = '🔑 Admin Login';
           headerBtn.appendChild(lbl);
         }
-        if (footerBtn) footerBtn.textContent = '🔑 Admin Login';
       } else if (isAdmin) {
         const initial = (user.displayName || user.email || '?')[0].toUpperCase();
         if (headerBtn) {
@@ -2457,7 +2445,6 @@ function onOpen() {
           headerBtn.appendChild(av);
           headerBtn.appendChild(lbl);
         }
-        if (footerBtn) footerBtn.textContent = '⚙️ Admin Menu';
       }
     }
 
@@ -2478,12 +2465,48 @@ function onOpen() {
 
       updateAdminButton(state.user, state.isAdmin, state.isCrew);
       updateCrewNavDots(state.isCrew);
+      syncDrawerAccountCard(state);
       if (state.user && state.isAdmin) showAuthBar(state.user);
       else hideAuthBar();
 
       window.dispatchEvent(new CustomEvent('bdcf:auth-changed', { detail: state }));
       return state;
     }
+
+    // ── v3.9.4: Menu drawer Crew Account & Sign Out card (visible for Commander / Officer / Crew, incl. ?demoAuth) ──
+    function syncDrawerAccountCard(authState, opts = {}) {
+      const card = document.getElementById('drawerAccountCard');
+      if (!card) return;
+      const st = authState || window._bdcfAuthState || {};
+      const user = st.user || null;
+      const signedIn = Boolean(user && st.isCrew);
+      if (!signedIn) {
+        card.hidden = true;
+        return;
+      }
+      const isDemo = (opts.demo !== undefined)
+        ? Boolean(opts.demo)
+        : Boolean(isLocalhostDev && demoAuthParam && !(auth && auth.currentUser));
+      const role = String(st.role || 'crew').toLowerCase();
+      const roleEl = document.getElementById('drawerAccountRole');
+      const nameEl = document.getElementById('drawerAccountName');
+      const emailEl = document.getElementById('drawerAccountEmail');
+      const demoEl = document.getElementById('drawerAccountDemo');
+      if (roleEl) {
+        roleEl.textContent = role === 'commander' ? '👑 Commander' : role === 'officer' ? '⭐ Officer' : '🎮 Crew';
+        roleEl.className = 'drawer-role-badge drawer-role-' + (role === 'commander' || role === 'officer' ? role : 'crew');
+      }
+      const display = user.displayName || (user.email ? String(user.email).split('@')[0] : 'BDCF Crew');
+      if (nameEl) nameEl.textContent = display;
+      if (emailEl) {
+        const showEmail = Boolean(user.email && user.displayName);
+        emailEl.textContent = showEmail ? user.email : '';
+        emailEl.hidden = !showEmail;
+      }
+      if (demoEl) demoEl.hidden = !isDemo;
+      card.hidden = false;
+    }
+    window._bdcfSyncDrawerAccount = syncDrawerAccountCard;
 
     // Initialize clean default guest state before Firebase resolves
     window._bdcfUser      = null;
@@ -2775,8 +2798,6 @@ function onOpen() {
 
     function updateCounterDisplays(live, total) {
       const liveHeader   = document.getElementById('liveCountDisplay');
-      const liveFooter   = document.getElementById('footerLiveCount');
-      const totalFooter  = document.getElementById('totalViewsDisplay');
       const drawerOnline = document.getElementById('drawerOnlineNow');
       const drawerTotal  = document.getElementById('drawerTotalViews');
       
@@ -2784,7 +2805,6 @@ function onOpen() {
         const liveVal = Math.max(1, Number(live) || 1);
         const txt = fmtCount(liveVal);
         if (liveHeader)   liveHeader.textContent = txt;
-        if (liveFooter)   liveFooter.textContent = txt;
         if (drawerOnline) drawerOnline.textContent = txt;
       }
       
@@ -2794,7 +2814,6 @@ function onOpen() {
           localStorage.setItem('bdcf_cached_total_views', String(totalVal));
         }
         const totalTxt = fmtCount(totalVal);
-        if (totalFooter) totalFooter.textContent = totalTxt;
         if (drawerTotal) drawerTotal.textContent = totalTxt;
       }
     }
@@ -3243,7 +3262,7 @@ function onOpen() {
       "task": "Visit the Gun Van and finish Win five Adversary Modes"
     }
   ],
-  "version": "v3.9.3"
+  "version": "v3.9.4"
 };
 
 
@@ -3771,9 +3790,9 @@ function onOpen() {
   </script>
 
   <!-- CREW HQ PROTECTED DASHBOARD MODULE -->
-  <script type="module" src="./crew-hq.js?v=3.9.3"></script>
+  <script type="module" src="./crew-hq.js?v=3.9.4"></script>
   <!-- BUILT-IN BDCF JOIN APPLICATION FORM -->
-  <script type="module" src="./join-form.js?v=3.9.3"></script>
+  <script type="module" src="./join-form.js?v=3.9.4"></script>
 
   <!-- =========================================================================
        OPERATIONS SLIDEOUT DRAWER CONTROLLER
@@ -3787,6 +3806,7 @@ function onOpen() {
       const mobileDockMenuBtn = document.getElementById('mobileDockMenuBtn');
       const closeBtn = document.getElementById('drawerCloseBtn');
       const openAdminBtn = document.getElementById('drawerOpenAdminBtn');
+      const drawerSignOutBtn = document.getElementById('drawerSignOutBtn');
 
       function openDrawer() {
         if (drawer) {
@@ -3840,6 +3860,15 @@ function onOpen() {
           if (avatarBtn) avatarBtn.click();
         });
       }
+
+      if (drawerSignOutBtn) {
+        drawerSignOutBtn.addEventListener('click', () => {
+          closeDrawer();
+          if (typeof window._bdcfSignOut === 'function') window._bdcfSignOut();
+        });
+      }
+      // Let other controllers (updates / install) close the drawer cleanly
+      window._bdcfCloseDrawer = closeDrawer;
 
       // Live Reset Countdown for Drawer (12:00 AM PT)
       function calculateNextReset() {
@@ -3902,17 +3931,11 @@ function onOpen() {
         const countdownEl = document.getElementById('drawerCountdownTimer');
         if (countdownEl) countdownEl.textContent = calculateNextReset();
 
-        // Sync views and online stats
-        const totalViewsEl = document.getElementById('totalViewsDisplay');
-        const drawerViewsEl = document.getElementById('drawerTotalViews');
-        if (totalViewsEl && drawerViewsEl) {
-          drawerViewsEl.textContent = totalViewsEl.textContent || '—';
-        }
-
-        const onlineNowEl = document.getElementById('footerLiveCount') || document.getElementById('liveCountDisplay');
+        // Sync online count from header pill (drawer stats are also updated live by updateCounterDisplays)
+        const onlineNowEl = document.getElementById('liveCountDisplay');
         const drawerOnlineEl = document.getElementById('drawerOnlineNow');
-        if (onlineNowEl && drawerOnlineEl) {
-          drawerOnlineEl.textContent = onlineNowEl.textContent || '1';
+        if (onlineNowEl && drawerOnlineEl && onlineNowEl.textContent && onlineNowEl.textContent !== '—') {
+          drawerOnlineEl.textContent = onlineNowEl.textContent;
         }
       }
 
@@ -3928,7 +3951,7 @@ function onOpen() {
     (function () {
 
       'use strict';
-      const CURRENT_APP_VERSION = 'v3.9.3';
+      const CURRENT_APP_VERSION = 'v3.9.4';
 
 
 
@@ -3937,7 +3960,7 @@ function onOpen() {
 
       const updateModal = document.getElementById('updateAlertModal');
       const updateOverlay = document.getElementById('updateAlertOverlay');
-      const footerVersionBtn = document.getElementById('footerVersionBtn');
+      const drawerVersionBtn = document.getElementById('drawerVersionBtn');
       const headerVersionPill = document.getElementById('headerVersionPill');
       const closeUpdateBtn = document.getElementById('closeUpdateAlertBtn');
       const btnReloadUpdate = document.getElementById('btnReloadUpdate');
@@ -3967,7 +3990,12 @@ function onOpen() {
         window.location.reload(true);
       }
 
-      if (footerVersionBtn) footerVersionBtn.addEventListener('click', openUpdateAlert);
+      if (drawerVersionBtn) {
+        drawerVersionBtn.addEventListener('click', () => {
+          if (typeof window._bdcfCloseDrawer === 'function') window._bdcfCloseDrawer();
+          openUpdateAlert();
+        });
+      }
       if (headerVersionPill) {
         headerVersionPill.style.cursor = 'pointer';
         headerVersionPill.addEventListener('click', openUpdateAlert);
@@ -4038,7 +4066,7 @@ function onOpen() {
       const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
 
       const installBtn = document.getElementById('installAppBtn');
-      const footerInstallBtn = document.getElementById('footerInstallBtn');
+      const drawerInstallBtn = document.getElementById('drawerInstallBtn');
       const stickyDock = document.getElementById('pwaStickyBanner');
       const dockInstallBtn = document.getElementById('dockInstallBtn');
       const closeDockBtn = document.getElementById('closeDockBtn');
@@ -4106,18 +4134,18 @@ function onOpen() {
         deferredPrompt = e;
         if (!isStandalone) {
           if (installBtn) installBtn.style.display = 'inline-flex';
-          if (footerInstallBtn) footerInstallBtn.style.display = 'inline-flex';
+          if (drawerInstallBtn) drawerInstallBtn.style.display = 'inline-flex';
         }
       });
 
       // Show on-demand footer install button if not standalone (floating bottom bar removed in v3.8.15)
       if (!isStandalone) {
         if (installBtn) installBtn.style.display = 'inline-flex';
-        if (footerInstallBtn) footerInstallBtn.style.display = 'inline-flex';
+        if (drawerInstallBtn) drawerInstallBtn.style.display = 'inline-flex';
       } else {
         // In Standalone PWA Mode
         if (installBtn) installBtn.style.display = 'none';
-        if (footerInstallBtn) footerInstallBtn.style.display = 'none';
+        if (drawerInstallBtn) drawerInstallBtn.style.display = 'none';
       }
 
       // Universal install action handler
@@ -4128,7 +4156,7 @@ function onOpen() {
           deferredPrompt.userChoice.then((choiceResult) => {
             if (choiceResult.outcome === 'accepted') {
               if (installBtn) installBtn.style.display = 'none';
-              if (footerInstallBtn) footerInstallBtn.style.display = 'none';
+              if (drawerInstallBtn) drawerInstallBtn.style.display = 'none';
               hideStickyDock(true);
               closeInstallModal();
             }
@@ -4141,7 +4169,12 @@ function onOpen() {
 
       if (installBtn) installBtn.addEventListener('click', handleInstallClick);
       if (dockInstallBtn) dockInstallBtn.addEventListener('click', handleInstallClick);
-      if (footerInstallBtn) footerInstallBtn.addEventListener('click', handleInstallClick);
+      if (drawerInstallBtn) {
+        drawerInstallBtn.addEventListener('click', () => {
+          if (typeof window._bdcfCloseDrawer === 'function') window._bdcfCloseDrawer();
+          handleInstallClick();
+        });
+      }
       if (nativePromptBtn) {
         nativePromptBtn.addEventListener('click', () => {
           closeInstallModal();
@@ -4152,7 +4185,7 @@ function onOpen() {
       // Track successful installation
       window.addEventListener('appinstalled', () => {
         if (installBtn) installBtn.style.display = 'none';
-        if (footerInstallBtn) footerInstallBtn.style.display = 'none';
+        if (drawerInstallBtn) drawerInstallBtn.style.display = 'none';
         hideStickyDock(true);
         closeInstallModal();
         console.log('[BDCF PWA] App installed successfully');
@@ -4165,7 +4198,7 @@ function onOpen() {
   <script>
     (function () {
       'use strict';
-      const LOCAL_VER = '3.9.3';
+      const LOCAL_VER = '3.9.4';
       const GUARD_KEY = 'bdcf_auto_reload_ts';
       async function checkRemoteVersion() {
         try {

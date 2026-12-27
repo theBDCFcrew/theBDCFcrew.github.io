@@ -7,7 +7,7 @@
   'use strict';
 
   // ── Version & App Constants ──
-  const APP_VERSION = 'v3.9.3';
+  const APP_VERSION = 'v3.9.4';
 
   // ── Default State & Fallback Current Week Data (Dec 17 – 22, 2026) ──
   const DEFAULT_WEEK_DATA = {
@@ -376,7 +376,7 @@
       "task": "Visit the Gun Van and finish Win five Adversary Modes"
     }
   ],
-  "version": "v3.9.3"
+  "version": "v3.9.4"
 };
 
 
@@ -2303,7 +2303,7 @@ function setupThursdayGtaTrigger() {
 
   // ── Stale-Tab Auto-Reload Check (60s anti-loop guard) ──
   function initStaleTabAutoReload() {
-    const localVer = '3.9.3';
+    const localVer = '3.9.4';
     const guardKey = 'bdcf_auto_reload_ts';
     async function checkRemoteVersion() {
       try {

@@ -258,6 +258,7 @@ body.crew-portal-body {
   font-size: 12.5px;
   font-weight: 800;
   line-height: 1.2;
+  min-height: 32px;
   padding: 7px 16px;
   border-radius: var(--radius-full);
   cursor: pointer;
@@ -1771,10 +1772,11 @@ body.crew-portal-body {
   max-width: 1140px;
   margin: 0 auto;
   display: flex;
-  justify-content: space-between;
+  justify-content: center;
   align-items: center;
   flex-wrap: wrap;
-  gap: 16px;
+  gap: 8px;
+  text-align: center;
 }
 
 .footer-logo {
@@ -1788,24 +1790,6 @@ body.crew-portal-body {
   font-size: 11px;
   color: var(--text-sub);
   margin-top: 2px;
-}
-
-.footer-admin-btn {
-  background: transparent;
-  border: 1px solid var(--border-color);
-  color: var(--text-sub);
-  font-family: var(--font-tech);
-  font-size: 11px;
-  font-weight: 700;
-  padding: 4px 10px;
-  border-radius: var(--radius-full);
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.footer-admin-btn:hover {
-  color: var(--crew-purple-neon);
-  border-color: var(--border-purple);
 }
 
 /* ── Live Visitor Counter Pill (header) ── */
@@ -1844,43 +1828,6 @@ body.crew-portal-body {
   font-size: 10px;
   color: rgba(192, 132, 252, 0.6);
   font-weight: 600;
-}
-
-/* ── Footer Stats Strip ── */
-.footer-stats {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  background: rgba(147, 51, 234, 0.06);
-  border: 1px solid rgba(147, 51, 234, 0.2);
-  border-radius: var(--radius-full);
-  padding: 6px 16px;
-}
-
-.footer-stat-item {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-family: var(--font-tech);
-  font-size: 12px;
-  font-weight: 700;
-  color: #c084fc;
-}
-
-.footer-stat-icon {
-  font-size: 13px;
-}
-
-.footer-stat-label {
-  font-size: 10px;
-  color: rgba(192, 132, 252, 0.55);
-  font-weight: 600;
-}
-
-.footer-stat-divider {
-  width: 1px;
-  height: 16px;
-  background: rgba(147, 51, 234, 0.3);
 }
 
 /* =========================================================================
@@ -3429,6 +3376,122 @@ body.crew-portal-body {
   gap: 8px;
 }
 
+/* v3.9.4: Menu drawer action buttons + Crew Account & Sign Out card */
+.drawer-action-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 14px;
+  background: rgba(168, 85, 247, 0.12);
+  border: 1px solid rgba(168, 85, 247, 0.4);
+  border-radius: var(--radius-sm);
+  color: #e9d5ff;
+  font-family: var(--font-tech);
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.drawer-action-btn:hover {
+  background: rgba(168, 85, 247, 0.28);
+  color: #fff;
+}
+
+.drawer-action-btn[style*="display: none"],
+.drawer-action-btn[style*="display:none"] {
+  display: none !important;
+}
+
+.drawer-account-card {
+  border-color: rgba(6, 182, 212, 0.4);
+  background: linear-gradient(135deg, rgba(6, 182, 212, 0.08), rgba(147, 51, 234, 0.1));
+}
+
+.drawer-account-card[hidden] {
+  display: none !important;
+}
+
+.drawer-account-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.drawer-role-badge {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-tech);
+  font-size: 11px;
+  font-weight: 800;
+  padding: 3px 10px;
+  border-radius: 9999px;
+  border: 1px solid rgba(6, 182, 212, 0.45);
+  background: rgba(6, 182, 212, 0.14);
+  color: #67e8f9;
+}
+
+.drawer-role-commander {
+  color: #fde68a;
+  border-color: rgba(251, 191, 36, 0.5);
+  background: rgba(251, 191, 36, 0.14);
+}
+
+.drawer-role-officer {
+  color: #e9d5ff;
+  border-color: rgba(192, 132, 252, 0.5);
+  background: rgba(168, 85, 247, 0.16);
+}
+
+.drawer-demo-pill {
+  font-family: var(--font-tech);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  color: #fbbf24;
+  background: rgba(245, 158, 11, 0.15);
+  border: 1px solid rgba(245, 158, 11, 0.4);
+  padding: 3px 8px;
+  border-radius: 9999px;
+}
+
+.drawer-demo-pill[hidden],
+.drawer-account-email[hidden] {
+  display: none !important;
+}
+
+.drawer-account-name {
+  font-family: var(--font-header);
+  font-size: 15px;
+  font-weight: 800;
+  color: #fff;
+  overflow-wrap: anywhere;
+}
+
+.drawer-account-email {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  margin-top: 2px;
+  overflow-wrap: anywhere;
+}
+
+.drawer-signout-btn {
+  margin-top: 12px;
+  color: #fecaca;
+  background: rgba(239, 68, 68, 0.12);
+  border-color: rgba(239, 68, 68, 0.45);
+}
+
+.drawer-signout-btn:hover {
+  background: rgba(239, 68, 68, 0.3);
+  color: #fff;
+}
+
 .drawer-footer {
   padding: 14px 20px;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
@@ -4076,8 +4139,6 @@ body.crew-portal-body {
 
   .channel-link-badge,
   .btn-manage-playlist,
-  .footer-install-btn,
-  .footer-admin-btn,
   .btn-sm.btn-accent,
   .btn-sm.btn-danger,
   .mini-delete-btn {
@@ -4113,12 +4174,6 @@ body.crew-portal-body {
   .join-cta-banner {
     padding: 16px 12px;
     border-radius: 12px;
-  }
-
-  .footer-stats {
-    flex-direction: column;
-    align-items: center;
-    gap: 6px;
   }
 }
 
@@ -4519,24 +4574,6 @@ body.crew-portal-body {
   background: var(--crew-purple-light);
   transform: translateY(-1px);
   box-shadow: 0 0 20px rgba(168, 85, 247, 0.6);
-}
-
-.footer-install-btn {
-  background: rgba(168, 85, 247, 0.15);
-  border: 1px solid var(--border-purple);
-  color: var(--crew-purple-neon);
-  font-family: var(--font-tech);
-  font-size: 11px;
-  font-weight: 800;
-  padding: 6px 14px;
-  border-radius: var(--radius-full);
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.footer-install-btn:hover {
-  background: var(--crew-purple-light);
-  color: #fff;
 }
 
 /* Install Modal Container */

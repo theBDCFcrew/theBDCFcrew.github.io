@@ -99,7 +99,7 @@ function createDemoFixtures() {
         motivation: 'Active daily grinder looking for an organized adult crew for Cayo/Casino heists and clean cargo sales.',
         submittedAt: '2026-12-24T19:20:00Z',
         status: 'pending',
-        source: 'web-portal-v3.9.3'
+        source: 'web-portal-v3.9.4'
       },
       {
         id: 'app_002',
@@ -119,7 +119,7 @@ function createDemoFixtures() {
         motivation: 'Experienced Raiju/Hydra escort pilot ready to protect crew sell lobbies and run organized heist rotations.',
         submittedAt: '2026-12-26T02:10:00Z',
         status: 'pending',
-        source: 'web-portal-v3.9.3'
+        source: 'web-portal-v3.9.4'
       }
     ],
     crewRoster: [
@@ -218,13 +218,6 @@ function getTodayYmd() {
   const m = String(d.getMonth() + 1).padStart(2, '0');
   const day = String(d.getDate()).padStart(2, '0');
   return `${y}-${m}-${day}`;
-}
-
-function getCompactRolePrefix(role) {
-  const r = String(role || 'Crew').toLowerCase();
-  if (r === 'commander') return '👑 Commander';
-  if (r === 'officer') return '⭐ Officer';
-  return '🎮 Crew';
 }
 
 function calcTenure(isoDateStr) {
@@ -1306,7 +1299,6 @@ function renderModalsHtml() {
 
 // ── Authorized Dashboard Shell Renderer (View Slot only; Modals live in #crewHqModalsSlot) ──
 function renderDashboardViewHtml() {
-  const userLabel = state.auth.user?.displayName || state.auth.user?.email || 'BDCF Crew';
   const isAdmin = state.auth.isAdmin;
   const sub = state.activeSubTab;
 
@@ -1326,35 +1318,9 @@ function renderDashboardViewHtml() {
   else activePaneHtml = renderRosterPane();
 
   const totalPendingCount = state.pendingLogs.length + (isAdmin ? state.crewApplications.length : 0);
-  const compactUserName = state.auth.user?.displayName
-    || (state.auth.user?.email ? state.auth.user.email.split('@')[0] : getDefaultLoggerName());
-  const rolePrefix = getCompactRolePrefix(state.auth.role);
 
+  // v3.9.4: Identity bar + Sign Out moved into the Menu drawer (#drawerAccountCard) — sub-tabs sit at the very top.
   return `
-    <!-- Top Identity Bar (Desktop: full emblem + subtext; Mobile <= 768px: slim 1-line strip <= 38px) -->
-    <div class="hq-topbar">
-      <div class="hq-topbar-left">
-        <div class="hq-topbar-emblem" aria-hidden="true">🛡️</div>
-        <div class="hq-topbar-title-wrap">
-          <div class="hq-topbar-title">
-            <span>BDCF CREW HQ</span>
-            ${renderRolePillHtml(state.auth.role)}
-            ${state.demoMode ? '<span class="hq-demo-pill">LOCAL DEMO</span>' : ''}
-          </div>
-          <div class="hq-topbar-sub">Signed in as ${esc(userLabel)}${state.auth.user?.email && state.auth.user?.displayName ? ` (${esc(state.auth.user.email)})` : ''}</div>
-        </div>
-        <div class="hq-mobile-auth-strip">
-          <span class="hq-mobile-auth-role">${esc(rolePrefix)}</span>
-          <span class="hq-mobile-auth-dot" aria-hidden="true">·</span>
-          <span class="hq-mobile-auth-name">${esc(compactUserName)}</span>
-          ${state.demoMode ? '<span class="hq-demo-pill hq-demo-pill-sm">DEMO</span>' : ''}
-        </div>
-      </div>
-      <div class="hq-topbar-right">
-        <button type="button" id="crewHqSignOutBtn" class="hq-btn hq-btn-secondary hq-btn-xs hq-signout-btn" data-action="sign-out"><span class="hq-label-desktop">🚪 Sign Out</span><span class="hq-label-mobile">Sign Out</span></button>
-      </div>
-    </div>
-
     <!-- Sub-Tabs Bar + Contextual Actions (Mobile <= 768px: 1-row 3-column segmented control ~38px) -->
     <div class="hq-subtabs-bar">
       <div class="hq-subtabs-group" role="tablist" aria-label="Crew HQ Sections">
@@ -1383,7 +1349,17 @@ function renderDashboardViewHtml() {
 }
 
 // ── Main Render Entry (Preserves Open Modals & Search Caret Across Live Snapshot Updates) ──
+// v3.9.4: Keep the Menu drawer Account & Sign Out card in sync with Crew HQ auth/demo state
+function syncDrawerAccount() {
+  if (typeof window._bdcfSyncDrawerAccount !== 'function') return;
+  const fb = window._bdcfFirebase;
+  const realUser = Boolean(fb && fb.auth && fb.auth.currentUser);
+  const demo = Boolean(state.auth.isCrew && getDemoAuthParam() && (state.demoMode || !realUser));
+  window._bdcfSyncDrawerAccount(state.auth, { demo });
+}
+
 function renderCurrentView(rebuildModals = false) {
+  syncDrawerAccount();
   const root = document.getElementById('crewHqRoot');
   if (!root) return;
 
@@ -2280,7 +2256,7 @@ function initCrewHq() {
       contributions,
       motivation: String(data.motivation || ''),
       status: 'pending',
-      source: String(data.source || 'web-portal-v3.9.3'),
+      source: String(data.source || 'web-portal-v3.9.4'),
       submittedAt: new Date().toISOString()
     });
     renderCurrentView();

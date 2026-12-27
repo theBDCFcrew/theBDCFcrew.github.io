@@ -1,5 +1,14 @@
 # 🌴 Los Santos Weekly — Changelog
 
+## [3.9.4] - 2026-12-27
+- Moved Sign Out into the Crew Menu.
+- Added account card with role badge in Menu.
+- Moved Updates, Install and Admin buttons into Menu.
+- Moved Total Views and Online Now into Menu.
+- Removed Crew HQ top bar; tabs sit on top.
+- Slimmed footer down to brand and trademark line.
+- Updated service worker cache and auto-reload to v3.9.4.
+
 ## [3.9.3] - 2026-12-27
 - Fixed broken media query collapsing Weekly card grids.
 - Fixed Gun Van weapon name hyphen truncation bug.
