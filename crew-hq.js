@@ -99,7 +99,7 @@ function createDemoFixtures() {
         motivation: 'Active daily grinder looking for an organized adult crew for Cayo/Casino heists and clean cargo sales.',
         submittedAt: '2026-12-24T19:20:00Z',
         status: 'pending',
-        source: 'web-portal-v3.9.4'
+        source: 'web-portal-v3.9.5'
       },
       {
         id: 'app_002',
@@ -119,7 +119,7 @@ function createDemoFixtures() {
         motivation: 'Experienced Raiju/Hydra escort pilot ready to protect crew sell lobbies and run organized heist rotations.',
         submittedAt: '2026-12-26T02:10:00Z',
         status: 'pending',
-        source: 'web-portal-v3.9.4'
+        source: 'web-portal-v3.9.5'
       }
     ],
     crewRoster: [
@@ -1319,7 +1319,7 @@ function renderDashboardViewHtml() {
 
   const totalPendingCount = state.pendingLogs.length + (isAdmin ? state.crewApplications.length : 0);
 
-  // v3.9.4: Identity bar + Sign Out moved into the Menu drawer (#drawerAccountCard) — sub-tabs sit at the very top.
+  // v3.9.5: Identity bar + Sign Out moved into the Menu drawer (#drawerAccountCard) — sub-tabs sit at the very top.
   return `
     <!-- Sub-Tabs Bar + Contextual Actions (Mobile <= 768px: 1-row 3-column segmented control ~38px) -->
     <div class="hq-subtabs-bar">
@@ -1349,7 +1349,7 @@ function renderDashboardViewHtml() {
 }
 
 // ── Main Render Entry (Preserves Open Modals & Search Caret Across Live Snapshot Updates) ──
-// v3.9.4: Keep the Menu drawer Account & Sign Out card in sync with Crew HQ auth/demo state
+// v3.9.5: Keep the Menu drawer Account & Sign Out card in sync with Crew HQ auth/demo state
 function syncDrawerAccount() {
   if (typeof window._bdcfSyncDrawerAccount !== 'function') return;
   const fb = window._bdcfFirebase;
@@ -2256,7 +2256,7 @@ function initCrewHq() {
       contributions,
       motivation: String(data.motivation || ''),
       status: 'pending',
-      source: String(data.source || 'web-portal-v3.9.4'),
+      source: String(data.source || 'web-portal-v3.9.5'),
       submittedAt: new Date().toISOString()
     });
     renderCurrentView();

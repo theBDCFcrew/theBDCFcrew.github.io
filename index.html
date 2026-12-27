@@ -35,9 +35,9 @@
   <link rel="icon" type="image/svg+xml" href="./icon-192.svg" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
 
-  <link rel="stylesheet" href="style.css?v=3.9.4" />
-  <link rel="stylesheet" href="crew-hq.css?v=3.9.4" />
-  <link rel="stylesheet" href="join-form.css?v=3.9.4" />
+  <link rel="stylesheet" href="style.css?v=3.9.5" />
+  <link rel="stylesheet" href="crew-hq.css?v=3.9.5" />
+  <link rel="stylesheet" href="join-form.css?v=3.9.5" />
 </head>
 
 <body class="crew-portal-body">
@@ -275,17 +275,7 @@
 
   </main>
 
-  <!-- FOOTER -->
-  <footer class="portal-footer">
-    <div class="footer-inner">
-      <div class="footer-brand">
-        <span class="footer-logo">[BDCF] THE BDCF CREW</span>
-        <p class="footer-copy">Official GTA Online Crew Hub. All GTA trademarks belong to Rockstar Games / Take-Two Interactive.</p>
-      </div>
-
-      <!-- v3.9.4: Stats, Install, Updates & Admin tools live in the Menu drawer (#sideoutDrawer) -->
-    </div>
-  </footer>
+  <!-- v3.9.5: Page footer removed; brand, trademark & tools live in #sideoutDrawer -->
 
   <!-- UNIFIED 5-TAB GLASSMORPHIC MOBILE BOTTOM DOCK (<= 768px) -->
   <nav class="bdcf-mobile-dock" aria-label="Mobile Navigation">
@@ -313,7 +303,7 @@
   </nav>
 
   <!-- =========================================================================
-       POPUP MODAL WINDOW: CREW UPDATE ALERT (v3.9.4)
+       POPUP MODAL WINDOW: CREW UPDATE ALERT (v3.9.5)
        ========================================================================= -->
   <div id="updateAlertOverlay" class="update-alert-overlay" style="display: none;"></div>
   <div id="updateAlertModal" class="update-alert-modal-container" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="updateAlertTitle">
@@ -323,7 +313,7 @@
         <div>
           <div class="update-headline-row">
             <h3 id="updateAlertTitle">NEW CREW UPDATE</h3>
-            <span class="update-version-tag">v3.9.4</span>
+            <span class="update-version-tag">v3.9.5</span>
           </div>
           <p class="update-subheadline">Sign Out &amp; Tools Now Live in the Crew Menu</p>
         </div>
@@ -335,7 +325,7 @@
     <div class="update-alert-body">
       <div class="update-featured-banner">
         <span class="update-badge-pill">🔥 WHAT'S NEW</span>
-        <p>Welcome to <strong>v3.9.4</strong> — Sign Out, stats, updates and install now live in the Menu, freeing the top of Crew HQ.</p>
+        <p>Welcome to <strong>v3.9.5</strong> — Sign Out, stats, updates and install now live in the Menu, freeing the top of Crew HQ.</p>
       </div>
 
       <div class="update-features-list">
@@ -367,7 +357,7 @@
           <span class="feature-icon">🌴</span>
           <div class="feature-text">
             <strong>Synced Active Weekly Defaults</strong>
-            <p>Updated Command Center weekly tunables and PWA offline cache to v3.9.4 for instant fresh sync across all devices.</p>
+            <p>Updated Command Center weekly tunables and PWA offline cache to v3.9.5 for instant fresh sync across all devices.</p>
           </div>
         </div>
       </div>
@@ -403,7 +393,7 @@
     </div>
 
     <div class="drawer-body">
-      <!-- Crew Account & Sign Out Card (v3.9.4; hidden when signed out) -->
+      <!-- Crew Account & Sign Out Card (v3.9.5; hidden when signed out) -->
       <div id="drawerAccountCard" class="drawer-card drawer-account-card" hidden>
         <div class="drawer-card-label">🛡️ CREW ACCOUNT</div>
         <div class="drawer-account-row">
@@ -449,13 +439,14 @@
         <button type="button" id="drawerOpenAdminBtn" class="btn btn-cmd-purple btn-sm full-width drawer-action-btn">
           ⚙️ Admin &amp; Settings Hub
         </button>
-        <button type="button" id="drawerVersionBtn" class="drawer-action-btn" title="View Crew Updates & Changelog">⚡ v3.9.4 Updates</button>
+        <button type="button" id="drawerVersionBtn" class="drawer-action-btn" title="View Crew Updates & Changelog">⚡ v3.9.5 Updates</button>
         <button type="button" id="drawerInstallBtn" class="drawer-action-btn drawer-install-btn" style="display:none;">📲 Install Web App</button>
       </div>
     </div>
 
     <div class="drawer-footer">
-      <span class="drawer-footer-text">The BDCF Crew Headquarters • v3.9.4</span>
+      <span class="drawer-footer-text">[BDCF] THE BDCF CREW • v3.9.5</span>
+      <span class="drawer-footer-legal">Official GTA Online Crew Hub. GTA trademarks belong to Rockstar Games / Take-Two Interactive.</span>
     </div>
   </aside>
 
@@ -530,7 +521,7 @@
           </div>
           <div class="cmd-status-row">
             <span class="cmd-status-key">Version</span>
-            <span class="cmd-status-val">v3.9.4</span>
+            <span class="cmd-status-val">v3.9.5</span>
           </div>
           <div class="cmd-status-row">
             <span class="cmd-status-key">Hosting</span>
@@ -2473,7 +2464,7 @@ function onOpen() {
       return state;
     }
 
-    // ── v3.9.4: Menu drawer Crew Account & Sign Out card (visible for Commander / Officer / Crew, incl. ?demoAuth) ──
+    // ── v3.9.5: Menu drawer Crew Account & Sign Out card (visible for Commander / Officer / Crew, incl. ?demoAuth) ──
     function syncDrawerAccountCard(authState, opts = {}) {
       const card = document.getElementById('drawerAccountCard');
       if (!card) return;
@@ -3262,7 +3253,7 @@ function onOpen() {
       "task": "Visit the Gun Van and finish Win five Adversary Modes"
     }
   ],
-  "version": "v3.9.4"
+  "version": "v3.9.5"
 };
 
 
@@ -3790,9 +3781,9 @@ function onOpen() {
   </script>
 
   <!-- CREW HQ PROTECTED DASHBOARD MODULE -->
-  <script type="module" src="./crew-hq.js?v=3.9.4"></script>
+  <script type="module" src="./crew-hq.js?v=3.9.5"></script>
   <!-- BUILT-IN BDCF JOIN APPLICATION FORM -->
-  <script type="module" src="./join-form.js?v=3.9.4"></script>
+  <script type="module" src="./join-form.js?v=3.9.5"></script>
 
   <!-- =========================================================================
        OPERATIONS SLIDEOUT DRAWER CONTROLLER
@@ -3951,7 +3942,7 @@ function onOpen() {
     (function () {
 
       'use strict';
-      const CURRENT_APP_VERSION = 'v3.9.4';
+      const CURRENT_APP_VERSION = 'v3.9.5';
 
 
 
@@ -4198,7 +4189,7 @@ function onOpen() {
   <script>
     (function () {
       'use strict';
-      const LOCAL_VER = '3.9.4';
+      const LOCAL_VER = '3.9.5';
       const GUARD_KEY = 'bdcf_auto_reload_ts';
       async function checkRemoteVersion() {
         try {

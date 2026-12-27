@@ -3493,10 +3493,19 @@ body.crew-portal-body {
 }
 
 .drawer-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
   padding: 14px 20px;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
   background: rgba(0, 0, 0, 0.3);
   text-align: center;
+}
+
+.drawer-footer-legal {
+  font-size: 10px;
+  line-height: 1.35;
+  color: rgba(148, 163, 184, 0.72);
 }
 
 .drawer-footer-text {

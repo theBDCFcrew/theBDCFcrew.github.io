@@ -1,5 +1,11 @@
 # 🌴 Los Santos Weekly — Changelog
 
+## [3.9.5] - 2026-12-27
+- Removed bottom page footer across Portal and Weekly pages.
+- Moved brand and Rockstar trademark notice into Menu drawer.
+- Kept mobile dock clearance so last cards stay visible.
+- Bumped service worker and cache-busters to v3.9.5.
+
 ## [3.9.4] - 2026-12-27
 - Moved Sign Out into the Crew Menu.
 - Added account card with role badge in Menu.
