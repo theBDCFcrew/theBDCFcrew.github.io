@@ -11,23 +11,23 @@
 
   // ── Default State & Fallback Current Week Data (Dec 17 – 22, 2026) ──
   const DEFAULT_WEEK_DATA = {
-  "title": "Weekly Bonuses and Discounts - December 17th to December 22nd",
+  "title": "Weekly Bonuses and Discounts - December 30th to January 6th",
   "eventTitle": "3X Snowball Deathmatches, 2X Holiday Adversary Modes: Entourage & Beast vs. Slasher & Community Series, 5X Pizza Deliveries",
-  "eventDesc": "Earn 3X on Snowball Deathmatches, 2X on Holiday Adversary Modes: Entourage (Festive Remix) & Beast vs. Slasher and Community Series and Cocaine Sell Missions and Street Dealers and FIB Priority File: The Fine Art File, 5X on Pizza Deliveries, plus spin for the Nagasaki Shinobi ($2,480,500) and win the Übermacht SC1 ($950,000)!",
-  "dateRange": "Dec 17 – 22, 2026",
+  "eventDesc": "Earn 3X on Snowball Deathmatches, 2X on Holiday Adversary Modes: Entourage (Festive Remix) & Beast vs. Slasher and Community Series and Cocaine Sell Missions and Street Dealers and FIB Priority File: The Project Breakaway File, 5X on Pizza Deliveries, plus spin for the Nagasaki Shinobi ($2,480,500) and win the Übermacht SC1 ($950,000)!",
+  "dateRange": "Dec 30 – Jan 6, 2027",
   "podiumVehicle": "Nagasaki Shinobi",
   "prizeRide": {
     "vehicle": "Übermacht SC1",
     "condition": "Place Top 4 in a LS Car Meet Series Race for 3 days in a row"
   },
   "weeklyChallenge": {
-    "task": "Win five Adversary Modes",
+    "task": "Complete 10 Pizza Deliveries",
     "reward": "GTA$200,000"
   },
   "timeTrials": {
-    "regular": "Elysian Island",
-    "hsw": "North Chumash",
-    "premiumRace": "Crossing Paths"
+    "regular": "Stab City",
+    "hsw": "Del Perro Beach",
+    "premiumRace": "A Sign of Things to Come"
   },
   "hswTestRide": "Penaud La Coureuse",
   "testRides": [
@@ -37,29 +37,29 @@
   ],
   "salvageRobberies": [
     {
-      "robbery": "The Cargo Ship Robbery",
-      "target": "Överflöd Autarch (claimable, LS Pounders plate)",
-      "value": "~$350,000 – $400,000",
+      "robbery": "The Gangbanger Robbery",
+      "target": "Pfister Comet Safari",
+      "value": "~$300,000 – $400,000",
       "claimable": true
     },
     {
-      "robbery": "The McTony Robbery",
-      "target": "Benefactor Stirling GT",
-      "value": "~$325,000 – $375,000",
+      "robbery": "The Cargo Ship",
+      "target": "Annis ZR350",
+      "value": "~$350,000 – $400,000",
       "claimable": false
     },
     {
-      "robbery": "The Podium Robbery",
-      "target": "Pegassi Torero",
-      "value": "~$300,000 – $390,000",
+      "robbery": "The McTony Robbery",
+      "target": "Pegassi Zorrusso",
+      "value": "~$325,000 – $375,000",
       "claimable": false
     }
   ],
-  "fibPriorityFile": "The Fine Art File (2X GTA$ & RP)",
+  "fibPriorityFile": "The Project Breakaway File (2X GTA$ & RP)",
   "kortzTargets": [
-    "Teckels",
-    "Gone To Seed",
-    "Chat on Fruit"
+    "What Are Melons?",
+    "Breathless",
+    "Twindifference"
   ],
   "luxuryAutos": [
     "Annis Hardy",
@@ -104,7 +104,7 @@
         "Community Series",
         "Cocaine Sell Missions",
         "Street Dealers",
-        "FIB Priority File: The Fine Art File"
+        "FIB Priority File: The Project Breakaway File"
       ]
     },
     {
@@ -357,7 +357,7 @@
     },
     {
       "day": "Saturday",
-      "task": "Beat the Elysian Island Time Trial or a Salvage Yard Robbery"
+      "task": "Beat the Stab City Time Trial or a Salvage Yard Robbery"
     },
     {
       "day": "Sunday",
@@ -373,7 +373,7 @@
     },
     {
       "day": "Wednesday",
-      "task": "Visit the Gun Van and finish Win five Adversary Modes"
+      "task": "Visit the Gun Van and finish Complete 10 Pizza Deliveries"
     }
   ],
   "version": "v3.9.5"
