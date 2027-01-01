@@ -1,5 +1,12 @@
 # 🌴 Los Santos Weekly — Changelog
 
+## [3.9.6] - 2026-12-31
+- Fixed cross-year date parsing for New Year updates.
+- Added 3-day grace window for holiday weekly resets.
+- Updated weekly data to Dec 30 – Jan 6, 2027.
+- Auto-syncs Menu drawer and Admin date badges automatically.
+- Bumped service worker and cache-busters to v3.9.6.
+
 ## [3.9.5] - 2026-12-27
 - Removed bottom page footer across Portal and Weekly pages.
 - Moved brand and Rockstar trademark notice into Menu drawer.

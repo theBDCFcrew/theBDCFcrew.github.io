@@ -7,27 +7,27 @@
   'use strict';
 
   // ── Version & App Constants ──
-  const APP_VERSION = 'v3.9.5';
+  const APP_VERSION = 'v3.9.6';
 
-  // ── Default State & Fallback Current Week Data (Dec 17 – 22, 2026) ──
+  // ── Default State & Fallback Current Week Data (Dec 30 – Jan 6, 2027) ──
   const DEFAULT_WEEK_DATA = {
-  "title": "Weekly Bonuses and Discounts - December 17th to December 22nd",
+  "title": "Weekly Bonuses and Discounts - December 30th to January 6th",
   "eventTitle": "3X Snowball Deathmatches, 2X Holiday Adversary Modes: Entourage & Beast vs. Slasher & Community Series, 5X Pizza Deliveries",
-  "eventDesc": "Earn 3X on Snowball Deathmatches, 2X on Holiday Adversary Modes: Entourage (Festive Remix) & Beast vs. Slasher and Community Series and Cocaine Sell Missions and Street Dealers and FIB Priority File: The Fine Art File, 5X on Pizza Deliveries, plus spin for the Nagasaki Shinobi ($2,480,500) and win the Übermacht SC1 ($950,000)!",
-  "dateRange": "Dec 17 – 22, 2026",
+  "eventDesc": "Earn 3X on Snowball Deathmatches, 2X on Holiday Adversary Modes: Entourage (Festive Remix) & Beast vs. Slasher and Community Series and Cocaine Sell Missions and Street Dealers and FIB Priority File: The Project Breakaway File, 5X on Pizza Deliveries, plus spin for the Nagasaki Shinobi ($2,480,500) and win the Übermacht SC1 ($950,000)!",
+  "dateRange": "Dec 30 – Jan 6, 2027",
   "podiumVehicle": "Nagasaki Shinobi",
   "prizeRide": {
     "vehicle": "Übermacht SC1",
     "condition": "Place Top 4 in a LS Car Meet Series Race for 3 days in a row"
   },
   "weeklyChallenge": {
-    "task": "Win five Adversary Modes",
+    "task": "Complete 10 Pizza Deliveries",
     "reward": "GTA$200,000"
   },
   "timeTrials": {
-    "regular": "Elysian Island",
-    "hsw": "North Chumash",
-    "premiumRace": "Crossing Paths"
+    "regular": "Stab City",
+    "hsw": "Del Perro Beach",
+    "premiumRace": "A Sign of Things to Come"
   },
   "hswTestRide": "Penaud La Coureuse",
   "testRides": [
@@ -37,29 +37,29 @@
   ],
   "salvageRobberies": [
     {
-      "robbery": "The Cargo Ship Robbery",
-      "target": "Överflöd Autarch (claimable, LS Pounders plate)",
-      "value": "~$350,000 – $400,000",
+      "robbery": "The Gangbanger Robbery",
+      "target": "Pfister Comet Safari",
+      "value": "~$300,000 – $400,000",
       "claimable": true
     },
     {
-      "robbery": "The McTony Robbery",
-      "target": "Benefactor Stirling GT",
-      "value": "~$325,000 – $375,000",
+      "robbery": "The Cargo Ship",
+      "target": "Annis ZR350",
+      "value": "~$350,000 – $400,000",
       "claimable": false
     },
     {
-      "robbery": "The Podium Robbery",
-      "target": "Pegassi Torero",
-      "value": "~$300,000 – $390,000",
+      "robbery": "The McTony Robbery",
+      "target": "Pegassi Zorrusso",
+      "value": "~$325,000 – $375,000",
       "claimable": false
     }
   ],
-  "fibPriorityFile": "The Fine Art File (2X GTA$ & RP)",
+  "fibPriorityFile": "The Project Breakaway File (2X GTA$ & RP)",
   "kortzTargets": [
-    "Teckels",
-    "Gone To Seed",
-    "Chat on Fruit"
+    "What Are Melons?",
+    "Breathless",
+    "Twindifference"
   ],
   "luxuryAutos": [
     "Annis Hardy",
@@ -104,7 +104,7 @@
         "Community Series",
         "Cocaine Sell Missions",
         "Street Dealers",
-        "FIB Priority File: The Fine Art File"
+        "FIB Priority File: The Project Breakaway File"
       ]
     },
     {
@@ -357,7 +357,7 @@
     },
     {
       "day": "Saturday",
-      "task": "Beat the Elysian Island Time Trial or a Salvage Yard Robbery"
+      "task": "Beat the Stab City Time Trial or a Salvage Yard Robbery"
     },
     {
       "day": "Sunday",
@@ -373,10 +373,10 @@
     },
     {
       "day": "Wednesday",
-      "task": "Visit the Gun Van and finish Win five Adversary Modes"
+      "task": "Visit the Gun Van and finish Complete 10 Pizza Deliveries"
     }
   ],
-  "version": "v3.9.5"
+  "version": "v3.9.6"
 };
 
 
@@ -397,7 +397,7 @@
     appId:             "1:798269256571:web:4077fad17160ee72ec03de"
   };
 
-  // Helper: Parse chronological week start timestamp from dateRange/week_title
+  // Helper: Parse chronological week start timestamp from dateRange/week_title (cross-year safe)
   function getWeekStartTimestamp(dataOrStr) {
     const str = typeof dataOrStr === 'string'
       ? dataOrStr
@@ -407,13 +407,37 @@
       jan: 0, feb: 1, mar: 2, apr: 3, may: 4, jun: 5,
       jul: 6, aug: 7, sep: 8, oct: 9, nov: 10, dec: 11
     };
-    const m = String(str).match(/\b(Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\s+(\d{1,2})/i);
+    const s = String(str);
+    const nowMs = Date.now();
+    const nowYear = new Date(nowMs).getUTCFullYear();
+    const closestYear = (mIdx, d) => {
+      let bestY = nowYear;
+      let bestDist = Infinity;
+      for (const y of [nowYear - 1, nowYear, nowYear + 1]) {
+        const dist = Math.abs(Date.UTC(y, mIdx, d) - nowMs);
+        if (dist < bestDist) {
+          bestDist = dist;
+          bestY = y;
+        }
+      }
+      return bestY;
+    };
+    const span = s.match(/\b(Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\s+(\d{1,2})(?:st|nd|rd|th)?\s*(?:to|through|thru|–|—|-)\s*(?:(Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\s+)?(\d{1,2})(?:st|nd|rd|th)?(?:,?\s*(20\d{2}))?/i);
+    if (span) {
+      const m1Idx = months[span[1].slice(0, 3).toLowerCase()];
+      const d1 = parseInt(span[2], 10);
+      const m2Idx = span[3] ? (months[span[3].slice(0, 3).toLowerCase()] ?? m1Idx) : m1Idx;
+      const trailingYear = span[5] ? parseInt(span[5], 10) : null;
+      const startYear = m2Idx < m1Idx
+        ? (trailingYear !== null ? trailingYear - 1 : closestYear(m1Idx, d1))
+        : (trailingYear !== null ? trailingYear : closestYear(m1Idx, d1));
+      return Date.UTC(startYear, m1Idx, d1);
+    }
+    const m = s.match(/\b(Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\s+(\d{1,2})/i);
     if (!m) return 0;
     const monIdx = months[m[1].slice(0, 3).toLowerCase()];
     const day = parseInt(m[2], 10);
-    const yearMatch = String(str).match(/\b(202\d)\b/);
-    const year = yearMatch ? parseInt(yearMatch[1], 10) : new Date().getFullYear();
-    return Date.UTC(year, monIdx, day);
+    return Date.UTC(closestYear(monIdx, day), monIdx, day);
   }
 
   // Helper: Normalize both Central Command & Web schemas into unified frontend schema
@@ -625,7 +649,7 @@
     }
 
     const expectedThuTs = getExpectedActiveThursdayTimestamp();
-    return Boolean(getWeekStartTimestamp(currentData) >= expectedThuTs && currentData?.podiumVehicle && currentData.podiumVehicle !== 'TBD');
+    return Boolean(getWeekStartTimestamp(currentData) >= expectedThuTs - 3 * 86400000 && currentData?.podiumVehicle && currentData.podiumVehicle !== 'TBD');
   }
 
   function updateLiveIndicator(isLive, dateRange) {
@@ -2128,7 +2152,7 @@ function setupThursdayGtaTrigger() {
 
   // ── Stale-Tab Auto-Reload Check (60s anti-loop guard) ──
   function initStaleTabAutoReload() {
-    const localVer = '3.9.5';
+    const localVer = '3.9.6';
     const guardKey = 'bdcf_auto_reload_ts';
     async function checkRemoteVersion() {
       try {

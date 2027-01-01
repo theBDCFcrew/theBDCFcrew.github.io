@@ -35,9 +35,9 @@
   <link rel="icon" type="image/svg+xml" href="./icon-192.svg" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
 
-  <link rel="stylesheet" href="style.css?v=3.9.5" />
-  <link rel="stylesheet" href="crew-hq.css?v=3.9.5" />
-  <link rel="stylesheet" href="join-form.css?v=3.9.5" />
+  <link rel="stylesheet" href="style.css?v=3.9.6" />
+  <link rel="stylesheet" href="crew-hq.css?v=3.9.6" />
+  <link rel="stylesheet" href="join-form.css?v=3.9.6" />
 </head>
 
 <body class="crew-portal-body">
@@ -303,7 +303,7 @@
   </nav>
 
   <!-- =========================================================================
-       POPUP MODAL WINDOW: CREW UPDATE ALERT (v3.9.5)
+       POPUP MODAL WINDOW: CREW UPDATE ALERT (v3.9.6)
        ========================================================================= -->
   <div id="updateAlertOverlay" class="update-alert-overlay" style="display: none;"></div>
   <div id="updateAlertModal" class="update-alert-modal-container" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="updateAlertTitle">
@@ -313,9 +313,9 @@
         <div>
           <div class="update-headline-row">
             <h3 id="updateAlertTitle">NEW CREW UPDATE</h3>
-            <span class="update-version-tag">v3.9.5</span>
+            <span class="update-version-tag">v3.9.6</span>
           </div>
-          <p class="update-subheadline">Sign Out &amp; Tools Now Live in the Crew Menu</p>
+          <p class="update-subheadline">New Year 2027 Weekly Sync &amp; Holiday Fix</p>
         </div>
       </div>
       <button id="closeUpdateAlertBtn" class="update-close-btn" aria-label="Close Update Alert">&times;</button>
@@ -325,39 +325,39 @@
     <div class="update-alert-body">
       <div class="update-featured-banner">
         <span class="update-badge-pill">🔥 WHAT'S NEW</span>
-        <p>Welcome to <strong>v3.9.5</strong> — Sign Out, stats, updates and install now live in the Menu, freeing the top of Crew HQ.</p>
+        <p>Welcome to <strong>v3.9.6</strong> — GTA Online weekly sync now handles cross-year New Year dates and shifted holiday resets automatically.</p>
       </div>
 
       <div class="update-features-list">
         <div class="update-feature-item">
+          <span class="feature-icon">🎄</span>
+          <div class="feature-text">
+            <strong>New Year 2027 Week Live</strong>
+            <p>Synced Dec 30 – Jan 6, 2027 bonuses including 5X Pizza Deliveries, Nagasaki Shinobi, and Übermacht SC1.</p>
+          </div>
+        </div>
+
+        <div class="update-feature-item">
+          <span class="feature-icon">📅</span>
+          <div class="feature-text">
+            <strong>Cross-Year Holiday Fix</strong>
+            <p>Fixed Dec-to-Jan rollover parsing and added a 3-day holiday grace window so shifted updates always pull live.</p>
+          </div>
+        </div>
+
+        <div class="update-feature-item">
           <span class="feature-icon">🎛️</span>
           <div class="feature-text">
-            <strong>Sign Out Lives in the Menu</strong>
-            <p>Open the Menu to see your role, sign out, view stats, check updates, or install the web app — all in one place.</p>
-          </div>
-        </div>
-
-        <div class="update-feature-item">
-          <span class="feature-icon">📱</span>
-          <div class="feature-text">
-            <strong>Cleaner Crew HQ &amp; Footer</strong>
-            <p>The Crew HQ top bar and bottom footer buttons are gone, so Battle Logs, Queue, and Roster sit right at the top.</p>
-          </div>
-        </div>
-
-        <div class="update-feature-item">
-          <span class="feature-icon">📝</span>
-          <div class="feature-text">
-            <strong>Built-In 12-Question Join Form</strong>
-            <p>Apply to join The BDCF Crew directly inside the portal with zero redirects or external Google Forms required.</p>
+            <strong>Menu &amp; Admin Dates Synced</strong>
+            <p>Automated sync now updates both the Menu drawer and Command Center date badges alongside weekly data.</p>
           </div>
         </div>
 
         <div class="update-feature-item">
           <span class="feature-icon">🌴</span>
           <div class="feature-text">
-            <strong>Synced Active Weekly Defaults</strong>
-            <p>Updated Command Center weekly tunables and PWA offline cache to v3.9.5 for instant fresh sync across all devices.</p>
+            <strong>Fresh Cloud &amp; Cache Sync</strong>
+            <p>Updated Firebase RTDB, static weekly JSON, and PWA offline cache to v3.9.6 for instant fresh sync across all devices.</p>
           </div>
         </div>
       </div>
@@ -408,7 +408,7 @@
       <!-- Active Week & Live Reset Card -->
       <div class="drawer-card drawer-timer-card">
         <div class="drawer-card-label">📅 ACTIVE GTA ONLINE WEEK</div>
-        <div class="drawer-date-badge" id="drawerDateRange">Dec 17 – 22, 2026</div>
+        <div class="drawer-date-badge" id="drawerDateRange">Dec 30 – Jan 6, 2027</div>
         
         <div class="drawer-divider"></div>
 
@@ -439,13 +439,13 @@
         <button type="button" id="drawerOpenAdminBtn" class="btn btn-cmd-purple btn-sm full-width drawer-action-btn">
           ⚙️ Admin &amp; Settings Hub
         </button>
-        <button type="button" id="drawerVersionBtn" class="drawer-action-btn" title="View Crew Updates & Changelog">⚡ v3.9.5 Updates</button>
+        <button type="button" id="drawerVersionBtn" class="drawer-action-btn" title="View Crew Updates & Changelog">⚡ v3.9.6 Updates</button>
         <button type="button" id="drawerInstallBtn" class="drawer-action-btn drawer-install-btn" style="display:none;">📲 Install Web App</button>
       </div>
     </div>
 
     <div class="drawer-footer">
-      <span class="drawer-footer-text">[BDCF] THE BDCF CREW • v3.9.5</span>
+      <span class="drawer-footer-text">[BDCF] THE BDCF CREW • v3.9.6</span>
       <span class="drawer-footer-legal">Official GTA Online Crew Hub. GTA trademarks belong to Rockstar Games / Take-Two Interactive.</span>
     </div>
   </aside>
@@ -521,7 +521,7 @@
           </div>
           <div class="cmd-status-row">
             <span class="cmd-status-key">Version</span>
-            <span class="cmd-status-val">v3.9.5</span>
+            <span class="cmd-status-val">v3.9.6</span>
           </div>
           <div class="cmd-status-row">
             <span class="cmd-status-key">Hosting</span>
@@ -541,7 +541,7 @@
               <div class="cmd-live-headline">
                 <span class="pulse-dot cmd-pulse-green"></span>
                 <span class="cmd-live-kicker">LIVE ACTIVE WEEKLY</span>
-                <span id="adminOverviewWeekDate" class="cmd-live-date">Dec 17 – 22, 2026</span>
+                <span id="adminOverviewWeekDate" class="cmd-live-date">Dec 30 – Jan 6, 2027</span>
               </div>
               <div id="adminOverviewWeekMeta" class="cmd-live-meta">
                 3X Snowball Deathmatches, 2X Holiday Adversary Modes &amp; 5X Pizza Deliveries • Nagasaki Shinobi • Übermacht SC1 • GTA$200,000
@@ -755,7 +755,7 @@
                 <div class="cmd-live-headline">
                   <span class="pulse-dot cmd-pulse-green"></span>
                   <span>Currently Active:</span>
-                  <span id="adminLiveWeekDate" class="cmd-live-date">Dec 17 – 22, 2026</span>
+                  <span id="adminLiveWeekDate" class="cmd-live-date">Dec 30 – Jan 6, 2027</span>
                 </div>
                 <div class="cmd-live-meta" id="adminLiveWeekMeta">
                   Event: 3X Snowball Deathmatches, 2X Holiday Adversary Modes &amp; 5X Pizza Deliveries • Nagasaki Shinobi • Übermacht SC1
@@ -785,7 +785,7 @@
             <div class="form-row cmd-form-grid-1-2">
               <div class="form-group">
                 <label for="adminFieldDateRange">📅 ACTIVE DATES:</label>
-                <input type="text" id="adminFieldDateRange" value="Dec 17 – 22, 2026" required class="cmd-input-accent" />
+                <input type="text" id="adminFieldDateRange" value="Dec 30 – Jan 6, 2027" required class="cmd-input-accent" />
               </div>
               <div class="form-group">
                 <label for="adminFieldEventTitle">⚡ EVENT THEME / TITLE:</label>
@@ -2888,23 +2888,23 @@ function onOpen() {
     // ══════════════════════════════════════════════
 
     const DEFAULT_WEEK_DATA = {
-  "title": "Weekly Bonuses and Discounts - December 17th to December 22nd",
+  "title": "Weekly Bonuses and Discounts - December 30th to January 6th",
   "eventTitle": "3X Snowball Deathmatches, 2X Holiday Adversary Modes: Entourage & Beast vs. Slasher & Community Series, 5X Pizza Deliveries",
-  "eventDesc": "Earn 3X on Snowball Deathmatches, 2X on Holiday Adversary Modes: Entourage (Festive Remix) & Beast vs. Slasher and Community Series and Cocaine Sell Missions and Street Dealers and FIB Priority File: The Fine Art File, 5X on Pizza Deliveries, plus spin for the Nagasaki Shinobi ($2,480,500) and win the Übermacht SC1 ($950,000)!",
-  "dateRange": "Dec 17 – 22, 2026",
+  "eventDesc": "Earn 3X on Snowball Deathmatches, 2X on Holiday Adversary Modes: Entourage (Festive Remix) & Beast vs. Slasher and Community Series and Cocaine Sell Missions and Street Dealers and FIB Priority File: The Project Breakaway File, 5X on Pizza Deliveries, plus spin for the Nagasaki Shinobi ($2,480,500) and win the Übermacht SC1 ($950,000)!",
+  "dateRange": "Dec 30 – Jan 6, 2027",
   "podiumVehicle": "Nagasaki Shinobi",
   "prizeRide": {
     "vehicle": "Übermacht SC1",
     "condition": "Place Top 4 in a LS Car Meet Series Race for 3 days in a row"
   },
   "weeklyChallenge": {
-    "task": "Win five Adversary Modes",
+    "task": "Complete 10 Pizza Deliveries",
     "reward": "GTA$200,000"
   },
   "timeTrials": {
-    "regular": "Elysian Island",
-    "hsw": "North Chumash",
-    "premiumRace": "Crossing Paths"
+    "regular": "Stab City",
+    "hsw": "Del Perro Beach",
+    "premiumRace": "A Sign of Things to Come"
   },
   "hswTestRide": "Penaud La Coureuse",
   "testRides": [
@@ -2914,29 +2914,29 @@ function onOpen() {
   ],
   "salvageRobberies": [
     {
-      "robbery": "The Cargo Ship Robbery",
-      "target": "Överflöd Autarch (claimable, LS Pounders plate)",
-      "value": "~$350,000 – $400,000",
+      "robbery": "The Gangbanger Robbery",
+      "target": "Pfister Comet Safari",
+      "value": "~$300,000 – $400,000",
       "claimable": true
     },
     {
-      "robbery": "The McTony Robbery",
-      "target": "Benefactor Stirling GT",
-      "value": "~$325,000 – $375,000",
+      "robbery": "The Cargo Ship",
+      "target": "Annis ZR350",
+      "value": "~$350,000 – $400,000",
       "claimable": false
     },
     {
-      "robbery": "The Podium Robbery",
-      "target": "Pegassi Torero",
-      "value": "~$300,000 – $390,000",
+      "robbery": "The McTony Robbery",
+      "target": "Pegassi Zorrusso",
+      "value": "~$325,000 – $375,000",
       "claimable": false
     }
   ],
-  "fibPriorityFile": "The Fine Art File (2X GTA$ & RP)",
+  "fibPriorityFile": "The Project Breakaway File (2X GTA$ & RP)",
   "kortzTargets": [
-    "Teckels",
-    "Gone To Seed",
-    "Chat on Fruit"
+    "What Are Melons?",
+    "Breathless",
+    "Twindifference"
   ],
   "luxuryAutos": [
     "Annis Hardy",
@@ -2981,7 +2981,7 @@ function onOpen() {
         "Community Series",
         "Cocaine Sell Missions",
         "Street Dealers",
-        "FIB Priority File: The Fine Art File"
+        "FIB Priority File: The Project Breakaway File"
       ]
     },
     {
@@ -3234,7 +3234,7 @@ function onOpen() {
     },
     {
       "day": "Saturday",
-      "task": "Beat the Elysian Island Time Trial or a Salvage Yard Robbery"
+      "task": "Beat the Stab City Time Trial or a Salvage Yard Robbery"
     },
     {
       "day": "Sunday",
@@ -3250,10 +3250,10 @@ function onOpen() {
     },
     {
       "day": "Wednesday",
-      "task": "Visit the Gun Van and finish Win five Adversary Modes"
+      "task": "Visit the Gun Van and finish Complete 10 Pizza Deliveries"
     }
   ],
-  "version": "v3.9.5"
+  "version": "v3.9.6"
 };
 
 
@@ -3781,9 +3781,9 @@ function onOpen() {
   </script>
 
   <!-- CREW HQ PROTECTED DASHBOARD MODULE -->
-  <script type="module" src="./crew-hq.js?v=3.9.5"></script>
+  <script type="module" src="./crew-hq.js?v=3.9.6"></script>
   <!-- BUILT-IN BDCF JOIN APPLICATION FORM -->
-  <script type="module" src="./join-form.js?v=3.9.5"></script>
+  <script type="module" src="./join-form.js?v=3.9.6"></script>
 
   <!-- =========================================================================
        OPERATIONS SLIDEOUT DRAWER CONTROLLER
@@ -3942,7 +3942,7 @@ function onOpen() {
     (function () {
 
       'use strict';
-      const CURRENT_APP_VERSION = 'v3.9.5';
+      const CURRENT_APP_VERSION = 'v3.9.6';
 
 
 
@@ -4189,7 +4189,7 @@ function onOpen() {
   <script>
     (function () {
       'use strict';
-      const LOCAL_VER = '3.9.5';
+      const LOCAL_VER = '3.9.6';
       const GUARD_KEY = 'bdcf_auto_reload_ts';
       async function checkRemoteVersion() {
         try {

@@ -61,19 +61,40 @@ function htmlToCleanLines(rawHtml) {
     .join('\n');
 }
 
-// Helper: Parse a week start timestamp from a dateRange or title string (e.g., "Oct 15 – 22, 2026" or "October 15th to October 22nd")
+const SHORT_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const FULL_MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const MONTH_INDEX = {
+  jan: 0, feb: 1, mar: 2, apr: 3, may: 4, jun: 5,
+  jul: 6, aug: 7, sep: 8, oct: 9, nov: 10, dec: 11
+};
+const HOLIDAY_GRACE_MS = 3 * 86400000;
+const FUTURE_GRACE_MS = 7 * 86400000;
+
+function pickClosestYearUtc(monthIdx, day, nowMs = Date.now()) {
+  const nowYear = new Date(nowMs).getUTCFullYear();
+  let bestYear = nowYear;
+  let bestDist = Infinity;
+  for (const y of [nowYear - 1, nowYear, nowYear + 1]) {
+    const dist = Math.abs(Date.UTC(y, monthIdx, day) - nowMs);
+    if (dist < bestDist) {
+      bestDist = dist;
+      bestYear = y;
+    }
+  }
+  return bestYear;
+}
+
+// Helper: Parse a week start timestamp from a dateRange or title string (e.g., "Dec 30 – Jan 6, 2027" or "(December 30th-January 6th)")
 function getWeekStartTimestamp(str) {
   if (!str) return 0;
-  const months = {
-    jan: 0, feb: 1, mar: 2, apr: 3, may: 4, jun: 5,
-    jul: 6, aug: 7, sep: 8, oct: 9, nov: 10, dec: 11
-  };
-  const m = String(str).match(/\b(Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\s+(\d{1,2})/i);
+  const span = parseDateSpanFromText(str);
+  if (span?.startDate) return span.startDate.getTime();
+  const m = String(str).match(/\b(Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\s+(\d{1,2})/i);
   if (!m) return 0;
-  const monIdx = months[m[1].slice(0, 3).toLowerCase()];
+  const monIdx = MONTH_INDEX[m[1].slice(0, 3).toLowerCase()];
+  if (monIdx === undefined) return 0;
   const day = parseInt(m[2], 10);
-  const yearMatch = String(str).match(/\b(202\d)\b/);
-  const year = yearMatch ? parseInt(yearMatch[1], 10) : new Date().getFullYear();
+  const year = pickClosestYearUtc(monIdx, day);
   return Date.UTC(year, monIdx, day);
 }
 
@@ -90,13 +111,6 @@ function getExpectedActiveThursdayTimestamp() {
   return Date.UTC(utcYear, utcMonth, utcDate - daysSinceThu);
 }
 
-const SHORT_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-const FULL_MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-const MONTH_INDEX = {
-  jan: 0, feb: 1, mar: 2, apr: 3, may: 4, jun: 5,
-  jul: 6, aug: 7, sep: 8, oct: 9, nov: 10, dec: 11
-};
-
 function getOrdinal(n) {
   const s = ['th', 'st', 'nd', 'rd'];
   const v = n % 100;
@@ -106,17 +120,30 @@ function getOrdinal(n) {
 function parseDateSpanFromText(rawRange) {
   if (!rawRange) return null;
   const cleaned = decodeHtmlEntities(rawRange);
-  const m = cleaned.match(/([A-Za-z]+)\s+(\d{1,2})(?:st|nd|rd|th)?\s*(?:to|through|thru|–|—|-)\s*(?:([A-Za-z]+)\s+)?(\d{1,2})(?:st|nd|rd|th)?(?:,?\s*(202\d))?/i);
+  const m = cleaned.match(/\b(Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\s+(\d{1,2})(?:st|nd|rd|th)?\s*(?:to|through|thru|–|—|-)\s*(?:(Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\s+)?(\d{1,2})(?:st|nd|rd|th)?(?:,?\s*(20\d{2}))?/i);
   if (!m) return null;
   const m1Idx = MONTH_INDEX[m[1].slice(0, 3).toLowerCase()];
   if (m1Idx === undefined) return null;
   const d1 = parseInt(m[2], 10);
   const m2Idx = m[3] ? (MONTH_INDEX[m[3].slice(0, 3).toLowerCase()] ?? m1Idx) : m1Idx;
   const d2 = parseInt(m[4], 10);
-  const now = new Date();
-  const baseYear = m[5] ? parseInt(m[5], 10) : now.getUTCFullYear();
-  const endYear = m2Idx < m1Idx ? baseYear + 1 : baseYear;
-  const startDate = new Date(Date.UTC(baseYear, m1Idx, d1));
+  const trailingYear = m[5] ? parseInt(m[5], 10) : null;
+  let startYear;
+  let endYear;
+  if (m2Idx < m1Idx) {
+    // Cross-year span (e.g., Dec 30 – Jan 6, 2027 or December 30th-January 6th)
+    if (trailingYear !== null) {
+      endYear = trailingYear;
+      startYear = endYear - 1;
+    } else {
+      startYear = pickClosestYearUtc(m1Idx, d1);
+      endYear = startYear + 1;
+    }
+  } else {
+    startYear = trailingYear !== null ? trailingYear : pickClosestYearUtc(m1Idx, d1);
+    endYear = startYear;
+  }
+  const startDate = new Date(Date.UTC(startYear, m1Idx, d1));
   let endDate = new Date(Date.UTC(endYear, m2Idx, d2));
 
   // RockstarINTEL writes inclusive Wednesday end dates (e.g. Nov 12-18); normalize 6-day span to Thursday reset (+1 day)
@@ -185,7 +212,14 @@ function extractMatchesFromRssXml(xml) {
   return results;
 }
 
+function isFreshWeeklyTs(postTs, expectedThuTs) {
+  const minAcceptableTs = expectedThuTs - HOLIDAY_GRACE_MS;
+  const maxAcceptableTs = Date.now() + FUTURE_GRACE_MS;
+  return postTs >= minAcceptableTs && postTs <= maxAcceptableTs;
+}
+
 function pickBestWeeklyCandidate(candidates, expectedThuTs, preferredSourceType = null) {
+  const maxAcceptableTs = Date.now() + FUTURE_GRACE_MS;
   let fallback = null;
   for (const item of candidates) {
     const rawTitle = cleanMarkdown(item.rawTitle || '');
@@ -209,10 +243,10 @@ function pickBestWeeklyCandidate(candidates, expectedThuTs, preferredSourceType 
       ts: postTs
     };
 
-    if (postTs >= expectedThuTs) {
+    if (isFreshWeeklyTs(postTs, expectedThuTs)) {
       return candidate;
     }
-    if (!fallback || postTs > fallback.ts) {
+    if (postTs <= maxAcceptableTs && (!fallback || postTs > fallback.ts)) {
       fallback = candidate;
     }
   }
@@ -221,7 +255,7 @@ function pickBestWeeklyCandidate(candidates, expectedThuTs, preferredSourceType 
 
 async function fetchWeeklyPost() {
   const expectedThuTs = getExpectedActiveThursdayTimestamp();
-  console.log(`[Sync] Expected active Thursday week start: ${new Date(expectedThuTs).toISOString().slice(0, 10)}`);
+  console.log(`[Sync] Expected active Thursday week start: ${new Date(expectedThuTs).toISOString().slice(0, 10)} (grace: -3d holiday window)`);
 
   // Tier 1: RockstarINTEL Official GTA Online RSS Feed (XML Direct + rss2json Backup)
   const rockstarIntelFeeds = [
@@ -242,7 +276,7 @@ async function fetchWeeklyPost() {
       if (res.ok) {
         const xml = await res.text();
         const matched = pickBestWeeklyCandidate(extractMatchesFromRssXml(xml), expectedThuTs, 'rockstarintel');
-        if (matched && matched.ts >= expectedThuTs) {
+        if (matched && isFreshWeeklyTs(matched.ts, expectedThuTs)) {
           console.log(`[Sync] ✓ Matched RockstarINTEL Weekly Update: "${matched.title}"`);
           return matched;
         }
@@ -264,7 +298,7 @@ async function fetchWeeklyPost() {
           rawHtml: it.content || it.description || ''
         })) : [];
         const matched = pickBestWeeklyCandidate(items, expectedThuTs, 'rockstarintel');
-        if (matched && matched.ts >= expectedThuTs) {
+        if (matched && isFreshWeeklyTs(matched.ts, expectedThuTs)) {
           console.log(`[Sync] ✓ Matched RockstarINTEL via rss2json: "${matched.title}"`);
           return matched;
         }
@@ -294,7 +328,7 @@ async function fetchWeeklyPost() {
           rawHtml: it.content || it.description || ''
         })) : [];
         const matched = pickBestWeeklyCandidate(items, expectedThuTs, 'reddit');
-        if (matched && matched.ts >= expectedThuTs) {
+        if (matched && isFreshWeeklyTs(matched.ts, expectedThuTs)) {
           console.log(`[Sync] ✓ Matched Reddit via rss2json: "${matched.title}"`);
           return matched;
         }
@@ -315,7 +349,7 @@ async function fetchWeeklyPost() {
       if (res.ok) {
         const xml = await res.text();
         const matched = pickBestWeeklyCandidate(extractMatchesFromRssXml(xml), expectedThuTs, 'reddit');
-        if (matched && matched.ts >= expectedThuTs) {
+        if (matched && isFreshWeeklyTs(matched.ts, expectedThuTs)) {
           console.log(`[Sync] ✓ Matched Reddit Direct RSS: "${matched.title}"`);
           return matched;
         }
@@ -325,7 +359,7 @@ async function fetchWeeklyPost() {
     }
   }
 
-  // Tier 3: Officer-locked Firebase Cloud RTDB fallback ONLY if its week start timestamp is >= expectedThuTs
+  // Tier 3: Officer-locked Firebase Cloud RTDB fallback ONLY if its week start timestamp is within the active holiday window
   try {
     const cloudUrl = 'https://the-bdcf-crew-default-rtdb.firebaseio.com/weekly/current.json';
     const cRes = await fetch(cloudUrl, { signal: AbortSignal.timeout(6000) });
@@ -333,7 +367,7 @@ async function fetchWeeklyPost() {
       const cData = await cRes.json();
       const cloudWeekStr = cData?.dateRange || cData?.week_title || '';
       const cloudTs = getWeekStartTimestamp(cloudWeekStr);
-      if (cData && (cData.podiumVehicle || cData.podium_vehicle) && cloudTs >= expectedThuTs) {
+      if (cData && (cData.podiumVehicle || cData.podium_vehicle) && isFreshWeeklyTs(cloudTs, expectedThuTs)) {
         console.log(`[Sync] Using verified current-week cloud payload: "${cloudWeekStr}"`);
         return { isStructured: true, structuredData: cData };
       } else {
@@ -1017,11 +1051,14 @@ function applyUpdateToCodebase(data) {
   const appJsPath = path.join(rootDir, 'app.js');
   const weeklyAppJsPath = path.join(rootDir, 'LosSantosWeekly', 'app.js');
   const indexHtmlPath = path.join(rootDir, 'index.html');
+  const weeklyIndexHtmlPath = path.join(rootDir, 'LosSantosWeekly', 'index.html');
 
-  const files = [appJsPath, weeklyAppJsPath, indexHtmlPath];
+  const safeDateRange = String(data.dateRange || '').replace(/[<>&"]/g, '');
+  const files = [appJsPath, weeklyAppJsPath, indexHtmlPath, weeklyIndexHtmlPath];
   for (const filePath of files) {
     if (!fs.existsSync(filePath)) continue;
     let content = fs.readFileSync(filePath, 'utf8');
+    let changed = false;
 
     const startMarker = 'const DEFAULT_WEEK_DATA = {';
     const startIdx = content.indexOf(startMarker);
@@ -1035,12 +1072,51 @@ function applyUpdateToCodebase(data) {
       }
       if (braceCount === 0) {
         const verMatch = content.match(/const APP_VERSION = ['"]([^'"]+)['"]/);
-        const currentVersion = verMatch ? verMatch[1] : 'v3.8.11';
+        const currentVersion = verMatch ? verMatch[1] : 'v3.9.6';
         const replacement = `const DEFAULT_WEEK_DATA = ${JSON.stringify({ ...data, version: currentVersion }, null, 2).replace(/</g, '\\u003c')}`;
-        content = (content.substring(0, startIdx) + replacement + content.substring(endIdx)).replace(/\r\n/g, '\n');
-        fs.writeFileSync(filePath, content, 'utf8');
-        console.log(`✓ Updated ${path.relative(rootDir, filePath)} (${data.dateRange})`);
+        content = content.substring(0, startIdx) + replacement + content.substring(endIdx);
+        changed = true;
       }
+    }
+
+    if (filePath.endsWith('.html') && safeDateRange) {
+      const updatedDrawer = content.replace(
+        /<div class="drawer-date-badge" id="drawerDateRange">[^<]*<\/div>/,
+        `<div class="drawer-date-badge" id="drawerDateRange">${safeDateRange}</div>`
+      );
+      if (updatedDrawer !== content) {
+        content = updatedDrawer;
+        changed = true;
+      }
+      const updatedOverview = content.replace(
+        /<span id="adminOverviewWeekDate" class="cmd-live-date">[^<]*<\/span>/,
+        `<span id="adminOverviewWeekDate" class="cmd-live-date">${safeDateRange}</span>`
+      );
+      if (updatedOverview !== content) {
+        content = updatedOverview;
+        changed = true;
+      }
+      const updatedAdminLive = content.replace(
+        /<span id="adminLiveWeekDate" class="cmd-live-date">[^<]*<\/span>/,
+        `<span id="adminLiveWeekDate" class="cmd-live-date">${safeDateRange}</span>`
+      );
+      if (updatedAdminLive !== content) {
+        content = updatedAdminLive;
+        changed = true;
+      }
+      const updatedAdminField = content.replace(
+        /(<input type="text" id="adminFieldDateRange" value=")[^"]*(")/,
+        `$1${safeDateRange}$2`
+      );
+      if (updatedAdminField !== content) {
+        content = updatedAdminField;
+        changed = true;
+      }
+    }
+
+    if (changed) {
+      fs.writeFileSync(filePath, content.replace(/\r\n/g, '\n'), 'utf8');
+      console.log(`✓ Updated ${path.relative(rootDir, filePath)} (${data.dateRange})`);
     }
   }
 }
